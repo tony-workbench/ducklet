@@ -1,0 +1,111 @@
+{
+ "lesson": "average",
+ "title": "Average",
+ "points": [
+  {
+   "id": "p1",
+   "name": "running total",
+   "statement": "Starts a total at zero and adds each number to it.",
+   "why": "So the mean of the list can be returned.",
+   "section": "s2",
+   "lines": [
+    2,
+    4
+   ],
+   "terms": [
+    "total"
+   ],
+   "keywords": [
+    [
+     "total"
+    ],
+    [
+     "each",
+     "every",
+     "divide",
+     "count"
+    ]
+   ],
+   "misconceptions": [
+    "I think it divides before adding."
+   ],
+   "cloze": "Starts a total at zero and adds each number to it.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "the loop",
+   "statement": "Visits every number in the list once.",
+   "why": "So the mean of the list can be returned.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "loop"
+   ],
+   "keywords": [
+    [
+     "loop"
+    ],
+    [
+     "each",
+     "every",
+     "divide",
+     "count"
+    ]
+   ],
+   "misconceptions": [
+    "I think it divides before adding."
+   ],
+   "cloze": "Visits every number in the list once.",
+   "links": []
+  },
+  {
+   "id": "p3",
+   "name": "the mean",
+   "statement": "Divides the total by how many numbers there are.",
+   "why": "So the mean of the list can be returned.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "mean"
+   ],
+   "keywords": [
+    [
+     "mean"
+    ],
+    [
+     "each",
+     "every",
+     "divide",
+     "count"
+    ]
+   ],
+   "misconceptions": [
+    "I think it divides before adding."
+   ],
+   "cloze": "Divides the total by how many numbers there are.",
+   "links": []
+  }
+ ],
+ "starter": "def average(nums):",
+ "tests": [
+  {
+   "name": "three numbers",
+   "call": "print(average([2, 4, 6]))",
+   "stdin": "",
+   "expect": "4.0\n"
+  },
+  {
+   "name": "one number",
+   "call": "print(average([5]))",
+   "stdin": "",
+   "expect": "5.0\n"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+"""`studyfriend code-lessons <lesson folder>`: the programs in imported homework lessons, each as a lesson about
+"your code". The student explains the program line by line to the friend, who only asks and can run it.
+
+The model picks the programs and says the problem each one solves; the code itself must be copied from the
+lesson: a program whose lines are not in the lesson's text is not used. Code lesson files look like
+
+    # Title
+    ## The problem
+    ...
+    ## Your code
+    ```python
+    ...
+    ```
+"""
+
+from __future__ import annotations
+
+import re
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from .lessons import code_of, parse_lesson
+from .llm import ModelError, make_model
+
+EXTRACT_SYSTEM = """You find the programs a student writes in a homework lesson, for a study app in which the student explains their own program out loud to a friend.
+
+You get one lesson: problems and their worked solutions. Pick each complete solution program or function a student would write for one problem: 6 to 60 lines, Python when there is a choice. Skip fragments, starter code, test output, shell commands and code that only prints a run.
+
+For each program give:
+- "title": the problem's short name, 2 to 6 words, without numbering
+- "problem": what the program must do, in 2 to 5 plain sentences a student could read before writing it; no hints about how
+- "language": "python", "c", "sql", "javascript" or another plain name
+- "code": the whole program exactly as it appears in the lesson, one string with line breaks; join pieces only when the lesson builds one program from them, in order
+
+At most 4 programs. Answer with JSON only: {"programs": [{"title": "...", "problem": "...", "language": "python", "code": "..."}]}"""
+
+LEAST_LINES, MOST_LINES = 5, 80
+
+
+def _key(line: str) -> str:
+    return re.sub(r"\s+", "", line)
+
+
+def copied(code: str, source: str) -> bool:
+    """Whether the program's lines are the lesson's own: at least 9 in 10 of its non-empty lines appear in it."""
+    have = {_key(line) for line in source.splitlines()}
+    for block in re.findall(r"```[^\n]*\n(.*?)```", source, re.S):
+        have |= {_key(line) for line in block.splitlines()}
+    lines = [_key(line) for line in code.splitlines() if line.strip()]
+    return bool(lines) and sum(line in have for line in lines) >= 0.9 * len(lines)
+
+
+def lesson_file(title: str, problem: str, lang: str, code: str) -> str:
+    fence = "```" if "```" not in code else "````"
+    return f"# {title}\n\n## The problem\n\n{problem.strip()}\n\n## Your code\n\n{fence}{lang}\n{code.rstrip()}\n{fence}\n"
+
+
+def programs(model, text: str) -> list[dict]:
+    """The usable programs of one lesson's text."""
+    data = model.ask_json("programs", EXTRACT_SYSTEM, text, max_tokens=12000)
+    out = []
+    for row in (data or {}).get("programs") or []:
+        if not isinstance(row, dict):
+            continue
+        title = " ".join(str(row.get("title") or "").split())[:80]
+        problem = " ".join(str(row.get("problem") or "").split())
+        lang = re.sub(r"[^a-z0-9+#-]", "", str(row.get("language") or "text").lower())[:16] or "text"
+        code = str(row.get("code") or "").replace("\r\n", "\n").strip("\n")
+        count = len([line for line in code.splitlines() if line.strip()])
+        if title and problem and LEAST_LINES <= count <= MOST_LINES and copied(code, text):
+            out.append({"title": title, "problem": problem, "lang": lang, "code": code})
+    return out
+
+
+def make_code_lessons(settings, source: Path, into: str = "mine-code", say=print, at_once: int = 4) -> int:
+    """Writes a code lesson for every program found in the lessons of `source` (a lesson set folder) into the set
+    `into`, then their rubrics. A lesson already there is kept. Returns the number of lessons written."""
+    from .prep import prep, slug
+
+    source = Path(source)
+    folder = settings.lessons_dir / into
+    folder.mkdir(parents=True, exist_ok=True)
+    model = make_model(settings, thinking="low")
+    files = sorted(p for p in source.glob("*.md") if not code_of(parse_lesson(p.read_text(encoding="utf-8"))[1]))
+
+    def one(path: Path) -> list[Path]:
+        try:
+            found = programs(model, path.read_text(encoding="utf-8"))
+        except ModelError as exc:
+            say(f"{path.name}: no programs read ({exc})")
+            return []
+        made = []
+        found = [row for row in found if row["lang"] in ("python", "py", "python3")]  # only Python can be run and tested
+        for n, row in enumerate(found, 1):
+            out = folder / f"{path.stem}-{slug(row['title'])[:30].strip('-') or n}.md"
+            if not out.is_file():
+                out.write_text(lesson_file(row["title"], row["problem"], row["lang"], row["code"]), encoding="utf-8")
+            made.append(out)
+        say(f"{path.name}: {len(found)} program{'s' if len(found) != 1 else ''}")
+        return made
+
+    with ThreadPoolExecutor(max_workers=at_once) as pool:
+        lessons = [p for group in pool.map(one, files) for p in group]
+    written = 0
+
+    def rubric(path: Path) -> None:
+        nonlocal written
+        if path.with_suffix(".rubric.json").is_file():
+            return
+        try:
+            note = prep(settings, path)
+            written += 1
+            say(f"{path.name}: {note}")
+        except (SystemExit, ModelError) as exc:
+            say(f"{path.name}: no points written ({exc}); the lesson file is removed")
+            path.unlink(missing_ok=True)
+
+    with ThreadPoolExecutor(max_workers=at_once) as pool:
+        list(pool.map(rubric, lessons))
+    say(f"{len(lessons)} programs found in {len(files)} lessons; {written} new lessons in lessons/{into}.")
+    return written

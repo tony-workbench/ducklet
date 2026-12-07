@@ -1,0 +1,235 @@
+{
+ "lesson": "04-digit-sum-3",
+ "title": "Reverse a locker PIN",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize reversed accumulator",
+   "statement": "reversed_num starts at zero as an accumulator to build the reversed number digit by digit.",
+   "why": "If reversed_num were not initialized to zero, the first multiplication and addition would fail with a NameError or start from the wrong value.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "digit"
+   ],
+   "keywords": [
+    [
+     "zero",
+     "0"
+    ],
+    [
+     "accumulator",
+     "build",
+     "store",
+     "collect"
+    ],
+    [
+     "initial",
+     "start",
+     "fail",
+     "wrong value"
+    ]
+   ],
+   "misconceptions": [
+    "I thought reversed_num could start at 1, or be left undefined before the loop."
+   ],
+   "cloze": "reversed_num starts at ____ as an ____ to build the reversed number ____ by ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Loop while digits remain",
+   "statement": "The while loop continues as long as pin is positive, meaning there are still digits left to process.",
+   "why": "Once pin reaches zero, all digits have been moved; using >= 0 instead of > 0 would cause an infinite loop because 0 // 10 stays 0.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "positive",
+    "digits"
+   ],
+   "keywords": [
+    [
+     "positive",
+     "greater than 0",
+     "> 0",
+     "digits left"
+    ],
+    [
+     "stop",
+     "zero",
+     "infinite loop",
+     "forever"
+    ]
+   ],
+   "misconceptions": [
+    "I thought the loop should check pin >= 0 so it processes the last digit."
+   ],
+   "cloze": "The ____ continues as long as pin is ____, meaning there are still ____ left to process.",
+   "links": [],
+   "case": {
+    "ask": "What does reverse_pin(0) return?",
+    "call": "print(reverse_pin(0))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Shift and append digit",
+   "statement": "pin % 10 extracts the last digit, and multiplying reversed_num by 10 shifts its existing digits left to append the new one.",
+   "why": "Without multiplying by 10, the digits would simply be summed together instead of forming a multi-digit number.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "last digit",
+    "multiplying",
+    "shifts"
+   ],
+   "keywords": [
+    [
+     "% 10",
+     "modulo",
+     "remainder",
+     "last digit"
+    ],
+    [
+     "* 10",
+     "multiply by 10",
+     "shift",
+     "place value"
+    ],
+    [
+     "sum",
+     "add together",
+     "instead of"
+    ]
+   ],
+   "misconceptions": [
+    "I thought we could just add pin % 10 directly to reversed_num without multiplying by 10."
+   ],
+   "cloze": "pin % 10 extracts the ____, and ____ reversed_num by 10 ____ its existing digits left to append the new one.",
+   "links": [
+    "p1",
+    "p2"
+   ],
+   "case": {
+    "ask": "What does reverse_pin(1200) return?",
+    "call": "print(reverse_pin(1200))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Drop the last digit",
+   "statement": "Integer division by 10 removes the last digit from pin after it has been copied to reversed_num.",
+   "why": "Without removing the last digit, pin would never shrink to zero and the loop would run forever; regular division would leave decimals.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "pin"
+   ],
+   "keywords": [
+    [
+     "//",
+     "integer division",
+     "floor division",
+     "divide by 10"
+    ],
+    [
+     "remove",
+     "drop",
+     "chop",
+     "shrink"
+    ],
+    [
+     "infinite loop",
+     "forever",
+     "decimal",
+     "float"
+    ]
+   ],
+   "misconceptions": [
+    "I thought regular division pin /= 10 would work the same way as integer division."
+   ],
+   "cloze": "____ by 10 removes the ____ from ____ after it has been copied to reversed_num.",
+   "links": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Return the reversed integer",
+   "statement": "After the loop finishes, the function returns reversed_num as the final reversed integer.",
+   "why": "Without the return statement, the function would evaluate to None and the caller would not receive the reversed PIN.",
+   "section": "s2",
+   "lines": [
+    6,
+    6
+   ],
+   "terms": [
+    "reversed_num"
+   ],
+   "keywords": [
+    [
+     "return",
+     "output",
+     "give back"
+    ],
+    [
+     "none",
+     "caller",
+     "after the loop"
+    ]
+   ],
+   "misconceptions": [
+    "I thought printing reversed_num inside the function would be the same as returning it."
+   ],
+   "cloze": "After the loop finishes, the function ____ ____ as the final reversed ____.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "starter": "def reverse_pin(pin):",
+ "tests": [
+  {
+   "name": "ordinary four digit pin",
+   "call": "print(reverse_pin(1492))",
+   "stdin": "",
+   "expect": "2941"
+  },
+  {
+   "name": "single digit pin",
+   "call": "print(reverse_pin(7))",
+   "stdin": "",
+   "expect": "7"
+  },
+  {
+   "name": "pin ending in zeros",
+   "call": "print(reverse_pin(1200))",
+   "stdin": "",
+   "expect": "21"
+  },
+  {
+   "name": "larger nine digit pin",
+   "call": "print(reverse_pin(987654321))",
+   "stdin": "",
+   "expect": "123456789"
+  }
+ ],
+ "twin_of": "samples/04-digit-sum",
+ "order": 3
+}

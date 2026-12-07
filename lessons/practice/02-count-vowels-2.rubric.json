@@ -1,0 +1,254 @@
+{
+ "lesson": "02-count-vowels-2",
+ "title": "Count Weekend Shifts",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize shift counter",
+   "statement": "The variable days starts at zero before the loop begins.",
+   "why": "It needs an initial value of zero so we can add one for each weekend shift; without it, Python would raise a NameError.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "days"
+   ],
+   "keywords": [
+    [
+     "days",
+     "counter",
+     "variable"
+    ],
+    [
+     "zero",
+     "0",
+     "initialize",
+     "starts at zero"
+    ],
+    [
+     "before",
+     "loop",
+     "NameError",
+     "add"
+    ]
+   ],
+   "misconceptions": [
+    "I thought Python automatically starts a new variable at zero even if I do not assign it first."
+   ],
+   "cloze": "The variable ____ starts at ____ ____ the loop begins.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Lowercase each day code",
+   "statement": "The loop converts schedule to lowercase and checks one character at a time.",
+   "why": "Calling lower ensures uppercase letters like S and U match the lowercase check; without it, uppercase weekend shifts would be missed.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "schedule"
+   ],
+   "keywords": [
+    [
+     "lower",
+     "lowercase",
+     "case"
+    ],
+    [
+     "character",
+     "letter",
+     "code",
+     "one at a time"
+    ],
+    [
+     "uppercase",
+     "missed",
+     "match",
+     "either case"
+    ]
+   ],
+   "misconceptions": [
+    "I thought schedule.lower() permanently changes the original schedule string instead of returning a new lowercase string."
+   ],
+   "cloze": "The loop converts ____ to ____ and checks one ____ at a time.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return if schedule is \"SUm\"?",
+    "call": "print(count_weekend_days(\"SUm\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Check weekend day codes",
+   "statement": "The condition checks whether code is inside the string su.",
+   "why": "Using in checks whether the current letter is either s or u; without this filter, weekday shifts would also be counted.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "code",
+    "su"
+   ],
+   "keywords": [
+    [
+     "condition",
+     "if",
+     "checks",
+     "in"
+    ],
+    [
+     "s",
+     "u",
+     "su",
+     "weekend"
+    ],
+    [
+     "weekday",
+     "filter",
+     "only",
+     "counted"
+    ]
+   ],
+   "misconceptions": [
+    "I thought code in \"su\" only matches the whole two-letter string \"su\" rather than checking for \"s\" or \"u\" separately."
+   ],
+   "cloze": "The ____ checks whether ____ is inside the string ____.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return if schedule is \"mtwrf\"?",
+    "call": "print(count_weekend_days(\"mtwrf\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Increment weekend counter",
+   "statement": "When a weekend code matches, days increases by one.",
+   "why": "Incrementing inside the if block counts only matching weekend shifts; if it were unindented, it would count every character in schedule.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "weekend",
+    "days"
+   ],
+   "keywords": [
+    [
+     "days",
+     "counter",
+     "count"
+    ],
+    [
+     "increases",
+     "adds",
+     "increment",
+     "1"
+    ],
+    [
+     "matching",
+     "indented",
+     "every character",
+     "only"
+    ]
+   ],
+   "misconceptions": [
+    "I thought days += 1 overwrites days with 1 each time instead of adding 1 to its current value."
+   ],
+   "cloze": "When a ____ code matches, ____ ____ by one.",
+   "links": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Return final shift count",
+   "statement": "After the loop finishes, the function returns the total in days.",
+   "why": "Returning after the loop gives the complete count and also returns zero for an empty schedule; putting return inside the loop would stop after the first character.",
+   "section": "s2",
+   "lines": [
+    6,
+    6
+   ],
+   "terms": [
+    "returns",
+    "days"
+   ],
+   "keywords": [
+    [
+     "after",
+     "outside",
+     "finishes",
+     "complete"
+    ],
+    [
+     "returns",
+     "return",
+     "gives back"
+    ],
+    [
+     "empty",
+     "zero",
+     "first character",
+     "stop"
+    ]
+   ],
+   "misconceptions": [
+    "I thought putting return days inside the loop would keep running until all characters are checked."
+   ],
+   "cloze": "After the ____ finishes, the function ____ the total in ____.",
+   "links": [
+    "p1",
+    "p4"
+   ],
+   "case": {
+    "ask": "What does your function return if schedule is an empty string \"\"?",
+    "call": "print(count_weekend_days(\"\"))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def count_weekend_days(schedule):",
+ "tests": [
+  {
+   "name": "ordinary mixed case schedule",
+   "call": "print(count_weekend_days(\"MtwSUs\"))",
+   "stdin": "",
+   "expect": "3"
+  },
+  {
+   "name": "empty schedule",
+   "call": "print(count_weekend_days(\"\"))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "no weekend shifts",
+   "call": "print(count_weekend_days(\"mtwrfMTWRF\"))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "longer multi-week schedule",
+   "call": "print(count_weekend_days(\"mtwrfsuMTWRFSUmtwrfsu\"))",
+   "stdin": "",
+   "expect": "6"
+  }
+ ],
+ "twin_of": "samples/02-count-vowels",
+ "order": 2
+}

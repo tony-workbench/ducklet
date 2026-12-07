@@ -1,0 +1,230 @@
+{
+ "lesson": "05-running-max-3",
+ "title": "Furthest from zero",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize result and sentinel",
+   "statement": "The function starts with an empty list for result and sets furthest to None as a sentinel.",
+   "why": "Using None indicates no number has been seen yet so the first element is always chosen, and starting with an empty list builds a new list without changing nums.",
+   "section": "s2",
+   "lines": [
+    2,
+    3
+   ],
+   "terms": [
+    "empty list",
+    "none"
+   ],
+   "keywords": [
+    [
+     "empty list",
+     "new list",
+     "result"
+    ],
+    [
+     "none",
+     "sentinel",
+     "no number seen"
+    ]
+   ],
+   "misconceptions": [
+    "Setting furthest to None means the function will return None when the input list is empty."
+   ],
+   "cloze": "The function starts with an ____ for result and sets furthest to ____ as a ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Loop over input numbers",
+   "statement": "The for loop visits each number in nums in order and does not run if nums is empty.",
+   "why": "Processing elements from left to right tracks the running maximum distance so far, and skipping the loop on an empty list leaves result empty.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "empty"
+   ],
+   "keywords": [
+    [
+     "loop",
+     "iterate",
+     "each number"
+    ],
+    [
+     "in order",
+     "left to right",
+     "so far"
+    ],
+    [
+     "empty",
+     "skipped",
+     "does not run"
+    ]
+   ],
+   "misconceptions": [
+    "If nums is empty, the for loop still runs once with n set to None."
+   ],
+   "cloze": "The ____ visits each number in nums in order and does not run if nums is ____.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return if the input list is empty []?",
+    "call": "print(furthest_from_zero([]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Compare distance from zero",
+   "statement": "The condition checks whether furthest is None first, or if the absolute value of n is strictly greater than that of furthest.",
+   "why": "Checking None first prevents calling abs on None through short-circuit evaluation, and using strict greater-than keeps the earlier number on a tie.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "absolute value",
+    "strictly greater"
+   ],
+   "keywords": [
+    [
+     "abs",
+     "absolute value",
+     "distance from zero"
+    ],
+    [
+     "strictly greater",
+     "tie",
+     "earlier number"
+    ],
+    [
+     "none first",
+     "short-circuit",
+     "avoid error"
+    ]
+   ],
+   "misconceptions": [
+    "Using >= instead of > would produce the exact same output on ties."
+   ],
+   "cloze": "The condition checks whether furthest is None first, or if the ____ of n is ____ than that of furthest.",
+   "links": [
+    "p1",
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return when given [3, -3, 2]?",
+    "call": "print(furthest_from_zero([3, -3, 2]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Append current furthest value",
+   "statement": "At the end of each iteration, the loop appends furthest to result.",
+   "why": "Placing append outside the if block ensures result has one entry for every position in nums even when n does not beat furthest.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "each iteration",
+    "appends"
+   ],
+   "keywords": [
+    [
+     "each iteration",
+     "every iteration",
+     "always"
+    ],
+    [
+     "outside the if",
+     "even when not updated",
+     "same length"
+    ]
+   ],
+   "misconceptions": [
+    "I should indent result.append(furthest) inside the if block so only new maximums are added."
+   ],
+   "cloze": "At the end of ____, the loop ____ furthest to result.",
+   "links": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your function return if the input is [-5, 2, -1]?",
+    "call": "print(furthest_from_zero([-5, 2, -1]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Return the new list",
+   "statement": "After the loop finishes, the function returns the result list.",
+   "why": "Returning result after the loop completes gives back the full sequence of furthest-so-far values without mutating nums.",
+   "section": "s2",
+   "lines": [
+    8,
+    8
+   ],
+   "terms": [
+    "returns"
+   ],
+   "keywords": [
+    [
+     "return",
+     "gives back",
+     "output"
+    ],
+    [
+     "after the loop",
+     "new list",
+     "without mutating"
+    ]
+   ],
+   "misconceptions": [
+    "The return statement should be inside the for loop so it returns the updated list on each step."
+   ],
+   "cloze": "After the loop finishes, the function ____ the ____.",
+   "links": [
+    "p1",
+    "p4"
+   ]
+  }
+ ],
+ "starter": "def furthest_from_zero(nums):",
+ "tests": [
+  {
+   "name": "ordinary case",
+   "call": "print(furthest_from_zero([2, -5, 3, -4, 7]))",
+   "stdin": "",
+   "expect": "[2, -5, -5, -5, 7]"
+  },
+  {
+   "name": "empty list",
+   "call": "print(furthest_from_zero([]))",
+   "stdin": "",
+   "expect": "[]"
+  },
+  {
+   "name": "zero and ties",
+   "call": "print(furthest_from_zero([0, -3, 3, 2, -3]))",
+   "stdin": "",
+   "expect": "[0, -3, -3, -3, -3]"
+  },
+  {
+   "name": "larger list",
+   "call": "print(furthest_from_zero([1, -2, 2, -4, 3, 5, -5, 10, -9, -11, 8]))",
+   "stdin": "",
+   "expect": "[1, -2, -2, -4, -4, 5, 5, 10, 10, -11, -11]"
+  }
+ ],
+ "twin_of": "samples/05-running-max",
+ "order": 3
+}

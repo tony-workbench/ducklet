@@ -1,0 +1,237 @@
+{
+ "lesson": "06-word-counts-1",
+ "title": "Count Letter Grades",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize empty dictionary",
+   "statement": "Before the loop starts, counts is initialized as an empty dictionary to store each grade and its frequency.",
+   "why": "The dictionary must exist before we add any keys to it, and creating it inside the loop would reset all counts on every iteration.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "counts"
+   ],
+   "keywords": [
+    [
+     "empty dictionary",
+     "blank dict",
+     "{}"
+    ],
+    [
+     "before the loop",
+     "once at the start",
+     "outside the loop"
+    ],
+    [
+     "store",
+     "keep track",
+     "record"
+    ]
+   ],
+   "misconceptions": [
+    "I can initialize counts inside the loop so it stays fresh for each grade."
+   ],
+   "cloze": "Before the loop starts, ____ is initialized as an ____ to store each grade and its ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Loop over grades",
+   "statement": "The for loop iterates through each grade string in the input list one by one.",
+   "why": "We need to visit every element in the list so that every grade contributes to the final tally.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "for loop",
+    "iterates",
+    "input list"
+   ],
+   "keywords": [
+    [
+     "for loop",
+     "loop",
+     "iterate"
+    ],
+    [
+     "each grade",
+     "every element",
+     "every item"
+    ],
+    [
+     "tally",
+     "count",
+     "total"
+    ]
+   ],
+   "misconceptions": [
+    "The loop variable grade holds the index number of each item rather than the string itself."
+   ],
+   "cloze": "The ____ ____ through each grade string in the ____ one by one.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Normalize grade case",
+   "statement": "Calling upper() converts each grade to uppercase before using it as a dictionary key.",
+   "why": "Without converting to uppercase, lowercase and uppercase versions of the same letter would be counted as separate keys.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "upper()",
+    "uppercase"
+   ],
+   "keywords": [
+    [
+     "upper",
+     "uppercase",
+     "capitalize"
+    ],
+    [
+     "same letter",
+     "separate keys",
+     "combined",
+     "case"
+    ]
+   ],
+   "misconceptions": [
+    "Calling grade.upper() modifies the original string inside the grades list."
+   ],
+   "cloze": "Calling ____ converts each grade to ____ before using it as a ____.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does grade_counts([\"a\", \"A\", \"b\"]) return?",
+    "call": "print(grade_counts([\"a\", \"A\", \"b\"]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Default count with get",
+   "statement": "Using get(letter, 0) retrieves the current count or defaults to zero before adding one.",
+   "why": "If we accessed counts[letter] directly on a grade's first appearance, Python would raise a KeyError.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "get"
+   ],
+   "keywords": [
+    [
+     "get",
+     "default",
+     "0",
+     "zero"
+    ],
+    [
+     "first appearance",
+     "not in",
+     "missing",
+     "KeyError"
+    ]
+   ],
+   "misconceptions": [
+    "The get method automatically adds the key with value 0 into the dictionary if it is missing."
+   ],
+   "cloze": "Using ____(letter, 0) retrieves the current count or ____ before ____.",
+   "links": [
+    "p1",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does grade_counts([\"C\", \"C\"]) return?",
+    "call": "print(grade_counts([\"C\", \"C\"]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Return final dictionary",
+   "statement": "The return statement sends back the completed counts dictionary after the loop finishes.",
+   "why": "Returning outside the loop ensures all grades are processed first, and if the input list is empty it returns an empty dictionary.",
+   "section": "s2",
+   "lines": [
+    6,
+    6
+   ],
+   "terms": [
+    "counts"
+   ],
+   "keywords": [
+    [
+     "return",
+     "send back",
+     "output"
+    ],
+    [
+     "after the loop",
+     "outside the loop",
+     "finished"
+    ],
+    [
+     "empty list",
+     "empty dictionary",
+     "{}"
+    ]
+   ],
+   "misconceptions": [
+    "If I put return counts inside the loop, it will still count all the grades before returning."
+   ],
+   "cloze": "The ____ sends back the completed ____ dictionary ____ finishes.",
+   "links": [
+    "p1",
+    "p2",
+    "p4"
+   ],
+   "case": {
+    "ask": "What does grade_counts([]) return when given an empty list?",
+    "call": "print(grade_counts([]))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def grade_counts(grades):",
+ "tests": [
+  {
+   "name": "mixed case grades",
+   "call": "print(grade_counts([\"A\", \"b\", \"a\", \"C\"]))",
+   "stdin": "",
+   "expect": "{'A': 2, 'B': 1, 'C': 1}"
+  },
+  {
+   "name": "empty list",
+   "call": "print(grade_counts([]))",
+   "stdin": "",
+   "expect": "{}"
+  },
+  {
+   "name": "single lowercase grade",
+   "call": "print(grade_counts([\"f\"]))",
+   "stdin": "",
+   "expect": "{'F': 1}"
+  },
+  {
+   "name": "many repeated grades",
+   "call": "print(grade_counts([\"a\", \"B\", \"c\", \"A\", \"b\", \"D\", \"f\", \"A\", \"C\", \"b\", \"a\", \"F\"]))",
+   "stdin": "",
+   "expect": "{'A': 4, 'B': 3, 'C': 2, 'D': 1, 'F': 2}"
+  }
+ ],
+ "twin_of": "samples/06-word-counts",
+ "order": 1
+}

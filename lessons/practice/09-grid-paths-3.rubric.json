@@ -1,0 +1,241 @@
+{
+ "lesson": "09-grid-paths-3",
+ "title": "Packing fruit gift bags",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Remaining fruit parameters",
+   "statement": "The parameters apples and oranges represent how many apples and oranges remain to be packed.",
+   "why": "The recursive calls need updated counts of the remaining fruit so each step works on a smaller subproblem.",
+   "section": "s2",
+   "lines": [
+    1,
+    1
+   ],
+   "terms": [
+    "parameters",
+    "remain",
+    "subproblem"
+   ],
+   "keywords": [
+    [
+     "parameters",
+     "arguments",
+     "inputs"
+    ],
+    [
+     "remaining",
+     "left",
+     "leftover"
+    ],
+    [
+     "smaller",
+     "subproblem",
+     "count"
+    ]
+   ],
+   "misconceptions": [
+    "I thought apples and oranges store how many fruits have already been packed into bags."
+   ],
+   "cloze": "The ____ apples and oranges represent how many apples and oranges ____ to be packed.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Zero fruit base case",
+   "statement": "When either apples or oranges is zero, the function returns 1 as the base case.",
+   "why": "With only one kind of fruit left there is only one sequence of single-fruit bags, and stopping at zero prevents negative counts and infinite recursion.",
+   "section": "s2",
+   "lines": [
+    2,
+    3
+   ],
+   "terms": [
+    "sequence"
+   ],
+   "keywords": [
+    [
+     "zero",
+     "0",
+     "empty",
+     "runs out"
+    ],
+    [
+     "base case",
+     "stops",
+     "terminates"
+    ],
+    [
+     "only one",
+     "1 way",
+     "single sequence"
+    ]
+   ],
+   "misconceptions": [
+    "I thought returning 1 when one fruit is zero only handles the case where both counts are zero."
+   ],
+   "cloze": "When either apples or oranges is zero, the function returns 1 as the ____.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return if you call pack_ways(0, 3)?",
+    "call": "print(pack_ways(0, 3))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Single-fruit bag choices",
+   "statement": "The first two recursive calls model packing either one apple or one orange into the next bag.",
+   "why": "Subtracting 1 from apples or from oranges accounts for the two single-fruit bag options before counting ways to pack the rest.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "recursive calls",
+    "single-fruit",
+    "subtracting"
+   ],
+   "keywords": [
+    [
+     "one apple",
+     "apples - 1",
+     "single apple"
+    ],
+    [
+     "one orange",
+     "oranges - 1",
+     "single orange"
+    ],
+    [
+     "next bag",
+     "remaining",
+     "rest"
+    ]
+   ],
+   "misconceptions": [
+    "I thought pack_ways(apples - 1, oranges) removes all apples at once instead of just one."
+   ],
+   "cloze": "The first two ____ model packing either one apple or one orange into the next bag.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Mixed bag choice",
+   "statement": "The third recursive call models packing one apple and one orange together in the next bag.",
+   "why": "Reducing both counts by 1 is safe here because the base case already ensured neither fruit count is zero.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "recursive call",
+    "both counts",
+    "base case"
+   ],
+   "keywords": [
+    [
+     "one of each",
+     "both",
+     "apple and orange"
+    ],
+    [
+     "base case",
+     "non-zero",
+     "neither is zero"
+    ]
+   ],
+   "misconceptions": [
+    "I thought subtracting 1 from both could make a count negative even after the base case check."
+   ],
+   "cloze": "The third ____ models packing one apple and one orange together in the next bag.",
+   "links": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Summing sequence counts",
+   "statement": "Adding the three recursive results combines the sequence counts from all valid first-bag choices.",
+   "why": "Because the three bag choices are mutually exclusive ways to start the sequence, their counts must be added to get the total.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "mutually exclusive",
+    "sequence counts",
+    "total"
+   ],
+   "keywords": [
+    [
+     "add",
+     "sum",
+     "plus",
+     "combines"
+    ],
+    [
+     "three choices",
+     "three options",
+     "mutually exclusive"
+    ],
+    [
+     "total",
+     "all sequences",
+     "all ways"
+    ]
+   ],
+   "misconceptions": [
+    "I thought we should multiply the three recursive results instead of adding them."
+   ],
+   "cloze": "Adding the three recursive results combines the ____ from all valid first-bag choices.",
+   "links": [
+    "p3",
+    "p4"
+   ],
+   "case": {
+    "ask": "What does your function return if you call pack_ways(2, 1)?",
+    "call": "print(pack_ways(2, 1))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def pack_ways(apples, oranges):",
+ "tests": [
+  {
+   "name": "both fruits zero",
+   "call": "print(pack_ways(0, 0))",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "only apples left",
+   "call": "print(pack_ways(3, 0))",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "small mixed counts",
+   "call": "print(pack_ways(2, 1))",
+   "stdin": "",
+   "expect": "5"
+  },
+  {
+   "name": "larger fruit counts",
+   "call": "print(pack_ways(5, 4))",
+   "stdin": "",
+   "expect": "681"
+  }
+ ],
+ "twin_of": "samples/09-grid-paths",
+ "order": 3
+}

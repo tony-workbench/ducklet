@@ -1,0 +1,783 @@
+/* The code steps (write, trace, explain) as an IDE-style workspace: a header row, then panels in columns. */
+
+/* --- code panels ----------------------------------------------------------------------------------------- */
+
+.code {
+  margin: 0;
+  padding: 10px 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font: 13.5px/1.65 var(--mono);
+  overflow: auto;
+  counter-reset: line;
+}
+.code-line { --row: var(--paper); display: grid; grid-template-columns: 3.1em max-content; width: max-content; min-width: 100%; padding-right: 14px; background: var(--row); transition: background-color 0.25s ease; }
+/* the line number stays put when a long line is scrolled sideways; its left edge carries the part's colour */
+.code-line::before {
+  counter-increment: line; content: counter(line); position: sticky; left: 0; z-index: 1;
+  padding-right: 14px; background: var(--row); box-shadow: inset 3px 0 0 var(--mark, transparent);
+  color: var(--overlay2); text-align: right; user-select: none;
+}
+.code-text { white-space: pre; }
+.code-line.lit { --row: var(--lit-bg); --mark: var(--lavender); }
+.code-line.lit::before { color: var(--blue-ink); }
+.code-line.lit-next { --row: rgba(116, 199, 236, 0.12); --mark: var(--sapphire); }
+.code-line.lit-error { --row: var(--red-bg); --mark: var(--red); }
+/* a long line can be scrolled to: the scroll bar shows, also where the system hides it until scrolling */
+.code::-webkit-scrollbar, .editor::-webkit-scrollbar, .test-io dd::-webkit-scrollbar, .rich-code::-webkit-scrollbar { width: 8px; height: 8px; }
+.code::-webkit-scrollbar-thumb, .editor::-webkit-scrollbar-thumb, .test-io dd::-webkit-scrollbar-thumb, .rich-code::-webkit-scrollbar-thumb { background: var(--surface1); border-radius: 4px; }
+.code::-webkit-scrollbar-track, .editor::-webkit-scrollbar-track, .test-io dd::-webkit-scrollbar-track, .rich-code::-webkit-scrollbar-track { background: transparent; }
+.code::-webkit-scrollbar-corner, .editor::-webkit-scrollbar-corner { background: transparent; }
+
+/* Python in Catppuccin Latte; strings, numbers and comments a shade darker so they keep 4.5:1 on white */
+.tok-kw { color: var(--mauve); }
+.tok-str { color: #a6e3a1; }
+.tok-num { color: #fab387; }
+.tok-com { color: var(--subtext0); font-style: italic; }
+.tok-fn { color: var(--blue); }
+
+/* --- the workspace header: steps, title, the step's actions ------------------------------------------------ */
+
+.page.code-page { max-width: 1480px; padding: 14px 24px 32px; }
+.code-head { display: flex; align-items: center; gap: 10px 18px; min-height: 44px; margin-bottom: 14px; }
+.code-head h1 { font-size: 20px; line-height: 1.25; min-width: 0; }
+
+.code-steps {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--mantle);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  counter-reset: step;
+}
+.code-step {
+  counter-increment: step;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 7px;
+  border-radius: 6px;
+  font: 500 13px/1 var(--sans);
+  color: var(--subtext0);
+  white-space: nowrap;
+}
+.code-step::before {
+  content: counter(step);
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--surface1);
+  font: 600 11px/1 var(--sans);
+}
+.code-step.done { color: var(--teal-ink); padding-left: 11px; }
+.code-step.done::before { content: none; }
+.code-step[aria-current="step"] { background: var(--paper); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(84, 64, 40, 0.15); }
+.code-step[aria-current="step"]::before { background: var(--duck); border-color: var(--duck); color: var(--on-light); }
+.code-steps .sep { color: var(--overlay0); font-size: 12px; padding: 0 1px; }
+/* a step that can be opened from here is a button filling its item */
+.code-step.can-go { padding: 0; }
+.code-step.can-go::before { margin-left: 7px; margin-right: -7px; }
+.code-step.done.can-go::before { margin: 0; }
+.step-go {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 5px 11px 5px 14px; border: 0; border-radius: 6px;
+  background: none; color: inherit; font: inherit; cursor: pointer;
+}
+.code-step.done .step-go { padding-left: 11px; }
+.step-go:hover { background: var(--paper); color: var(--blue-ink); }
+.step-go:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+
+/* --- the one big line: what matters now ---------------------------------------------------------------- */
+
+.status-line {
+  display: flex; align-items: center; gap: 12px 20px; margin-bottom: 18px; padding: 16px 20px;
+  background: var(--mantle); border-left: 6px solid var(--overlay0); border-radius: 12px;
+}
+.status-main { flex: 1; min-width: 0; }
+.status-act:empty { display: none; }
+.status-act .btn { min-height: 46px; padding: 0 20px; font-size: 16px; }
+.status-text { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font: 700 26px/1.3 var(--sans); color: var(--ink); }
+.status-text code { padding: 1px 8px; border-radius: 6px; background: var(--mantle); font: 600 0.9em/1.3 var(--mono); }
+.status-label { margin-bottom: 4px; font: 600 13px/1.3 var(--sans); color: var(--blue-ink); text-transform: uppercase; letter-spacing: 0.04em; }
+.status-sub { margin-top: 4px; font-size: 15px; color: var(--soft); }
+.status-line.pass, .status-line.reveal.right { border-left-color: var(--green); background: var(--teal-bg); }
+.status-line.pass .status-text, .status-line.reveal.right .status-text { color: var(--teal-ink); }
+.status-line.fail, .status-line.reveal.wrong { border-left-color: var(--red); background: var(--red-bg); }
+.status-line.fail .status-text, .status-line.reveal.wrong .status-text { color: var(--red-ink); }
+.status-line.reveal.guess { border-left-color: var(--yellow); background: var(--amber-bg); }
+.status-line.ask { border-left-color: var(--blue); background: var(--blue-bg); }
+.status-line .mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 700 17px/1 var(--sans); color: var(--on-light); background: var(--overlay1); }
+.status-line.reveal.right .mark { background: var(--green); }
+.status-line.reveal.wrong .mark { background: var(--red); }
+.status-line.reveal.guess .mark { background: var(--yellow); }
+.status-line .say { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; max-width: 620px; margin-top: 12px; }
+.status-line .say-box { min-height: 46px; font-size: 16px; }
+.status-line .say .btn { min-height: 46px; padding: 0 20px; }
+
+/* --- the columns ------------------------------------------------------------------------------------------ */
+
+.code-work { display: grid; gap: 16px; align-items: start; }
+.code-page { --friend-w: clamp(230px, 22vw, 320px); }
+.code-work.write {
+  grid-template-columns: minmax(250px, 30fr) minmax(0, 45fr) var(--friend-w);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "problem editor side" "tests editor side";
+}
+.code-work.trace {
+  grid-template-columns: minmax(280px, 31fr) minmax(0, 44fr) var(--friend-w);
+  grid-template-areas: "code stage side";
+}
+
+.problem-panel { grid-area: problem; padding: 4px 0 0; }
+.problem-panel .panel-title, .tests-panel .panel-title { margin-bottom: 8px; }
+.problem-text { font-size: 15px; line-height: 1.6; white-space: pre-wrap; }
+.tests-panel { grid-area: tests; padding: 0; }
+/* the code is the one white surface of a step */
+.editor-panel, .trace-code { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.editor-panel { grid-area: editor; overflow: hidden; min-width: 0; }
+
+/* the editor: a toolbar, then line numbers beside a plain textarea */
+.write-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+
+.editor-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); height: clamp(300px, calc(100dvh - 250px), 640px); background: var(--paper); }
+.editor-wrap:focus-within { box-shadow: inset 0 0 0 2px rgba(114, 135, 253, 0.55); }
+.editor-gutter {
+  min-width: 3.4em;
+  padding: 12px 12px 12px 10px;
+  overflow: hidden;
+  background: var(--mantle);
+  border-right: 1px solid var(--line);
+  color: var(--soft);
+  font: 14px/1.6 var(--mono);
+  text-align: right;
+  user-select: none;
+}
+.editor-gutter span { display: block; }
+.editor {
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.6 var(--mono);
+  tab-size: 4;
+  resize: none;
+  white-space: pre;
+  overflow: auto;
+}
+.editor:focus { outline: none; }
+.editor-panel .editor { height: 100%; }
+/* with the puzzle open the editor gives up height, so the puzzle is in view under it */
+.editor-panel:has(.puzzle-box:not([hidden])) .editor-wrap { height: clamp(200px, calc(100dvh - 560px), 360px); }
+
+/* the tests: one row each, the expected output and, when it fails, what yours printed */
+.tests { display: grid; gap: 8px; }
+.test { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 6px 10px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: transparent; }
+.test-mark { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; border: 1.5px solid var(--surface2); background: var(--paper); color: var(--subtext0); font: 700 12px/1 var(--sans); }
+.test.pass .test-mark, .test.fail .test-mark { border: 0; }
+.test.pass { border-color: var(--teal-line); background: var(--teal-bg); }
+.test.pass .test-mark { background: var(--green); color: var(--on-light); }
+.test.fail { border-color: var(--red-line); background: var(--red-bg); }
+.test.fail .test-mark { background: var(--red); color: var(--on-light); }
+.test-name { font: 600 14px/1.4 var(--sans); }
+.test-io { grid-column: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 10px; font-size: 12.5px; }
+.test-io dt { color: var(--soft); padding-top: 1px; }
+/* long code wraps at its spaces, never in the middle of a name unless a single word is wider than the row */
+.test-io dd { min-width: 0; padding: 1px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); color: var(--ink); font: 12.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: break-word; }
+.test.fail .test-io dd:last-of-type { color: var(--red-ink); font-weight: 600; }
+
+/* the puzzle in help step 3: the solution's lines, shuffled, to drag into order */
+.puzzle-box { padding: 12px 14px 14px; border-top: 1px solid var(--line); background: var(--mantle); }
+.puzzle-box .hint-head { margin-bottom: 4px; }
+.parsons { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; margin-top: 8px; }
+.parsons-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  font: 13.5px/1.5 var(--mono);
+  cursor: grab;
+}
+.parsons-text { min-width: 0; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.parsons-line.dragging { opacity: 0.5; }
+.parsons-line.right { border-color: var(--teal-line); background: var(--teal-bg); }
+.parsons-move { display: inline-flex; gap: 2px; flex: none; }
+.parsons-move .link { padding: 4px 6px; text-decoration: none; font-size: 14px; }
+.puzzle-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+.puzzle-foot .hint-note { margin: 0; }
+
+/* --- the friend's panel: the friend, their line right under them, then what you answer -------------------- */
+
+.code-side {
+  grid-area: side;
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+/* the same card on every step, the size of the Explain step's: the friend from head to knees */
+.code-friend { display: flex; justify-content: center; width: 100%; aspect-ratio: 840 / 1125; overflow: hidden; }
+.code-friend .friend { flex: none; width: 100%; }
+.code-side .speech { padding: 12px 16px; background: var(--paper); border-color: var(--line); box-shadow: none; }
+.code-side .speech::after { top: -7px; right: auto; left: calc(50% - 6px); background: var(--paper); transform: rotate(-45deg); }
+.code-side .speech-text { font-size: 17px; line-height: 1.5; }
+/* nothing said yet, or the friend's question is the card below: no empty bubble */
+.code-side .speech:has(.speech-text:empty), .code-side.awaiting .speech { display: none; }
+.side-slot:empty { display: none; }
+.code-side .say { grid-template-columns: minmax(0, 1fr) auto; }
+.code-side .say-box { min-height: 44px; font-size: 14.5px; }
+.code-side .say .btn { min-height: 44px; padding: 0 14px; }
+
+/* --- trace -------------------------------------------------------------------------------------------- */
+
+.trace-code { grid-area: code; overflow: hidden; min-width: 0; }
+.panel-bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.panel-bar .panel-title { flex: none; }
+select.trace-test {
+  min-width: 0;
+  flex: 1;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 0 32px 0 10px;
+  border: 1px solid var(--surface1);
+  border-radius: 6px;
+  background-color: var(--paper);
+  font: 500 13.5px/1 var(--sans);
+}
+.trace-code .code { border: 0; border-radius: 0; max-height: calc(100dvh - 260px); }
+.trace-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--line); }
+.trace-nav .link { margin-left: auto; }
+
+.trace-stage { grid-area: stage; min-width: 0; }
+.trace-holder { display: grid; gap: 12px; }
+.tr-where { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13.5px; color: var(--soft); }
+.tr-step { padding: 3px 9px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font: 600 12.5px/1.3 var(--sans); color: var(--ink); }
+.tr-err { color: var(--red-ink); font-weight: 600; }
+.tr-stage { position: relative; padding: 4px 0 0; min-height: 200px; }
+.tr-head { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; font: 600 12.5px/1 var(--sans); color: var(--subtext1); margin-bottom: 10px; }
+.tr-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+.tr-frames, .tr-heap { display: grid; gap: 10px; align-content: start; position: relative; z-index: 1; }
+.tr-frame { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--mantle); }
+.tr-frame.tr-top { border-color: rgba(180, 190, 254, 0.45); background: var(--lit-bg); }
+.tr-fname { font: 600 12.5px/1.2 var(--mono); color: var(--subtext1); margin-bottom: 6px; }
+.tr-var { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: baseline; padding: 3px 6px; border-radius: 5px; }
+.tr-name { font: 600 13px/1.4 var(--mono); color: var(--c, var(--ink)); }
+.tr-val { font: 13px/1.4 var(--mono); overflow-wrap: anywhere; }
+.tr-ref { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.tr-past { grid-column: 2; font: 11.5px/1.35 var(--mono); color: var(--soft); }
+.tr-ret .tr-name { color: var(--teal-ink); }
+.tr-empty { font-size: 12.5px; color: var(--soft); }
+.tr-obj { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--mantle); }
+.tr-type { font: 600 11px/1 var(--mono); color: var(--soft); margin-bottom: 5px; }
+.tr-items { display: flex; flex-wrap: wrap; gap: 0; }
+.tr-item { display: grid; justify-items: center; min-width: 30px; padding: 2px 6px; border: 1px solid var(--surface0); margin: -0.5px; background: var(--paper); }
+.tr-idx { font: 10px/1.3 var(--mono); color: var(--soft); }
+.tr-flash { animation: flash 1.1s ease; }
+@keyframes flash { 0% { background: var(--amber-bg); box-shadow: 0 0 0 2px var(--amber); } 100% { background: transparent; box-shadow: none; } }
+.tr-arrows { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.tr-arrows path { fill: none; stroke: var(--subtext0); stroke-width: 1.4; opacity: 0.7; }
+.tr-arrows circle { fill: var(--subtext0); }
+.tr-print { padding: 10px 14px 12px; border-top: 1px solid var(--line); }
+.tr-label { font: 600 12.5px/1 var(--sans); color: var(--subtext1); }
+.tr-out { margin: 8px 0 0; padding: 8px 10px; border-radius: 6px; background: var(--mantle); border: 1px solid var(--line); font: 13px/1.5 var(--mono); white-space: pre-wrap; }
+.tr-out:empty::before { content: "Nothing printed yet"; color: var(--soft); font-family: var(--sans); font-size: 12.5px; }
+
+@media (prefers-reduced-motion: reduce) { .tr-flash { animation: none; } }
+.tr-obj.tr-fn { padding: 6px 10px; }
+
+/* --- add your own code, skill map ------------------------------------------------------------------------ */
+
+.add-code { display: grid; gap: 6px; margin-top: 18px; }
+.field-label { font: 600 13px/1.3 var(--sans); color: var(--subtext1); margin-top: 10px; }
+.field-label:first-child { margin-top: 0; }
+.add-code .field { width: 100%; padding: 9px 12px; border: 1px solid var(--surface1); border-radius: 8px; background: var(--paper); color: var(--ink); font: 15px/1.5 var(--sans); }
+.add-code .field:focus, .add-code .editor:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30, 102, 245, 0.15); }
+.add-code .editor { min-height: 240px; border: 1px solid var(--surface1); border-radius: 8px; background: var(--paper); resize: vertical; }
+.add-code .actions { margin-top: 12px; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 20px; }
+.skill { padding: 14px 0; border-top: 1px solid var(--line); }
+.skill-name { font: 600 15px/1.3 var(--sans); margin-bottom: 8px; }
+.skill-count { font: 400 13px/1 var(--sans); color: var(--soft); }
+.skill-bar { display: grid; grid-template-columns: 84px minmax(0, 1fr) 64px; gap: 10px; align-items: center; margin-top: 6px; font-size: 13px; }
+.skill-label { color: var(--soft); }
+.skill-track { height: 6px; border-radius: 99px; background: var(--mantle); overflow: hidden; }
+.skill-track i { display: block; height: 100%; border-radius: 99px; }
+.skill-track i[data-level="good"] { background: var(--green); }
+.skill-track i[data-level="some"] { background: var(--yellow); }
+.skill-track i[data-level="low"] { background: var(--red); }
+.skill-num { text-align: right; color: var(--soft); white-space: nowrap; font-family: var(--mono); font-size: 12px; }
+
+/* --- explain: the learner's code beside the conversation -------------------------------------------------- */
+
+.session.has-code {
+  max-width: 1480px;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr) var(--friend-w);
+  grid-template-rows: auto auto auto auto auto auto minmax(0, 1fr);
+  grid-template-areas: "title title title" "code thoughts friend" "code speech friend" "code hint friend" "code panel friend" "code tools friend" "code . friend";
+  column-gap: 20px;
+}
+.s-code { grid-area: code; align-self: start; position: sticky; top: 16px; max-height: calc(100dvh - var(--bar) - 80px); overflow: auto; border-radius: 10px; }
+.s-code .code { font-size: 13px; box-shadow: var(--shadow); }
+.code-line[data-status="clear"] { --mark: var(--green); }
+.code-line[data-status="vague"] { --mark: var(--yellow); }
+.code-line[data-status="wrong"] { --mark: var(--red); }
+.code-line[data-status="clear"].lit, .code-line[data-status="vague"].lit { --mark: var(--lavender); }
+/* what the margin colours mean, as three small swatches */
+.margin-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12.5px; color: var(--soft); }
+.margin-key span { display: inline-flex; align-items: center; gap: 6px; }
+.margin-key span::before { content: ""; width: 3px; height: 12px; border-radius: 1px; background: var(--green); }
+.margin-key span[data-status="vague"]::before { background: var(--yellow); }
+.margin-key span[data-status="wrong"]::before { background: var(--red); }
+
+/* --- the end page of a code session ------------------------------------------------------------------------ */
+
+.code-end { margin-bottom: 20px; }
+.code-conclusion { font: 500 16px/1.5 var(--sans); margin-bottom: 14px; padding: 12px 16px; border-left: 3px solid var(--blue); }
+.code-end-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.code-end-grid > div { padding: 14px 0 0; border-top: 1px solid var(--line); min-width: 0; }
+.code-end-grid .code { border-radius: 8px; box-shadow: none; }
+.code-end h2 { margin-bottom: 10px; font-size: 14px; }
+.tests.compact { margin-top: 0; gap: 6px; }
+.tests.compact .test { grid-template-columns: 20px minmax(0, 1fr); padding: 6px 10px; align-items: center; }
+.pred-head { margin-top: 18px; }
+.preds-wrap { overflow-x: auto; }
+.preds { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.preds code { padding: 0 4px; border-radius: 4px; background: var(--mantle); font: 0.92em/1.4 var(--mono); }
+.preds th { text-align: left; font: 600 12px/1.2 var(--sans); color: var(--subtext1); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.preds td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.preds td.quote { font-style: italic; }
+.preds td.mark { font: 700 15px/1 var(--sans); text-align: center; }
+.preds tr[data-mark="right"] td.mark { color: var(--teal-ink); }
+.preds tr[data-mark="wrong"] td.mark { color: var(--red-ink); }
+
+/* --- results: the leak test ----------------------------------------------------------------------------- */
+
+.leak-totals { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 24px; }
+.leak-totals div { display: grid; gap: 6px; min-width: 220px; padding: 14px 18px; background: var(--mantle); border-radius: 10px; }
+.leak-totals .pct { font: 700 28px/1 var(--sans); letter-spacing: -0.02em; }
+.leak-totals div[data-grade="bad"] .pct { color: var(--red-ink); }
+.leak-totals div[data-grade="good"] .pct { color: var(--teal-ink); }
+.leak-totals div span:last-child { font-size: 13.5px; color: var(--soft); }
+.results.leaks th, .results.leaks td { vertical-align: top; }
+.results.leaks th[scope="row"] { width: 26%; }
+.results.leaks th[scope="row"] .kicker { font-family: var(--mono); font-size: 12px; margin-bottom: 2px; }
+.results.leaks th[scope="row"] p { margin-top: 4px; font-size: 13.5px; }
+.results.leaks td.leak-line { width: 37%; font-size: 13.5px; }
+.results.leaks td.leak-line p { margin-top: 6px; }
+.results.leaks td.leak-line[data-grade="good"] { background: none; }
+.results.leaks td.leak-line[data-grade="bad"] { background: var(--red-bg); }
+.leak-mark { display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--teal-bg); font: 600 11.5px/1 var(--sans); color: var(--teal-ink); }
+td[data-grade="bad"] .leak-mark { background: var(--paper); color: var(--red-ink); }
+
+/* --- middle and narrow widths --------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .code-work.write {
+    grid-template-columns: minmax(0, 1fr) var(--friend-w);
+    grid-template-rows: none;
+    grid-template-areas: "problem side" "editor side" "tests side";
+  }
+  .code-work.trace { grid-template-columns: minmax(0, 1fr) var(--friend-w); grid-template-areas: "code side" "stage side"; }
+  .editor-wrap { height: clamp(280px, 50dvh, 520px); }
+  .session.has-code {
+    grid-template-columns: minmax(0, 1fr) var(--friend-w);
+    grid-template-rows: auto auto auto auto auto auto auto minmax(0, 1fr);
+    grid-template-areas: "title title" "code code" "thoughts friend" "speech friend" "hint friend" "panel friend" "tools friend" ". friend";
+  }
+  .s-code { position: static; margin: 0 0 14px; max-height: 40vh; }
+}
+
+@media (max-width: 860px) {
+  .code-end-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 820px) {
+  /* the session on the learner's code, in one column: the same order as app.css gives a session without code */
+  .session.has-code {
+    grid-template-columns: 80px minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "title title" "code code" "thoughts thoughts" "friend speech" "held held" "hint hint" "tools tools" "panel panel";
+    column-gap: 10px;
+  }
+  .s-code { max-height: 36vh; margin: 0 0 12px; }
+  .page.code-page { padding: 10px 12px 32px; }
+  .code-head { flex-wrap: wrap; gap: 8px 10px; margin-bottom: 10px; }
+  .code-head h1 { order: 2; flex-basis: 100%; font-size: 18px; }
+  /* the page scrolls in one column here: the line stays at the top, so a run's result is seen where you are */
+  .status-line { position: sticky; top: 0; z-index: 5; flex-wrap: wrap; margin: 0 -12px 12px; padding: 12px 14px; border-width: 0 0 1px 5px; border-radius: 0; box-shadow: 0 6px 14px -10px rgba(84, 64, 40, 0.45); }
+  .status-text { font-size: 21px; }
+  .status-act { flex-basis: 100%; }
+  .status-act .btn { width: 100%; }
+  .code-side.trace-side.awaiting, .code-side.trace-side:has(.speech-text:empty) { display: none; }
+  .code-step { padding: 5px 9px 5px 6px; }
+  .code-work { gap: 12px; }
+  .code-work.write { grid-template-columns: minmax(0, 1fr); grid-template-areas: "problem" "tests" "editor" "side"; }
+  .code-work.trace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "code" "side" "stage"; }
+  .editor-wrap, .editor-panel:has(.puzzle-box:not([hidden])) .editor-wrap { height: 220px; }
+  .write-tools { gap: 6px; padding: 8px 10px; }
+  .trace-code .code { max-height: 46vh; }
+
+  /* the friend as a small portrait beside their line */
+  .code-side {
+    position: static;
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    grid-template-areas: "friend speech" "slot slot";
+    align-items: start;
+    gap: 10px 12px;
+    padding: 0;
+  }
+  /* on a phone the friend is a round portrait: head and shoulders, never a squeezed box */
+  .code-friend { grid-area: friend; width: 80px; height: 80px; aspect-ratio: auto; border-radius: 50%; align-items: flex-start; }
+  .code-friend .friend { width: 150px; margin-top: -6px; }
+  .code-side .speech { grid-area: speech; align-self: center; padding: 10px 12px; }
+  .code-side .speech::after { top: 18px; left: -7px; transform: rotate(-135deg); }
+  .code-side .speech-text { font-size: 16px; line-height: 1.45; }
+  .side-slot { grid-area: slot; }
+  /* nothing said yet, or the question is the card: the card or the input takes the place beside the friend */
+  .code-side.awaiting .side-slot, .code-side:has(.speech-text:empty) .side-slot { grid-area: speech; align-self: center; }
+  .tr-cols, .tr-head { column-gap: 28px; gap: 28px; }
+  .skills { grid-template-columns: minmax(0, 1fr); }
+  .skill-bar { grid-template-columns: 76px minmax(0, 1fr) 56px; }
+}
+
+/* --- 2026-12 redesign: the plan acted out on a stage --------------------------------------------------------
+   One thing is loud on each screen. On Understand it is the sum you work out by hand; on Plan it is the stage, the
+   one dark surface in the app, and on the stage the one bright bead where following your words went wrong, with
+   your own words hanging under it and marked again in your script. Everything else is chalk and slate and quiet.
+   Colours on the stage mean one thing each: amber is your words, mint is what it should do, coral is where they part. */
+
+:root {
+  --display: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --stage: #1d2336;
+  --stage-2: #283050;
+  --stage-ink: #eef1f8;
+  --stage-soft: #9aa3bd;
+  --bead-yours: #ffc65c;
+  --bead-real: #7fe0c3;
+  --bead-off: #ff6b81;
+}
+
+.code-head h1, .ask-title, .lane-label, .stage-result, .eq-sign { font-family: var(--display); }
+.code-head h1 { font-size: 20px; font-weight: 700; color: var(--subtext1); }
+
+/* the one big line is quiet now: no block of colour, and gone when it has nothing to say */
+.status-line { padding: 4px 0; background: none; border-left: 0; border-radius: 0; }
+.status-line:has(.status-main:empty):has(.status-act:empty) { display: none; }
+.status-label { text-transform: none; letter-spacing: 0; }
+.status-text { font-family: var(--display); letter-spacing: -0.01em; }
+.status-line.pass, .status-line.fail, .status-line.ask, .status-line.reveal.right, .status-line.reveal.wrong, .status-line.reveal.guess { background: none; }
+
+/* the steps as a path: the steps done in mint, the one you are on filled with ink */
+.code-steps { gap: 0; padding: 4px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); box-shadow: none; }
+.code-steps .sep { width: 16px; height: 2px; padding: 0; font-size: 0; background: var(--surface0); border-radius: 1px; }
+.code-step { padding: 6px 12px 6px 8px; border-radius: 999px; color: var(--soft); }
+.code-step[aria-current="step"] { background: rgba(255, 255, 255, 0.14); color: #fff; box-shadow: none; }
+.code-step[aria-current="step"]::before { background: #fff; border-color: #fff; color: var(--on-light); }
+.code-step.done { color: var(--teal-ink); }
+.code-step.done[aria-current="step"] { color: #fff; }
+.step-go { border-radius: 999px; }
+
+.ask-title { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+
+/* understand: the question, the problem, and the sum worked by hand as the big thing */
+.code-work.understand { grid-template-columns: minmax(0, 1fr) var(--friend-w); grid-template-areas: "card side"; gap: 28px; align-items: start; }
+.code-work.understand .problem-card { grid-area: card; }
+.problem-card { display: grid; gap: 14px; padding: 32px 36px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; }
+.problem-card .problem-text { max-width: 60ch; font-size: 16px; line-height: 1.6; color: var(--subtext1); }
+.work-by-hand { display: grid; gap: 8px; max-width: 760px; margin-top: 10px; }
+.work-by-hand .hand-input:not(.big) { max-width: 560px; }
+.work-by-hand .actions { justify-self: start; }
+.equation { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.eq-call { white-space: pre-wrap; padding: 10px 16px; border-radius: 14px; background: var(--mantle); font: 700 26px/1.2 var(--mono); color: var(--ink); }
+.eq-sign { font-size: 34px; font-weight: 700; color: var(--overlay1); }
+.hand-input {
+  width: 100%; padding: 10px 14px; background: var(--paper); border: 1.5px solid var(--surface1); border-radius: 12px;
+  font: 16px/1.45 var(--sans); color: var(--ink); resize: vertical;
+}
+.hand-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px var(--mantle); }
+.hand-input.big { width: 3.2em; min-width: 3.2em; max-width: 100%; min-height: 62px; text-align: center; font: 700 30px/1.2 var(--mono); border-width: 2px; border-color: var(--duck-edge); background: rgba(255, 210, 63, 0.08); }
+.hand-input.big::placeholder { color: var(--duck-edge); }
+.work-by-hand .field-label { font: 600 13px/1.3 var(--sans); color: var(--subtext0); }
+.work-by-hand .actions { margin-top: 6px; }
+.work-by-hand .btn, .plan-form .btn, .plan-next .btn { min-height: 46px; padding: 0 22px; font-size: 15.5px; }
+.hand-result:empty { display: none; }
+.hand-result { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 10px; padding: 12px 16px; border-radius: 14px; }
+.hand-result p { font: 700 19px/1.3 var(--display); }
+.hand-result.pass { background: var(--teal-bg); color: var(--teal-ink); }
+.hand-result.fail { background: var(--red-bg); color: var(--red-ink); }
+
+/* plan: your words on the left as a script, the stage in the middle, the friend on the right */
+.code-work.plan { grid-template-columns: minmax(280px, 340px) minmax(0, 1fr) 250px; grid-template-areas: "plan stage side"; gap: 24px; align-items: start; }
+.plan-panel { grid-area: plan; display: grid; gap: 14px; }
+.plan-panel .ask-title { font-size: 22px; }
+.problem-mini { padding: 10px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.problem-mini summary { display: flex; gap: 8px; align-items: baseline; min-width: 0; cursor: pointer; font: 500 14px/1.4 var(--sans); color: var(--subtext1); }
+.problem-mini summary::before { content: "\25B8"; color: var(--overlay1); }
+.problem-mini[open] summary::before { content: "\25BE"; }
+.problem-mini summary::-webkit-details-marker { display: none; }
+.problem-mini summary { list-style: none; }
+.problem-label { flex: none; font: 600 12.5px/1.4 var(--sans); color: var(--soft); text-transform: uppercase; letter-spacing: 0.04em; }
+.problem-first { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.problem-mini[open] .problem-first { display: none; }
+.problem-panel .problem-mini { margin-bottom: 16px; }
+.plan-panel, .plan-panel > *, .problem-panel > *, .problem-mini { min-width: 0; }
+.problem-mini .problem-text { margin-top: 6px; font-size: 14px; color: var(--subtext1); }
+.plan-form { display: grid; gap: 10px; }
+.plan-form[hidden], .script-slot[hidden] { display: none; }
+.plan-box {
+  width: 100%; min-height: 176px; padding: 14px 16px; resize: vertical;
+  background: var(--paper); border: 1.5px solid var(--surface1); border-radius: 14px;
+  font: 17px/1.55 var(--sans); color: var(--ink);
+}
+.plan-box:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px var(--mantle); }
+.script-slot { display: grid; gap: 10px; justify-items: start; }
+.script { display: grid; gap: 0; width: 100%; margin: 0; padding: 4px 0; list-style: none; counter-reset: line;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.script li { counter-increment: line; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 9px 14px 9px 10px;
+  font-size: 15.5px; line-height: 1.5; color: var(--ink); border-top: 1px solid var(--mantle); }
+.script li:first-child { border-top: 0; }
+.script li::before { content: counter(line); font: 600 12px/2 var(--mono); color: var(--overlay1); text-align: right; }
+.script li.blamed { background: var(--red-bg); box-shadow: inset 3px 0 0 var(--red); }
+.script li.blamed::before { color: var(--red-ink); }
+.script mark { padding: 1px 3px; border-radius: 4px; background: rgba(255, 107, 129, 0.25); color: #ffd0d8; font-weight: 650; }
+.plan-next:empty { display: none; }
+
+.stage-panel { grid-area: stage; display: grid; gap: 14px; min-width: 0; }
+.stage {
+  position: relative; display: grid; gap: 16px; min-height: 320px; padding: 20px 22px 22px;
+  background: radial-gradient(90% 70% at 30% 0%, var(--stage-2), var(--stage) 75%);
+  border-radius: 22px; color: var(--stage-ink); overflow: hidden;
+  box-shadow: 0 24px 48px -28px rgba(29, 35, 54, 0.9);
+}
+.stage.empty { place-items: center; text-align: center; }
+.stage-hint { max-width: 22em; font: 600 19px/1.45 var(--display); color: var(--stage-soft); }
+.stage-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.stage-call { margin: 0; }
+.stage-call code { padding: 4px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); color: var(--stage-ink); font: 650 16px/1.3 var(--mono); }
+.stage-tally { display: flex; align-items: center; gap: 5px; margin: 0; font-size: 13px; color: var(--stage-soft); }
+.stage-tally .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bead-off); }
+.stage-tally .dot.pass { background: var(--bead-real); }
+.stage-tally .tally-text { margin-left: 6px; }
+.stage-tally.all .tally-text { color: var(--bead-real); }
+.lane { display: grid; gap: 10px; padding: 12px 14px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.035); }
+.lane-label { margin: 0; font-size: 14px; font-weight: 700; }
+.lane.yours .lane-label { color: var(--bead-yours); }
+.lane.real .lane-label { color: var(--bead-real); }
+.lane-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 10px; }
+.lane-name { justify-self: end; padding-top: 6px; color: var(--stage-soft); font: 600 14px/1 var(--mono); background: none; }
+.beads { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 6px; margin: 0; padding: 0; list-style: none; }
+.bead { position: relative; display: grid; justify-items: center; gap: 6px; max-width: 16em; }
+.bead-v {
+  min-width: 34px; max-width: 100%; padding: 5px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  border-radius: 999px; text-align: center; font: 650 14px/1.2 var(--mono); color: #1d2336;
+}
+.lane.yours .bead-v { background: var(--bead-yours); }
+.lane.real .bead-v { background: var(--bead-real); }
+/* the rest of the run fades once it has gone wrong: the bright bead is the one to look at */
+.lane.yours .bead.off ~ .bead .bead-v { opacity: 0.38; }
+.bead.more .bead-v { min-width: 0; background: transparent !important; color: var(--stage-soft); }
+.bead.off .bead-v { background: var(--bead-off) !important; color: #fff; transform: scale(1.12); box-shadow: 0 0 0 4px rgba(255, 107, 129, 0.28), 0 0 22px rgba(255, 107, 129, 0.55); }
+.bead.on .bead-v { box-shadow: 0 0 0 3px rgba(127, 224, 195, 0.4); }
+.lane-row:has(.bead-tag) { padding-bottom: 32px; }
+.bead-tag { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 22em; padding: 3px 8px; white-space: nowrap; border-radius: 8px; background: rgba(255, 107, 129, 0.16); color: #ffb3bf;
+  font: 600 12.5px/1.35 var(--sans); white-space: normal; text-align: center; }
+.bead.pop .bead-v { animation: bead-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; animation-delay: inherit; }
+.bead.pop { animation: none; }
+.bead.off.pop .bead-tag { animation: bead-in 0.3s ease both; animation-delay: inherit; }
+@keyframes bead-in { from { opacity: 0; transform: translateY(6px) scale(0.6); } }
+.stage-result { display: flex; gap: 12px; flex-wrap: wrap; }
+.res { display: grid; gap: 2px; padding: 10px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); }
+.res-label { font: 600 12.5px/1.2 var(--sans); color: var(--stage-soft); }
+.res-v { background: none; padding: 0; font: 700 26px/1.2 var(--mono); }
+.res.yours .res-v { color: var(--bead-yours); }
+.stage-result.differs .res.yours .res-v, .stage-result.stopped .res.yours .res-v { color: var(--bead-off); }
+.res.real .res-v, .stage-result.same .res.yours .res-v { color: var(--bead-real); }
+.stage-slot.acting .stage { animation: stage-think 1.2s ease-in-out infinite; }
+@keyframes stage-think { 50% { box-shadow: 0 24px 48px -28px rgba(29, 35, 54, 0.9), inset 0 0 0 2px rgba(255, 198, 92, 0.4); } }
+
+/* help that came on the plan: one plan said plainly, a worked example of the same kind */
+.help-cards { display: grid; gap: 12px; }
+.help-cards:empty { display: none; }
+.card-help { padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.card-help .hint-title { margin-bottom: 8px; font: 700 15px/1.3 var(--display); color: var(--ink); }
+.card-help ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.example-problem { margin-bottom: 10px; color: var(--subtext1); }
+.example-steps { list-style: none; padding: 0 !important; }
+.example-steps li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--mantle); }
+.example-steps .step-label { font-weight: 600; color: var(--ink); }
+.example-steps .step-code { font-size: 13px; white-space: pre-wrap; }
+.example-run { margin-top: 10px; color: var(--soft); }
+
+/* the friend beside the stage: the bubble points at the stage */
+.code-side .speech { border-radius: 16px; }
+.code-side .say-box::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* write: the plan's sentences as the same script, to turn into code one by one */
+.plan-lines { margin: 4px 0 16px; padding: 4px 0; list-style: none; counter-reset: line; display: grid; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.plan-lines li { counter-increment: line; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 7px 12px 7px 8px; font-size: 14.5px; line-height: 1.45; border-top: 1px solid var(--mantle); }
+.plan-lines li:first-child { border-top: 0; }
+.plan-lines li::before { content: counter(line); font: 600 12px/1.9 var(--mono); color: var(--overlay1); text-align: right; }
+
+@media (max-width: 1100px) {
+  .code-work.plan { grid-template-columns: minmax(0, 1fr) 240px; grid-template-areas: "plan side" "stage stage"; }
+}
+@media (max-width: 760px) {
+  .code-work.understand { grid-template-columns: minmax(0, 1fr); grid-template-areas: "side" "card"; gap: 14px; }
+  .code-work.plan { grid-template-columns: minmax(0, 1fr); grid-template-areas: "side" "plan" "stage"; gap: 14px; }
+  .code-work.plan:has(.stage:not(.empty)) { grid-template-areas: "side" "stage" "plan"; }
+  .lane.yours .bead.off ~ .bead:not(.more) { display: none; }
+  .problem-card { padding: 20px; border-radius: 18px; }
+  .ask-title { font-size: 21px; }
+  .eq-call { font-size: 20px; padding: 8px 12px; }
+  .hand-input.big { font-size: 24px; min-height: 54px; }
+  .stage { padding: 16px; min-height: 0; }
+  .lane-row { grid-template-columns: 48px minmax(0, 1fr); }
+  .res-v { font-size: 21px; }
+  .code-steps { overflow-x: auto; max-width: 100%; }
+  .code-step { padding: 6px 9px 6px 6px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bead.pop .bead-v, .bead.off.pop .bead-tag, .stage-slot.acting .stage { animation: none; }
+}
+
+/* --- flat on every step ------------------------------------------------------------------------------------------
+   Flat (no shadows), hairlines, pills for buttons and inputs, big rounded cards on the dark hall (app.css). One action
+   colour, the duck yellow, only on the button to press. */
+.code-page .say-box, .code-page .hand-input:not(.big) { border-radius: 22px; }
+.code-page .btn { border-radius: 999px; }
+.code-page .panel, .code-page .tests .test { box-shadow: none; }
+
+/* --- the Plan step is the theatre ---------------------------------------------------------------------------------
+   The friend stands in a warm spotlight on the left, big, with her line under her and the box
+   to talk to her under that. On the right the run is performed; your plan runs under it like subtitles, the guilty
+   words lit in coral, the same coral as the one bead where the run went wrong. */
+.code-page.theatre { color: var(--stage-ink); }
+.theatre .code-head h1 { color: var(--stage-soft); }
+.theatre .code-steps { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.08); }
+.theatre .code-step { color: var(--stage-soft); }
+.theatre .code-step.done { color: var(--bead-real); }
+.theatre .code-step[aria-current="step"] { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.theatre .code-step[aria-current="step"]::before { background: #fff; color: var(--stage); }
+.theatre .code-steps .sep { background: rgba(255, 255, 255, 0.12); }
+.theatre .step-go { color: inherit; }
+.theatre .error { color: #ffb3bf; }
+
+.code-work.plan { grid-template-columns: minmax(0, 1fr) var(--friend-w); grid-template-areas: "plan side" "stage side"; gap: 20px 28px; }
+/* no run to show yet: the stage folds away and the plan box is the page */
+.stage-panel:not(:has(.stage, .card-help)) { display: none; }
+.stage-tally .tally-text { display: none; }  /* the big line at the top already says how many went wrong */
+
+/* the friend: the same lit card, the same place, as on every other step */
+.theatre .code-side { background: none; }
+.theatre .code-side .say-box { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); color: var(--stage-ink); }
+.theatre .code-side .say-box::placeholder { color: var(--stage-soft); }
+.theatre .btn.quiet { background: transparent; color: var(--stage-ink); border-color: rgba(255, 255, 255, 0.22); }
+.theatre .btn.quiet:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* the run: no box of its own, the page is the stage */
+.theatre .stage { min-height: 0; padding: 6px 0 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.theatre .stage.empty { min-height: 300px; padding: 0; border: 1px dashed rgba(255, 255, 255, 0.14); border-radius: 24px; }
+.theatre .lane { background: rgba(255, 255, 255, 0.035); }
+.theatre .res-v { font-size: 28px; overflow-wrap: anywhere; }  /* quieter than the big line at the top */
+.theatre .res { padding: 0 24px 0 0; background: none; }
+.theatre .stage-result { gap: 8px 28px; }
+.acting-dots { display: flex; gap: 4px; margin-top: 14px; }
+.acting-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--bead-yours); animation: hop 0.9s ease-in-out infinite; }
+.acting-dots i:nth-child(2) { animation-delay: 0.1s; }
+.acting-dots i:nth-child(3) { animation-delay: 0.2s; }
+@keyframes hop { 0%, 55%, 100% { transform: none; } 14% { transform: translateY(-3px); } 28% { transform: none; } }
+.theatre .stage.empty .stage-hint { max-width: 24em; }
+.theatre .stage.empty { display: grid; place-items: center; align-content: center; }
+
+/* your plan as subtitles under the run */
+.theatre .plan-panel { padding: 20px 24px; border-radius: 24px; background: rgba(10, 12, 26, 0.5); }
+.theatre .plan-panel .ask-title { color: #fff; font-size: 21px; }
+.theatre .problem-mini { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.08); }
+.theatre .problem-mini summary { color: var(--stage-soft); }
+.theatre .problem-mini .problem-text { color: #c9cfe0; }
+.theatre .plan-box { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.16); color: #fff; border-radius: 18px; }
+.theatre .plan-box::placeholder { color: var(--stage-soft); }
+.theatre .plan-box:focus { border-color: var(--bead-yours); box-shadow: 0 0 0 4px rgba(255, 198, 92, 0.15); }
+.theatre .script { background: none; border: 0; }
+.theatre .script li { padding: 6px 0; border-top: 0; font-size: 17px; color: #b8c0d8; grid-template-columns: 22px minmax(0, 1fr); }
+.theatre .script li::before { color: #5d6684; }
+.theatre .script li.blamed { background: none; box-shadow: none; color: #fff; }
+.theatre .script li.blamed::before { color: var(--bead-off); }
+.theatre .script mark { background: rgba(255, 107, 129, 0.22); color: #ffd0d8; box-shadow: inset 0 -2px 0 var(--bead-off); }
+.theatre .help-cards .card-help { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.1); color: var(--stage-ink); }
+.theatre .card-help .hint-title { color: #fff; }
+.theatre .example-problem, .theatre .example-run { color: #c9cfe0; }
+.theatre .example-steps .step-label { color: #fff; }
+.theatre .example-steps li { border-top-color: rgba(255, 255, 255, 0.08); }
+.theatre code { color: inherit; }
+
+@media (max-width: 1100px) {
+  .code-work.plan { grid-template-columns: minmax(0, 1fr) var(--friend-w); grid-template-areas: "plan side" "stage side"; }
+}
+@media (max-width: 760px) {
+  .code-work.plan, .code-work.plan:has(.stage:not(.empty)) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "side" "plan" "stage"; }
+  .code-work.plan:has(.stage:not(.empty)) { grid-template-areas: "side" "stage" "plan"; }
+  /* on a phone the spotlight is a round portrait beside her line */
+  .theatre .code-side { position: static; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px 12px; }
+  .theatre .code-friend { width: 92px; height: 92px; border-radius: 50%; }
+  .theatre .code-friend .friend { width: 170px; margin-top: -4px; }
+  .theatre .res-v { font-size: 32px; }
+  .theatre .plan-panel { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .acting-dots i { animation: none; } }
+/* the theatre's dark reaches past the last screenful too, and the friend's column lets the wash through */
+
+.code-side { background: transparent; }
+
+/* the plan beside the editor: which lines do each sentence (POST /match) */
+.plan-lines li::before { grid-column: 1; grid-row: 1; }
+.plan-lines li > .plan-text { grid-column: 2; grid-row: 1; min-width: 0; text-align: left; }
+.plan-lines li > .plan-chip { grid-column: 3; grid-row: 1; justify-self: end; align-self: start; margin-top: 2px; }
+@media (max-width: 760px) {
+  .plan-lines li > .plan-chip { grid-column: 2; grid-row: 2; justify-self: start; margin-top: 0; }
+}
+.plan-lines li { grid-template-columns: 22px minmax(0, 1fr) auto; align-items: start; row-gap: 4px; }
+.plan-lines li.in-code { cursor: default; }
+.plan-lines li.in-code:hover, .plan-lines li.in-code:focus { background: rgba(255,255,255,0.05); outline: none; }
+.plan-chip { font: 600 11.5px/1.6 var(--mono); padding: 0 8px; border-radius: 999px; white-space: nowrap; }
+.plan-chip.done { color: var(--green); background: var(--teal-bg); }
+.plan-chip.todo { color: var(--amber-ink); background: var(--amber-bg); font-family: var(--sans); }
+.editor-gutter span.lit { color: var(--on-light); background: var(--lavender); border-radius: 4px; }
+/* guess, then see */
+.probe { display: grid; gap: 10px; }
+.probe-ask { font-size: 15px; line-height: 1.5; }
+.probe-row { display: flex; gap: 10px; align-items: center; }
+.probe-input { max-width: 180px; font: 600 18px/1.2 var(--mono); text-align: center; }
+.probe-result { display: grid; gap: 4px; }
+.probe-result p { display: flex; gap: 10px; align-items: baseline; }
+.probe-k { font-size: 13px; color: var(--subtext0); min-width: 140px; }
+.probe-v { font: 700 20px/1.2 var(--mono); color: var(--red); }
+.probe-v.plan { color: var(--green); }
+.probe-result.pass .probe-v:not(.plan) { color: var(--amber-ink); }
+
+/* skill map: lit only when solved again later, on your own */
+.skills-lit { font: 600 22px/1.2 var(--sans); margin-top: 6px; }
+.skill-dot { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; border: 1.5px solid var(--overlay1); vertical-align: 1px; }
+.skill.lit .skill-dot { background: var(--green); border-color: var(--green); box-shadow: 0 0 10px var(--green); }
+.skill-proof { font-size: 12.5px; color: var(--soft); margin: -2px 0 4px; }
+.skill.lit .skill-proof { color: var(--green); }
+.skills-lit .learned-n { font-size: 30px; margin-right: 4px; }

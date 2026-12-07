@@ -1,0 +1,288 @@
+{
+ "lesson": "07-palindrome-1",
+ "title": "Mirrored License Plate",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Normalize plate string",
+   "statement": "Line 2 removes spaces and dashes and converts the string to lowercase before comparing characters.",
+   "why": "Without removing formatting characters and normalizing case, equivalent plates like 'AB-12 21ba' would fail to match.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "spaces",
+    "dashes"
+   ],
+   "keywords": [
+    [
+     "remove spaces",
+     "strip spaces",
+     "spaces and dashes",
+     "replace"
+    ],
+    [
+     "lowercase",
+     "ignore case",
+     "case insensitive",
+     "same case"
+    ],
+    [
+     "match",
+     "compare",
+     "false mismatch"
+    ]
+   ],
+   "misconceptions": [
+    "I thought replace and lower modify the original plate variable in place without needing to assign to cleaned."
+   ],
+   "cloze": "Line 2 removes ____ and ____ and converts the string to ____ before comparing characters.",
+   "links": [],
+   "case": {
+    "ask": "What does your program return if the input is \"A-b a\"?",
+    "call": "print(is_mirrored_plate(\"A-b a\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Initialize two pointers",
+   "statement": "Line 3 sets the left index to zero and the right index to the last character position.",
+   "why": "Starting at both ends lets us compare mirrored characters inward, and subtracting one from the length avoids an index out-of-range error.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "left index",
+    "right index",
+    "last character"
+   ],
+   "keywords": [
+    [
+     "left",
+     "0",
+     "start",
+     "beginning"
+    ],
+    [
+     "right",
+     "len(cleaned) - 1",
+     "end",
+     "last index"
+    ],
+    [
+     "out of range",
+     "indexerror",
+     "both ends"
+    ]
+   ],
+   "misconceptions": [
+    "I thought right should be set to len(cleaned) instead of len(cleaned) - 1."
+   ],
+   "cloze": "Line 3 sets the ____ to zero and the ____ to the ____ position.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Loop until pointers meet",
+   "statement": "The while loop continues as long as the left index stays strictly less than the right index.",
+   "why": "Once the pointers meet or cross, every outer pair has been checked, and a middle character in an odd-length string always matches itself.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "while loop",
+    "strictly less",
+    "right index"
+   ],
+   "keywords": [
+    [
+     "left < right",
+     "less than",
+     "meet",
+     "cross"
+    ],
+    [
+     "middle character",
+     "odd length",
+     "already checked",
+     "empty"
+    ]
+   ],
+   "misconceptions": [
+    "I thought the loop needed to use left <= right so that the middle character of an odd-length string gets checked too."
+   ],
+   "cloze": "The ____ continues as long as the left index stays ____ than the ____.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your program return if the input is an empty string \"\"?",
+    "call": "print(is_mirrored_plate(\"\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Return false on mismatch",
+   "statement": "Lines 5 and 6 immediately return False when the characters at the two pointers differ.",
+   "why": "A single mismatched pair proves the plate is not mirrored, so there is no reason to check the remaining characters.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "immediately",
+    "characters",
+    "differ"
+   ],
+   "keywords": [
+    [
+     "!=",
+     "not equal",
+     "differ",
+     "mismatch"
+    ],
+    [
+     "return false",
+     "stop early",
+     "immediately",
+     "not mirrored"
+    ]
+   ],
+   "misconceptions": [
+    "I thought I should return True inside the loop as soon as two characters match."
+   ],
+   "cloze": "Lines 5 and 6 ____ return False when the ____ at the two pointers ____.",
+   "links": [
+    "p2",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program return if the input is \"AB-12\"?",
+    "call": "print(is_mirrored_plate(\"AB-12\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Move pointers inward",
+   "statement": "Lines 7 and 8 increment left and decrement right after a matching pair.",
+   "why": "Advancing both pointers moves to the next inner pair and ensures the loop eventually terminates instead of running forever.",
+   "section": "s2",
+   "lines": [
+    7,
+    8
+   ],
+   "terms": [
+    "increment",
+    "decrement",
+    "matching pair"
+   ],
+   "keywords": [
+    [
+     "left += 1",
+     "increment",
+     "move right",
+     "increase left"
+    ],
+    [
+     "right -= 1",
+     "decrement",
+     "move left",
+     "decrease right"
+    ],
+    [
+     "infinite loop",
+     "terminate",
+     "next pair",
+     "inward"
+    ]
+   ],
+   "misconceptions": [
+    "I thought both left and right should be incremented by 1 each iteration."
+   ],
+   "cloze": "Lines 7 and 8 ____ left and ____ right after a ____.",
+   "links": [
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "p6",
+   "name": "Return true after loop",
+   "statement": "Line 9 returns True once the loop finishes without finding any mismatched characters.",
+   "why": "Reaching the end of the loop means every mirrored pair matched, or the cleaned string had fewer than two characters.",
+   "section": "s2",
+   "lines": [
+    9,
+    9
+   ],
+   "terms": [
+    "loop finishes",
+    "mismatched",
+    "characters"
+   ],
+   "keywords": [
+    [
+     "after loop",
+     "loop finishes",
+     "all pairs matched",
+     "no mismatch"
+    ]
+   ],
+   "misconceptions": [
+    "I thought line 9 was unnecessary because the function would return True by default after the loop."
+   ],
+   "cloze": "Line 9 returns True once the ____ without finding any ____ ____.",
+   "links": [
+    "p3",
+    "p4"
+   ]
+  }
+ ],
+ "starter": "def is_mirrored_plate(plate):",
+ "tests": [
+  {
+   "name": "ordinary mirrored plate",
+   "call": "print(is_mirrored_plate(\"AB-12 21ba\"))",
+   "stdin": "",
+   "expect": "True"
+  },
+  {
+   "name": "ordinary non-mirrored plate",
+   "call": "print(is_mirrored_plate(\"XYZ-123\"))",
+   "stdin": "",
+   "expect": "False"
+  },
+  {
+   "name": "only spaces and dashes",
+   "call": "print(is_mirrored_plate(\" - - \"))",
+   "stdin": "",
+   "expect": "True"
+  },
+  {
+   "name": "single character plate",
+   "call": "print(is_mirrored_plate(\"A\"))",
+   "stdin": "",
+   "expect": "True"
+  },
+  {
+   "name": "longer mixed case plate",
+   "call": "print(is_mirrored_plate(\"R4C-E 77 e-c4r\"))",
+   "stdin": "",
+   "expect": "True"
+  }
+ ],
+ "twin_of": "samples/07-palindrome",
+ "order": 1
+}

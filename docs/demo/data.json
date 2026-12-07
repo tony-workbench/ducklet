@@ -1,0 +1,34 @@
+{
+ "problem": "samples/04-digit-sum",
+ "title": "Digit sum",
+ "friend": "mia",
+ "recordings": {
+  "leo": "recordings/leo.json",
+  "rin": "recordings/rin.json",
+  "kai": "recordings/kai.json",
+  "roxy": "recordings/roxy.json",
+  "mia": "recordings/mia.json"
+ },
+ "hello": {
+  "leo": {
+   "text": "Hm. Let's try it on a tiny number first.",
+   "file": "audio/leo/4faa45dd93e6.mp3"
+  },
+  "rin": {
+   "text": "Wait, does that step really follow from the last one?",
+   "file": "audio/rin/76f9a1c1dcc9.mp3"
+  },
+  "kai": {
+   "text": "Right, let's play this out like a footy match!",
+   "file": "audio/kai/7258b6fd251b.mp3"
+  },
+  "roxy": {
+   "text": "Okay. But what's the actual question here?",
+   "file": "audio/roxy/d4c366d46d32.mp3"
+  },
+  "mia": {
+   "text": "Ooh, let me picture it, like following a recipe!",
+   "file": "audio/mia/892b310af18d.mp3"
+  }
+ }
+}

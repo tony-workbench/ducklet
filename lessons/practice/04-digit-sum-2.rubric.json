@@ -1,0 +1,295 @@
+{
+ "lesson": "04-digit-sum-2",
+ "title": "Sum of even digits",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize total accumulator",
+   "statement": "Initializing total to zero before the loop gives the accumulator a starting value.",
+   "why": "Without initializing total to zero, adding to it inside the loop would raise an error or use a leftover value.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "accumulator",
+    "zero",
+    "before the loop"
+   ],
+   "keywords": [
+    [
+     "total",
+     "accumulator",
+     "sum"
+    ],
+    [
+     "zero",
+     "0",
+     "empty"
+    ],
+    [
+     "before",
+     "initial",
+     "start"
+    ]
+   ],
+   "misconceptions": [
+    "I can initialize total to zero inside the loop so it resets every time."
+   ],
+   "cloze": "Initializing total to ____ ____ gives the ____ a starting value.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Loop while digits remain",
+   "statement": "The while loop continues as long as serial is greater than zero so every digit is processed.",
+   "why": "When serial reaches zero, all digits have been checked and the loop stops, which also handles an input of zero without looping.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "while loop",
+    "greater than zero",
+    "stops"
+   ],
+   "keywords": [
+    [
+     "while",
+     "loop",
+     "repeat"
+    ],
+    [
+     "greater than zero",
+     "> 0",
+     "positive",
+     "digits left"
+    ],
+    [
+     "stop",
+     "end",
+     "zero",
+     "0"
+    ]
+   ],
+   "misconceptions": [
+    "I thought using while serial >= 0 would include zero, not realizing it would loop forever."
+   ],
+   "cloze": "The ____ continues as long as serial is ____ so every digit is processed.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program return if serial is 0?",
+    "call": "print(even_digit_sum(0))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Extract rightmost digit",
+   "statement": "Taking serial modulo ten extracts the rightmost digit without converting the number to a string.",
+   "why": "The remainder when dividing by ten is always the ones digit, which lets us inspect one digit at a time.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "modulo",
+    "remainder",
+    "rightmost digit"
+   ],
+   "keywords": [
+    [
+     "modulo",
+     "%",
+     "mod",
+     "remainder"
+    ],
+    [
+     "10",
+     "ten"
+    ],
+    [
+     "last digit",
+     "rightmost",
+     "ones digit",
+     "extract"
+    ]
+   ],
+   "misconceptions": [
+    "I thought serial % 10 gives the first digit on the left."
+   ],
+   "cloze": "Taking serial ____ ten extracts the ____ without converting the number to a string.",
+   "links": [
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Filter and add evens",
+   "statement": "Checking whether digit modulo two equals zero ensures only even digits are added to total.",
+   "why": "Without this condition, odd digits would also be included in total instead of being skipped.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "even"
+   ],
+   "keywords": [
+    [
+     "even",
+     "divisible by 2",
+     "% 2 == 0",
+     "modulo 2"
+    ],
+    [
+     "add",
+     "sum",
+     "+=",
+     "total"
+    ],
+    [
+     "skip",
+     "ignore",
+     "odd",
+     "only"
+    ]
+   ],
+   "misconceptions": [
+    "I thought digit % 2 == 1 checks for even digits."
+   ],
+   "cloze": "Checking whether digit ____ equals zero ensures only ____ digits are added to total.",
+   "links": [
+    "p1",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program return if serial is 135?",
+    "call": "print(even_digit_sum(135))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Drop processed digit",
+   "statement": "Floor dividing serial by ten removes the rightmost digit so the loop avoids an infinite loop.",
+   "why": "Without updating serial with integer division, the same digit would be checked forever and the loop would never end.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "floor dividing",
+    "integer division",
+    "infinite loop"
+   ],
+   "keywords": [
+    [
+     "//",
+     "floor",
+     "integer division",
+     "divide by 10"
+    ],
+    [
+     "remove",
+     "drop",
+     "shift",
+     "rightmost"
+    ],
+    [
+     "progress",
+     "infinite loop",
+     "forever",
+     "terminate"
+    ]
+   ],
+   "misconceptions": [
+    "I can use regular division serial /= 10 instead of floor division and get the same result."
+   ],
+   "cloze": "____ serial by ten removes the rightmost digit so the loop avoids an ____.",
+   "links": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "p6",
+   "name": "Return final sum",
+   "statement": "Returning total after the loop gives the caller the sum of all even digits.",
+   "why": "If return total were inside the loop or omitted, the function would exit too early or return None.",
+   "section": "s2",
+   "lines": [
+    8,
+    8
+   ],
+   "terms": [
+    "returning",
+    "after the loop",
+    "caller"
+   ],
+   "keywords": [
+    [
+     "return",
+     "output",
+     "give back"
+    ],
+    [
+     "after",
+     "outside",
+     "finish",
+     "end of loop"
+    ],
+    [
+     "none",
+     "early",
+     "incomplete"
+    ]
+   ],
+   "misconceptions": [
+    "I can put return total inside the loop so it gives back the answer right away."
+   ],
+   "cloze": "____ total ____ gives the ____ the sum of all even digits.",
+   "links": [
+    "p1",
+    "p2",
+    "p4"
+   ]
+  }
+ ],
+ "starter": "def even_digit_sum(serial):",
+ "tests": [
+  {
+   "name": "ordinary mixed digits",
+   "call": "print(even_digit_sum(4832))",
+   "stdin": "",
+   "expect": "14"
+  },
+  {
+   "name": "zero input",
+   "call": "print(even_digit_sum(0))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "all odd digits",
+   "call": "print(even_digit_sum(13579))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "large mixed number",
+   "call": "print(even_digit_sum(2046813579))",
+   "stdin": "",
+   "expect": "20"
+  }
+ ],
+ "twin_of": "samples/04-digit-sum",
+ "order": 2
+}

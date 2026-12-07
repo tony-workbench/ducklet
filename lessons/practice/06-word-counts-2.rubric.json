@@ -1,0 +1,238 @@
+{
+ "lesson": "06-word-counts-2",
+ "title": "Tally Shoe Sizes",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Function and parameter",
+   "statement": "The function shoe_counts accepts a list of shoe sizes through the parameter sizes.",
+   "why": "Accepting sizes as a parameter lets the function work on any list of shoe sizes passed to it instead of a fixed list.",
+   "section": "s2",
+   "lines": [
+    1,
+    1
+   ],
+   "terms": [
+    "shoe_counts",
+    "sizes"
+   ],
+   "keywords": [
+    [
+     "shoe_counts",
+     "function"
+    ],
+    [
+     "parameter",
+     "input",
+     "argument"
+    ],
+    [
+     "sizes",
+     "list"
+    ]
+   ],
+   "misconceptions": [
+    "I need to call input() inside the function instead of using the sizes parameter."
+   ],
+   "cloze": "The function ____ accepts a list of shoe sizes through the ____ ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Empty counts dictionary",
+   "statement": "The variable counts starts as an empty dictionary to map each shoe size to its tally.",
+   "why": "Without initializing counts before the loop, there would be no dictionary to store the tallies in, and an empty input list would fail to produce an empty dictionary.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "counts",
+    "tally"
+   ],
+   "keywords": [
+    [
+     "counts",
+     "dictionary",
+     "dict"
+    ],
+    [
+     "empty",
+     "initialize",
+     "start"
+    ],
+    [
+     "tally",
+     "count",
+     "map"
+    ]
+   ],
+   "misconceptions": [
+    "If I initialize counts as an empty list instead of a dictionary, I can still store size-to-count pairs by key."
+   ],
+   "cloze": "The variable ____ starts as an ____ to map each shoe size to its ____.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program print if you call shoe_counts([]) with an empty list?",
+    "call": "print(shoe_counts([]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Loop over sizes",
+   "statement": "The for loop iterates through every shoe size in the sizes list one by one.",
+   "why": "Visiting every element ensures each sold pair is counted; skipping the loop or stopping early would leave the tallies incomplete.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "sizes"
+   ],
+   "keywords": [
+    [
+     "for loop",
+     "loop",
+     "iterate",
+     "iterates"
+    ],
+    [
+     "every",
+     "each",
+     "one by one"
+    ],
+    [
+     "sizes",
+     "list"
+    ]
+   ],
+   "misconceptions": [
+    "The loop variable size holds the index of the element rather than the shoe size value itself."
+   ],
+   "cloze": "The ____ ____ through every shoe size in the ____ list one by one.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Increment count with get",
+   "statement": "Using counts.get(size, 0) + 1 retrieves the current count or defaults to zero before adding one.",
+   "why": "Without the default value of zero, looking up a shoe size on its first appearance would raise a KeyError.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "counts.get"
+   ],
+   "keywords": [
+    [
+     "get",
+     "counts.get"
+    ],
+    [
+     "default",
+     "defaults",
+     "zero",
+     "0"
+    ],
+    [
+     "add one",
+     "+ 1",
+     "increment",
+     "keyerror"
+    ]
+   ],
+   "misconceptions": [
+    "Calling counts[size] + 1 directly would automatically start at zero for a new shoe size."
+   ],
+   "cloze": "Using ____(size, 0) + 1 retrieves the current count or ____ to ____ before adding one.",
+   "links": [
+    "p2",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program print if you call shoe_counts([8, 9, 8])?",
+    "call": "print(shoe_counts([8, 9, 8]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Return final dictionary",
+   "statement": "After the loop finishes, return counts sends the completed dictionary back to the caller.",
+   "why": "Returning inside the loop would exit after only the first shoe size, and omitting return would make the function return None.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "return",
+    "counts"
+   ],
+   "keywords": [
+    [
+     "return",
+     "sends back"
+    ],
+    [
+     "counts",
+     "dictionary",
+     "completed"
+    ],
+    [
+     "after the loop",
+     "outside the loop",
+     "caller",
+     "none"
+    ]
+   ],
+   "misconceptions": [
+    "I can put return counts inside the loop and it will still finish counting all the sizes."
+   ],
+   "cloze": "After the loop finishes, ____ ____ sends the completed dictionary back to the ____.",
+   "links": [
+    "p2",
+    "p3",
+    "p4"
+   ]
+  }
+ ],
+ "starter": "def shoe_counts(sizes):",
+ "tests": [
+  {
+   "name": "ordinary list of sizes",
+   "call": "print(shoe_counts([8, 9, 8, 10]))",
+   "stdin": "",
+   "expect": "{8: 2, 9: 1, 10: 1}"
+  },
+  {
+   "name": "empty list",
+   "call": "print(shoe_counts([]))",
+   "stdin": "",
+   "expect": "{}"
+  },
+  {
+   "name": "all same size",
+   "call": "print(shoe_counts([7, 7, 7]))",
+   "stdin": "",
+   "expect": "{7: 3}"
+  },
+  {
+   "name": "larger list of sizes",
+   "call": "print(shoe_counts([6, 7, 8, 7, 9, 10, 8, 8, 6, 11, 9, 8]))",
+   "stdin": "",
+   "expect": "{6: 2, 7: 2, 8: 4, 9: 2, 10: 1, 11: 1}"
+  }
+ ],
+ "twin_of": "samples/06-word-counts",
+ "order": 2
+}

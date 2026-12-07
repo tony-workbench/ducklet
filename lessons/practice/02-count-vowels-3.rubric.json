@@ -1,0 +1,243 @@
+{
+ "lesson": "02-count-vowels-3",
+ "title": "Count Unexpected Sensor Codes",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize outlier counter",
+   "statement": "The function initializes the outlier counter to zero before scanning the readings.",
+   "why": "It needs a starting value of zero so the loop can add to it; without it, incrementing would raise a NameError, and starting at another number would give a wrong count.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "initializes",
+    "counter",
+    "zero"
+   ],
+   "keywords": [
+    [
+     "initialize",
+     "start",
+     "set"
+    ],
+    [
+     "zero",
+     "0"
+    ],
+    [
+     "counter",
+     "outliers",
+     "count"
+    ]
+   ],
+   "misconceptions": [
+    "I can just write outliers += 1 inside the loop without setting it to zero first."
+   ],
+   "cloze": "The function ____ the outlier ____ to ____ before scanning the readings.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Lowercase normal codes",
+   "statement": "Converting normal to lowercase once before the loop enables case-insensitive matching.",
+   "why": "If normal kept uppercase letters, comparing against lowercased readings would fail to match the same letter in different cases, and converting it before the loop avoids repeating work on every iteration.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "lowercase",
+    "case-insensitive",
+    "matching"
+   ],
+   "keywords": [
+    [
+     "lowercase",
+     "lower"
+    ],
+    [
+     "case-insensitive",
+     "ignore case",
+     "regardless of case",
+     "different case"
+    ],
+    [
+     "before the loop",
+     "once",
+     "normal"
+    ]
+   ],
+   "misconceptions": [
+    "Lowercasing readings alone is enough even if normal contains uppercase letters."
+   ],
+   "cloze": "Converting normal to ____ once before the loop enables ____ ____.",
+   "links": [],
+   "case": {
+    "ask": "What does your function return if readings is \"a\" and normal is \"A\"?",
+    "call": "print(count_outliers(\"a\", \"A\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Loop over readings",
+   "statement": "The loop iterates over each lowercased character in readings one by one.",
+   "why": "This lets the function inspect every sensor code individually in lowercase, and if readings is empty the loop body simply does not run.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "iterates",
+    "lowercased",
+    "character"
+   ],
+   "keywords": [
+    [
+     "iterate",
+     "loop",
+     "go through",
+     "each"
+    ],
+    [
+     "lowercased",
+     "lowercase",
+     "lower"
+    ],
+    [
+     "character",
+     "letter",
+     "sensor code"
+    ]
+   ],
+   "misconceptions": [
+    "If readings is an empty string, the loop still runs once with an empty character."
+   ],
+   "cloze": "The loop ____ over each ____ ____ in readings one by one.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return if readings is \"\" and normal is \"ab\"?",
+    "call": "print(count_outliers(\"\", \"ab\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Check and increment",
+   "statement": "The condition checks whether the current code is absent from normal_lower and increments the counter when it is.",
+   "why": "Using not in checks membership across the whole normal_lower string, so each unexpected reading increases the count by one while expected codes are skipped.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "absent",
+    "increments",
+    "counter"
+   ],
+   "keywords": [
+    [
+     "not in",
+     "absent",
+     "missing",
+     "does not appear"
+    ],
+    [
+     "increment",
+     "add 1",
+     "increase"
+    ],
+    [
+     "unexpected",
+     "outlier",
+     "not normal"
+    ]
+   ],
+   "misconceptions": [
+    "Using not in counts each unique unexpected letter only once even if it appears multiple times in readings."
+   ],
+   "cloze": "The condition checks whether the current code is ____ from normal_lower and ____ the ____ when it is.",
+   "links": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your function return if readings is \"xx\" and normal is \"ab\"?",
+    "call": "print(count_outliers(\"xx\", \"ab\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Return outlier count",
+   "statement": "The return statement sends back the total outlier count after the loop finishes.",
+   "why": "Returning after the loop ensures all characters in readings have been checked; placing return inside the loop would exit on the first character.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "return"
+   ],
+   "keywords": [
+    [
+     "return",
+     "send back",
+     "output"
+    ],
+    [
+     "after the loop",
+     "finishes",
+     "all characters"
+    ]
+   ],
+   "misconceptions": [
+    "Putting return outliers inside the loop would still count all the readings before returning."
+   ],
+   "cloze": "The ____ statement sends back the ____ outlier count after the loop ____.",
+   "links": [
+    "p1",
+    "p4"
+   ]
+  }
+ ],
+ "starter": "def count_outliers(readings, normal):",
+ "tests": [
+  {
+   "name": "mixed case ordinary",
+   "call": "print(count_outliers(\"AbCxa\", \"ab\"))",
+   "stdin": "",
+   "expect": "2"
+  },
+  {
+   "name": "empty readings string",
+   "call": "print(count_outliers(\"\", \"abc\"))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "empty normal codes",
+   "call": "print(count_outliers(\"xYz\", \"\"))",
+   "stdin": "",
+   "expect": "3"
+  },
+  {
+   "name": "all alphabet letters",
+   "call": "print(count_outliers(\"aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ\", \"aeiou\"))",
+   "stdin": "",
+   "expect": "42"
+  }
+ ],
+ "twin_of": "samples/02-count-vowels",
+ "order": 3
+}

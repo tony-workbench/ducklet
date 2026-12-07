@@ -1,0 +1,231 @@
+{
+ "lesson": "06-word-counts-3",
+ "title": "Count Starting Letters",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize counts dictionary",
+   "statement": "Line 2 creates an empty dictionary called counts before the loop starts.",
+   "why": "We need an empty dictionary ready to store each letter and its count, and initializing it before the loop ensures an empty input list returns an empty dictionary.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "counts"
+   ],
+   "keywords": [
+    [
+     "empty dictionary",
+     "empty dict",
+     "{}"
+    ],
+    [
+     "before the loop",
+     "store counts",
+     "empty list",
+     "accumulate"
+    ]
+   ],
+   "misconceptions": [
+    "I can initialize counts inside the loop so it resets for each name."
+   ],
+   "cloze": "Line 2 creates an ____ called ____ before the loop starts.",
+   "links": [],
+   "case": {
+    "ask": "What does your program print if names is an empty list []?",
+    "call": "print(initial_counts([]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Loop over names",
+   "statement": "Line 3 uses a for loop to visit each name string in the names list one by one.",
+   "why": "We must inspect every name in the list so that no starting letter is skipped in the final tally.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "for loop",
+    "each name"
+   ],
+   "keywords": [
+    [
+     "for loop",
+     "iterate",
+     "loop over"
+    ],
+    [
+     "each name",
+     "every name",
+     "every string",
+     "no name is skipped"
+    ]
+   ],
+   "misconceptions": [
+    "I need to use range(len(names)) instead of looping directly over the strings."
+   ],
+   "cloze": "Line 3 uses a ____ to visit ____ string in the names list one by one.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Extract lowercase initial",
+   "statement": "Line 4 takes the first character of the name with index 0 and converts it to lowercase.",
+   "why": "Converting to lowercase ensures that uppercase and lowercase versions of the same letter, like A and a, are counted together.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "lowercase"
+   ],
+   "keywords": [
+    [
+     "first character",
+     "first letter",
+     "index 0",
+     "[0]"
+    ],
+    [
+     "lowercase",
+     "lower()",
+     "case-insensitive",
+     "same letter"
+    ]
+   ],
+   "misconceptions": [
+    "I can just use name[0] directly because Python treats uppercase and lowercase letters as the same key."
+   ],
+   "cloze": "Line 4 takes the ____ of the name with ____ and converts it to ____.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your program print if names is [\"Alice\", \"alice\"]?",
+    "call": "print(initial_counts([\"Alice\", \"alice\"]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Update letter count",
+   "statement": "Line 5 looks up the current count for the letter using get with a default of 0, adds 1, and stores it back in counts.",
+   "why": "Using get with a default of 0 avoids a KeyError the first time a letter appears, allowing us to safely increment its count.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "get"
+   ],
+   "keywords": [
+    [
+     "get",
+     "default",
+     "0",
+     "first time"
+    ],
+    [
+     "keyerror",
+     "crash",
+     "missing key",
+     "error"
+    ],
+    [
+     "add 1",
+     "adds 1",
+     "increment",
+     "update"
+    ]
+   ],
+   "misconceptions": [
+    "I can just write counts[letter] += 1 without using get because missing keys automatically start at 0."
+   ],
+   "cloze": "Line 5 looks up the current count for the letter using ____ with a ____ of 0, ____, and stores it back in counts.",
+   "links": [
+    "p1",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program print if names is [\"Bob\", \"Ben\"]?",
+    "call": "print(initial_counts([\"Bob\", \"Ben\"]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Return counts dictionary",
+   "statement": "Line 6 returns the counts dictionary after the loop has finished processing all names.",
+   "why": "Returning outside the loop ensures all names are counted before sending the result back, whereas returning inside the loop would stop after the first name.",
+   "section": "s2",
+   "lines": [
+    6,
+    6
+   ],
+   "terms": [
+    "returns"
+   ],
+   "keywords": [
+    [
+     "return",
+     "returns",
+     "send back",
+     "output"
+    ],
+    [
+     "after the loop",
+     "outside the loop",
+     "finished",
+     "all names"
+    ]
+   ],
+   "misconceptions": [
+    "I should indent return counts inside the for loop so it updates the result on every step."
+   ],
+   "cloze": "Line 6 ____ the counts dictionary ____ has finished processing all names.",
+   "links": [
+    "p1",
+    "p2",
+    "p4"
+   ]
+  }
+ ],
+ "starter": "def initial_counts(names):",
+ "tests": [
+  {
+   "name": "ordinary mixed case",
+   "call": "print(initial_counts([\"Alice\", \"bob\", \"anna\"]))",
+   "stdin": "",
+   "expect": "{'a': 2, 'b': 1}"
+  },
+  {
+   "name": "empty list",
+   "call": "print(initial_counts([]))",
+   "stdin": "",
+   "expect": "{}"
+  },
+  {
+   "name": "single name",
+   "call": "print(initial_counts([\"Zoe\"]))",
+   "stdin": "",
+   "expect": "{'z': 1}"
+  },
+  {
+   "name": "larger mixed list",
+   "call": "print(initial_counts([\"Charlie\", \"alice\", \"Bob\", \"claire\", \"david\", \"Anna\", \"ben\", \"carol\"]))",
+   "stdin": "",
+   "expect": "{'c': 3, 'a': 2, 'b': 2, 'd': 1}"
+  }
+ ],
+ "twin_of": "samples/06-word-counts",
+ "order": 3
+}

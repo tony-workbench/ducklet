@@ -1,0 +1,253 @@
+{
+ "lesson": "07-palindrome-3",
+ "title": "Count Matching Ends",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize counter and pointers",
+   "statement": "It initializes matches to zero and sets left and right to the first and last indices of the list.",
+   "why": "Using len(items) - 1 starts right at the last valid index so we can compare the outermost pair without causing an IndexError.",
+   "section": "s2",
+   "lines": [
+    2,
+    3
+   ],
+   "terms": [
+    "matches",
+    "left",
+    "right"
+   ],
+   "keywords": [
+    [
+     "matches",
+     "counter",
+     "count"
+    ],
+    [
+     "left",
+     "right",
+     "pointers",
+     "ends"
+    ],
+    [
+     "len(items) - 1",
+     "last index",
+     "last element",
+     "bounds"
+    ]
+   ],
+   "misconceptions": [
+    "I should initialize right to len(items) so it points to the end of the list."
+   ],
+   "cloze": "It initializes ____ to zero and sets ____ and ____ to the first and last ____ of the list.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Loop until pointers meet",
+   "statement": "The while loop continues as long as left is strictly less than right.",
+   "why": "Stopping when left meets or passes right prevents comparing a middle element to itself in an odd-length list or rechecking pairs.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "left",
+    "right"
+   ],
+   "keywords": [
+    [
+     "left < right",
+     "strictly less",
+     "meet",
+     "cross"
+    ],
+    [
+     "middle element",
+     "odd",
+     "itself",
+     "recheck"
+    ]
+   ],
+   "misconceptions": [
+    "I can use left <= right so that every element in an odd-length list gets checked."
+   ],
+   "cloze": "The ____ continues as long as ____ is ____ than ____.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return if you pass in [1, 2, 1]?",
+    "call": "print(count_matching_ends([1, 2, 1]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Stop on first mismatch",
+   "statement": "If the elements at left and right are not equal, the function immediately returns matches.",
+   "why": "Returning right away stops the comparison as soon as a pair fails to match, so inner matching pairs are not counted afterward.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "returns",
+    "matches"
+   ],
+   "keywords": [
+    [
+     "not equal",
+     "mismatch",
+     "differ",
+     "!="
+    ],
+    [
+     "immediately",
+     "early",
+     "stops",
+     "return"
+    ],
+    [
+     "inner",
+     "rest",
+     "afterward",
+     "counted"
+    ]
+   ],
+   "misconceptions": [
+    "I should use break or continue instead of return so the rest of the pairs can still be checked."
+   ],
+   "cloze": "If the elements at left and right are ____, the function ____ ____ ____.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return if you pass in [1, 5, 5, 2]?",
+    "call": "print(count_matching_ends([1, 5, 5, 2]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Count match and advance",
+   "statement": "When a pair matches, it increments matches and moves left and right inward by one.",
+   "why": "Updating left and right moves to the next inner pair and ensures the loop eventually terminates instead of running forever.",
+   "section": "s2",
+   "lines": [
+    7,
+    9
+   ],
+   "terms": [
+    "matches",
+    "inward"
+   ],
+   "keywords": [
+    [
+     "increments",
+     "adds one",
+     "increases",
+     "counts"
+    ],
+    [
+     "inward",
+     "left += 1",
+     "right -= 1",
+     "next pair"
+    ],
+    [
+     "terminates",
+     "infinite loop",
+     "forever"
+    ]
+   ],
+   "misconceptions": [
+    "I can just increment matches without updating left and right, and the loop will still move to the next pair."
+   ],
+   "cloze": "When a pair matches, it ____ ____ and moves left and right ____ by one.",
+   "links": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Return after loop ends",
+   "statement": "After the loop finishes, it returns the final value of matches.",
+   "why": "This handles cases where every pair matches or where the list has zero or one element so the loop never runs.",
+   "section": "s2",
+   "lines": [
+    10,
+    10
+   ],
+   "terms": [
+    "returns",
+    "matches"
+   ],
+   "keywords": [
+    [
+     "all pairs match",
+     "every pair",
+     "no mismatch"
+    ],
+    [
+     "empty",
+     "single",
+     "never runs",
+     "zero"
+    ]
+   ],
+   "misconceptions": [
+    "The return inside the if statement is enough, so line 10 is never actually needed."
+   ],
+   "cloze": "After the ____, it ____ the final value of ____.",
+   "links": [
+    "p2",
+    "p4"
+   ],
+   "case": {
+    "ask": "What does your function return if the input list is []?",
+    "call": "print(count_matching_ends([]))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def count_matching_ends(items):",
+ "tests": [
+  {
+   "name": "ordinary partial match",
+   "call": "print(count_matching_ends([2, 5, 8, 9, 5, 2]))",
+   "stdin": "",
+   "expect": "2"
+  },
+  {
+   "name": "empty list",
+   "call": "print(count_matching_ends([]))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "single item",
+   "call": "print(count_matching_ends([42]))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "odd length palindrome",
+   "call": "print(count_matching_ends([1, 2, 3, 2, 1]))",
+   "stdin": "",
+   "expect": "2"
+  },
+  {
+   "name": "larger list",
+   "call": "print(count_matching_ends(list(range(50)) + [99, 88] + list(range(49, -1, -1))))",
+   "stdin": "",
+   "expect": "50"
+  }
+ ],
+ "twin_of": "samples/07-palindrome",
+ "order": 3
+}

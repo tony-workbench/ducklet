@@ -1,0 +1,209 @@
+{
+ "lesson": "09-grid-paths-2",
+ "title": "Serving two cafe lines",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Remaining line counts",
+   "statement": "The parameters left and right track how many people remain in each line.",
+   "why": "Only the counts of remaining people matter for counting orders, because the cashier must always take the front person from whichever line is chosen.",
+   "section": "s2",
+   "lines": [
+    1,
+    1
+   ],
+   "terms": [
+    "parameters",
+    "remain"
+   ],
+   "keywords": [
+    [
+     "parameters",
+     "left and right",
+     "arguments",
+     "inputs"
+    ],
+    [
+     "remain",
+     "remaining",
+     "waiting",
+     "left in each line"
+    ],
+    [
+     "only counts matter",
+     "front person",
+     "order within a line is fixed"
+    ]
+   ],
+   "misconceptions": [
+    "I need to pass lists of customer names instead of just the counts."
+   ],
+   "cloze": "The ____ left and right track how many people ____ in each line.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Empty line base case",
+   "statement": "When either left or right is zero, there is only one way to serve everyone remaining.",
+   "why": "Without this base case, the recursion would keep subtracting into negative numbers forever instead of stopping when a line runs out.",
+   "section": "s2",
+   "lines": [
+    2,
+    3
+   ],
+   "terms": [
+    "zero",
+    "one way"
+   ],
+   "keywords": [
+    [
+     "zero",
+     "empty",
+     "no one left",
+     "0"
+    ],
+    [
+     "one way",
+     "1",
+     "only one order",
+     "single order"
+    ],
+    [
+     "base case",
+     "stops recursion",
+     "without it infinite",
+     "negative"
+    ]
+   ],
+   "misconceptions": [
+    "I should return 0 when one of the lines is empty because there are no choices left."
+   ],
+   "cloze": "When either left or right is ____, there is only ____ to serve everyone remaining.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return if you call serve_ways(0, 3)?",
+    "call": "print(serve_ways(0, 3))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Summing both choices",
+   "statement": "The recursive step adds the ways after serving from the left line and after serving from the right line.",
+   "why": "At every step with both lines nonempty, the cashier has two distinct first choices, so the total number of orders is the sum of the orders following each choice.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "recursive step",
+    "adds"
+   ],
+   "keywords": [
+    [
+     "adds",
+     "sum",
+     "plus",
+     "combines"
+    ],
+    [
+     "left line",
+     "left - 1",
+     "serve left"
+    ],
+    [
+     "right line",
+     "right - 1",
+     "serve right"
+    ],
+    [
+     "two choices",
+     "distinct",
+     "either line"
+    ]
+   ],
+   "misconceptions": [
+    "I should multiply the two recursive calls instead of adding them."
+   ],
+   "cloze": "The ____ ____ the ways after serving from the left line and after serving from the right line.",
+   "links": [
+    "p1",
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return if you call serve_ways(1, 2)?",
+    "call": "print(serve_ways(1, 2))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Progress toward base case",
+   "statement": "Each recursive call decreases either left or right by one so the inputs eventually reach zero.",
+   "why": "Reducing one count on every call guarantees that the problem gets smaller and must hit the base case instead of looping forever.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "decreases",
+    "reach zero"
+   ],
+   "keywords": [
+    [
+     "decreases",
+     "subtracts",
+     "reduces",
+     "smaller"
+    ],
+    [
+     "reach zero",
+     "hit base case",
+     "terminates",
+     "stops"
+    ]
+   ],
+   "misconceptions": [
+    "Both left and right need to decrease in the same recursive call."
+   ],
+   "cloze": "Each recursive call ____ either left or right by one so the inputs eventually ____.",
+   "links": [
+    "p2",
+    "p3"
+   ]
+  }
+ ],
+ "starter": "def serve_ways(left, right):",
+ "tests": [
+  {
+   "name": "Both lines empty",
+   "call": "print(serve_ways(0, 0))",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "One line empty",
+   "call": "print(serve_ways(0, 4))",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "Small uneven lines",
+   "call": "print(serve_ways(1, 2))",
+   "stdin": "",
+   "expect": "3"
+  },
+  {
+   "name": "Larger equal lines",
+   "call": "print(serve_ways(5, 5))",
+   "stdin": "",
+   "expect": "252"
+  }
+ ],
+ "twin_of": "samples/09-grid-paths",
+ "order": 2
+}

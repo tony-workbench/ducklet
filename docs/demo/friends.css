@@ -1,0 +1,29 @@
+/* Each friend's own colours: the light of the card they stand in and the edge of their speech bubble. The hall
+   behind every page is the same for all five (app.css). Mia warm yellow, Leo sage, Rin lavender, Kai sky
+   blue, Roxy dusty rose. */
+
+[data-friend="mia"] {  /* warm and lively: warm yellow, the spotlight she first stood in */
+  --friend-ink: #e3a03a; --friend-line: #f6d79a;
+  --spot-a: #fff9ee; --spot-b: #fbe6c6; --spot-c: #e9c99a; --spot-rim: rgba(255, 226, 170, 0.25); --spot-glow: rgba(255, 214, 150, 0.22);
+}
+[data-friend="leo"] {  /* calm and dry: soft sage */
+  --friend-ink: #4f9a77; --friend-line: #b5dcc6;
+  --spot-a: #f6fbf4; --spot-b: #d9ead3; --spot-c: #acc9a3; --spot-rim: rgba(180, 220, 190, 0.25); --spot-glow: rgba(160, 215, 175, 0.2);
+}
+[data-friend="rin"] {  /* composed and precise: cool lavender */
+  --friend-ink: #7a6bdc; --friend-line: #cfc8f5;
+  --spot-a: #f8f7ff; --spot-b: #e0dcf7; --spot-c: #b7afe0; --spot-rim: rgba(200, 190, 255, 0.25); --spot-glow: rgba(180, 170, 255, 0.22);
+}
+[data-friend="kai"] {  /* loud and outdoors: sky blue */
+  --friend-ink: #2f9ad6; --friend-line: #a8dcf5;
+  --spot-a: #f2fbff; --spot-b: #cfeaf8; --spot-c: #93c9e8; --spot-rim: rgba(160, 215, 245, 0.28); --spot-glow: rgba(140, 205, 245, 0.24);
+}
+[data-friend="roxy"] {  /* laid-back and blunt: dusty rose */
+  --friend-ink: #c8558a; --friend-line: #efbfd4;
+  --spot-a: #fdf3f7; --spot-b: #f2d3e0; --spot-c: #d8a1ba; --spot-rim: rgba(240, 180, 210, 0.25); --spot-glow: rgba(235, 160, 200, 0.2);
+}
+
+/* their bubble carries their colour on its edge, on every screen */
+.code-side .speech, .session .speech:not(i) { border: 1.5px solid var(--friend-line, var(--line)); }
+.code-side .speech { box-shadow: none; }  /* the colour goes all round, no stripe on one side */
+.code-side .speech::after, .session .speech:not(i)::after { border-color: var(--friend-line, var(--line)); border-width: 1.5px 1.5px 0 0; }

@@ -1,0 +1,28 @@
+[project]
+name = "studyfriend"
+version = "0.1.0"
+description = "Explain a lesson to a friend who only asks questions; code checks what you really explained"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["cryptography>=42"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+studyfriend = "studyfriend.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+studyfriend = ["ui/*", "ui/assets/*", "ui/assets/*/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]

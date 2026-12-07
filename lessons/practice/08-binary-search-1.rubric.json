@@ -1,0 +1,284 @@
+{
+ "lesson": "08-binary-search-1",
+ "title": "Locate a race bib",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize search bounds",
+   "statement": "The variables low and high start at 0 and len(bibs) - 1 to mark the first and last valid indices of the list.",
+   "why": "Subtracting 1 from len(bibs) prevents an out-of-bounds index on the last element, and if the list is empty high starts at -1 so the loop is skipped.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "len(bibs) - 1"
+   ],
+   "keywords": [
+    [
+     "low",
+     "high",
+     "bounds",
+     "range"
+    ],
+    [
+     "0",
+     "len(bibs) - 1",
+     "last index",
+     "first and last"
+    ],
+    [
+     "out-of-bounds",
+     "index error",
+     "valid index",
+     "empty"
+    ]
+   ],
+   "misconceptions": [
+    "I should set high to len(bibs) because there are len(bibs) elements in the list."
+   ],
+   "cloze": "The variables low and high start at 0 and ____ to mark the first and last valid ____ of the list.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Loop while range exists",
+   "statement": "The while loop keeps running as long as low <= high so it still checks the middle when only one element remains.",
+   "why": "Using < instead of <= would stop early and miss the target when low and high meet at the last remaining element.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "low <= high"
+   ],
+   "keywords": [
+    [
+     "low <= high",
+     "less than or equal",
+     "cross"
+    ],
+    [
+     "one element",
+     "single element",
+     "meet",
+     "equal"
+    ]
+   ],
+   "misconceptions": [
+    "I can use while low < high because once low equals high there is nothing left to search."
+   ],
+   "cloze": "The while loop keeps running as long as ____ so it still checks the middle when only ____ remains.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return if you call find_runner([44], 44)?",
+    "call": "print(find_runner([44], 44))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Compute middle index",
+   "statement": "The expression (low + high) // 2 uses integer division to find the midpoint index between low and high.",
+   "why": "Regular division / produces a float that cannot be used as a list index, so floor division // is required.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "integer division",
+    "midpoint",
+    "list index"
+   ],
+   "keywords": [
+    [
+     "//",
+     "integer division",
+     "floor division"
+    ],
+    [
+     "mid",
+     "midpoint",
+     "middle"
+    ],
+    [
+     "float",
+     "index",
+     "whole number"
+    ]
+   ],
+   "misconceptions": [
+    "Using (low + high) / 2 works the same way as // 2 in Python."
+   ],
+   "cloze": "The expression (low + high) // 2 uses ____ to find the ____ between low and high.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Return matching index",
+   "statement": "When bibs[mid] equals bib_number, the function immediately returns mid as the target's position.",
+   "why": "Returning right away stops unnecessary iterations once the bib number is found.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "bibs[mid]"
+   ],
+   "keywords": [
+    [
+     "equal",
+     "matches",
+     "bibs[mid] == bib_number"
+    ],
+    [
+     "return mid",
+     "index",
+     "position",
+     "stops"
+    ]
+   ],
+   "misconceptions": [
+    "The function should return bibs[mid] instead of mid when it finds the bib number."
+   ],
+   "cloze": "When ____ equals bib_number, the function ____ returns mid as the target's ____.",
+   "links": [
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Shrink search range",
+   "statement": "If bibs[mid] is not the target, the function moves low to mid + 1 or high to mid - 1 to discard the wrong half.",
+   "why": "Stepping past mid by 1 ensures the range shrinks on every iteration and avoids an infinite loop when low and high are adjacent.",
+   "section": "s2",
+   "lines": [
+    7,
+    10
+   ],
+   "terms": [
+    "mid + 1",
+    "mid - 1"
+   ],
+   "keywords": [
+    [
+     "mid + 1",
+     "mid - 1",
+     "exclude mid",
+     "skip mid"
+    ],
+    [
+     "half",
+     "discard",
+     "narrow",
+     "shrink"
+    ],
+    [
+     "infinite loop",
+     "stuck",
+     "progress"
+    ]
+   ],
+   "misconceptions": [
+    "I can set low = mid or high = mid instead of adding or subtracting 1."
+   ],
+   "cloze": "If bibs[mid] is not the target, the function moves low to ____ or high to ____ to discard the wrong half.",
+   "links": [
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "case": {
+    "ask": "What does your function return if you call find_runner([12, 25], 25)?",
+    "call": "print(find_runner([12, 25], 25))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p6",
+   "name": "Return missing sentinel",
+   "statement": "After the loop finishes without a match, the function returns -1 to signal that bib_number is not in the list.",
+   "why": "Only once low exceeds high have all possible positions been ruled out, so -1 cannot be returned inside the loop.",
+   "section": "s2",
+   "lines": [
+    11,
+    11
+   ],
+   "terms": [
+    "returns -1",
+    "exceeds",
+    "ruled out"
+   ],
+   "keywords": [
+    [
+     "-1",
+     "not found",
+     "missing"
+    ],
+    [
+     "after the loop",
+     "loop ends",
+     "low > high",
+     "exceeds"
+    ]
+   ],
+   "misconceptions": [
+    "I can put return -1 inside the else branch of the loop when bibs[mid] does not match."
+   ],
+   "cloze": "After the loop finishes without a match, the function ____ to signal that bib_number is not in the list.",
+   "links": [
+    "p2",
+    "p5"
+   ],
+   "case": {
+    "ask": "What does your function return if you call find_runner([12, 25, 38, 44, 59], 30)?",
+    "call": "print(find_runner([12, 25, 38, 44, 59], 30))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def find_runner(bibs, bib_number):",
+ "tests": [
+  {
+   "name": "find bib in list",
+   "call": "print(find_runner([12, 25, 38, 44, 59], 44))",
+   "stdin": "",
+   "expect": "3"
+  },
+  {
+   "name": "bib not in list",
+   "call": "print(find_runner([10, 20, 30, 40], 25))",
+   "stdin": "",
+   "expect": "-1"
+  },
+  {
+   "name": "empty bibs list",
+   "call": "print(find_runner([], 10))",
+   "stdin": "",
+   "expect": "-1"
+  },
+  {
+   "name": "single bib found",
+   "call": "print(find_runner([7], 7))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "larger sorted list",
+   "call": "print(find_runner(list(range(0, 200, 2)), 142))",
+   "stdin": "",
+   "expect": "71"
+  }
+ ],
+ "twin_of": "samples/08-binary-search",
+ "order": 1
+}

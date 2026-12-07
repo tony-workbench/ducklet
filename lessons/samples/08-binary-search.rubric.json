@@ -1,0 +1,339 @@
+{
+ "lesson": "08-binary-search",
+ "title": "Binary search",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize search bounds",
+   "statement": "The variables low and high start at the first and last indices of the list to mark the active search range.",
+   "why": "Setting high to len(nums) - 1 prevents an out-of-bounds index error on the first check, and if the list is empty, high becomes -1 so the loop is skipped.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "indices",
+    "search range"
+   ],
+   "keywords": [
+    [
+     "first and last",
+     "0 and len",
+     "start and end",
+     "bounds",
+     "indices"
+    ],
+    [
+     "search range",
+     "active range",
+     "whole list"
+    ],
+    [
+     "out-of-bounds",
+     "index error",
+     "empty list"
+    ]
+   ],
+   "misconceptions": [
+    "I should set high to len(nums) because that is the length of the list."
+   ],
+   "cloze": "The variables low and high start at the first and last ____ of the list to mark the active ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Inclusive loop condition",
+   "statement": "The while loop continues as long as low is less than or equal to high so that a single remaining element is still checked.",
+   "why": "If the condition used < instead of <=, the loop would stop early and miss the target when low and high point to the same index.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "less than or equal",
+    "single remaining element"
+   ],
+   "keywords": [
+    [
+     "less than or equal",
+     "<=",
+     "equal"
+    ],
+    [
+     "one element",
+     "single element",
+     "same index",
+     "low equals high"
+    ],
+    [
+     "miss",
+     "skip",
+     "stop early"
+    ]
+   ],
+   "misconceptions": [
+    "I can use low < high because if there is only one element left, we already checked it."
+   ],
+   "cloze": "The while loop continues as long as low is ____ to high so that a ____ is still checked.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program return if nums is [5] and target is 5?",
+    "call": "print(find([5], 5))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Calculate middle index",
+   "statement": "Using integer division // 2 finds the middle index between low and high without producing a float.",
+   "why": "List indices must be integers, so regular division / would raise a TypeError when indexing nums[mid].",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "integer division",
+    "middle index",
+    "float"
+   ],
+   "keywords": [
+    [
+     "integer division",
+     "//",
+     "floor division"
+    ],
+    [
+     "middle index",
+     "midpoint",
+     "mid"
+    ],
+    [
+     "integer",
+     "not a float",
+     "typeerror",
+     "valid index"
+    ]
+   ],
+   "misconceptions": [
+    "Regular division / works the same as // as long as the sum of low and high is even."
+   ],
+   "cloze": "Using ____ // 2 finds the ____ between low and high without producing a ____.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Return matching index",
+   "statement": "When the middle element equals target, the function immediately returns mid as the answer.",
+   "why": "Returning right away stops unnecessary iterations once the target is found.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "mid"
+   ],
+   "keywords": [
+    [
+     "equals target",
+     "matches target",
+     "found"
+    ],
+    [
+     "return mid",
+     "returns index",
+     "immediately"
+    ],
+    [
+     "stops",
+     "no more iterations",
+     "finished"
+    ]
+   ],
+   "misconceptions": [
+    "I should store mid in a variable and let the loop finish before returning."
+   ],
+   "cloze": "When the ____ equals target, the function ____ ____ as the answer.",
+   "links": [
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Narrow search range",
+   "statement": "Depending on whether nums[mid] is smaller or larger than target, low moves to mid + 1 or high moves to mid - 1 to discard half the remaining elements.",
+   "why": "Adding or subtracting 1 excludes mid itself, which prevents an infinite loop when low and high are adjacent and the target is not found.",
+   "section": "s2",
+   "lines": [
+    7,
+    10
+   ],
+   "terms": [
+    "mid + 1",
+    "mid - 1"
+   ],
+   "keywords": [
+    [
+     "mid + 1",
+     "mid - 1",
+     "plus 1",
+     "minus 1"
+    ],
+    [
+     "discard half",
+     "halve",
+     "narrow",
+     "sorted"
+    ],
+    [
+     "infinite loop",
+     "exclude mid",
+     "already checked"
+    ]
+   ],
+   "misconceptions": [
+    "I could just set low = mid or high = mid because mid might still be needed."
+   ],
+   "cloze": "Depending on whether nums[mid] is ____ than target, low moves to ____ or high moves to ____ to ____ the remaining elements.",
+   "links": [
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "case": {
+    "ask": "What does your program return if nums is [2, 4, 6] and target is 5?",
+    "call": "print(find([2, 4, 6], 5))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p6",
+   "name": "Not found fallback",
+   "statement": "If the loop ends without finding target, the function returns -1 to signal that target is absent.",
+   "why": "Returning -1 after the loop handles both missing values and an empty list, since low > high is true immediately when nums is empty.",
+   "section": "s2",
+   "lines": [
+    11,
+    11
+   ],
+   "terms": [
+    "loop ends",
+    "absent"
+   ],
+   "keywords": [
+    [
+     "loop ends",
+     "after the loop",
+     "low > high"
+    ],
+    [
+     "not found",
+     "absent",
+     "missing"
+    ],
+    [
+     "returns -1",
+     "-1",
+     "empty list"
+    ]
+   ],
+   "misconceptions": [
+    "I need a separate if statement at the top to check if nums is empty and return -1."
+   ],
+   "cloze": "If the ____ without finding target, the function returns -1 to signal that target is ____.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your program return if nums is [] and target is 5?",
+    "call": "print(find([], 5))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def find(nums, target):",
+ "tests": [
+  {
+   "name": "target found",
+   "call": "print(find([1, 3, 5, 7, 9], 7))",
+   "stdin": "",
+   "expect": "3"
+  },
+  {
+   "name": "target missing",
+   "call": "print(find([2, 4, 6, 8], 5))",
+   "stdin": "",
+   "expect": "-1"
+  },
+  {
+   "name": "empty list",
+   "call": "print(find([], 10))",
+   "stdin": "",
+   "expect": "-1"
+  },
+  {
+   "name": "larger sorted list",
+   "call": "print(find(list(range(0, 2000, 2)), 1468))",
+   "stdin": "",
+   "expect": "734"
+  }
+ ],
+ "example": {
+  "problem": "Write find_seat(seats, wanted), which returns the position of wanted in the sorted list seats, or -1 if that seat is not available. Check the middle seat each time instead of scanning from the start. For example, find_seat([102, 108, 115, 120, 134], 115) returns 2.",
+  "code": "def find_seat(seats, wanted):\n    low, high = 0, len(seats) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if seats[mid] == wanted:\n            return mid\n        if seats[mid] < wanted:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1",
+  "steps": [
+   {
+    "label": "Set the search bounds",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Loop while range remains",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Pick the middle position",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Return if match found",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "label": "Narrow to half remaining",
+    "lines": [
+     7,
+     10
+    ]
+   },
+   {
+    "label": "Return missing signal",
+    "lines": [
+     11,
+     11
+    ]
+   }
+  ],
+  "call": "print(find_seat([102, 108, 115, 120, 134], 115))",
+  "output": "2"
+ }
+}

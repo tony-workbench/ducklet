@@ -1,0 +1,173 @@
+{
+ "lesson": "09-grid-paths-1",
+ "title": "Counting score sequences",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Function parameters and subproblem",
+   "statement": "The function score_paths takes the home and away scores and recursively counts the point sequences that reach that score from zero.",
+   "why": "Defining the function in terms of the two target scores allows each recursive call to solve a smaller version of the same counting problem.",
+   "section": "s2",
+   "lines": [
+    1,
+    1
+   ],
+   "terms": [
+    "sequences"
+   ],
+   "keywords": [
+    [
+     "home and away",
+     "two scores",
+     "target score"
+    ],
+    [
+     "point sequences",
+     "number of paths",
+     "ways to score"
+    ],
+    [
+     "smaller subproblem",
+     "recursive",
+     "from zero"
+    ]
+   ],
+   "misconceptions": [
+    "I thought the parameters track the current score starting at zero and counting up rather than the target score counting down."
+   ],
+   "cloze": "The function score_paths takes the home and away scores and ____ counts the point ____ that reach that score from zero.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Base case condition",
+   "statement": "The base case condition checks whether either home or away equals zero to stop the recursion.",
+   "why": "Without this check, the recursive calls would keep subtracting one into negative numbers forever and cause infinite recursion.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "recursion"
+   ],
+   "keywords": [
+    [
+     "stop recursion",
+     "infinite recursion",
+     "negative numbers"
+    ]
+   ],
+   "misconceptions": [
+    "I thought both home and away have to be zero before the recursion can stop."
+   ],
+   "cloze": "The ____ condition checks whether either home or away equals ____ to stop the ____.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program print if home is 0 and away is 3?",
+    "call": "print(score_paths(0, 3))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Base case return",
+   "statement": "Returning one when a score reaches zero counts the single remaining sequence of points.",
+   "why": "Once one team has zero points left, every remaining point must be scored by the other team with no choices left, whereas returning zero would make the final sum zero.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "single",
+    "sequence"
+   ],
+   "keywords": [
+    [
+     "other team scores all",
+     "no choices left",
+     "returning 0 would make total 0"
+    ]
+   ],
+   "misconceptions": [
+    "I thought it should return zero when a score is zero, especially when both home and away are zero."
+   ],
+   "cloze": "Returning one when a score reaches zero counts the ____ remaining ____ of points.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your program print if both home and away are 0?",
+    "call": "print(score_paths(0, 0))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Recursive case sum",
+   "statement": "The recursive step adds the sequences from home minus one to the sequences from away minus one.",
+   "why": "Since the last point must have been scored by either the home team or the away team, summing both smaller subproblems counts every valid sequence.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "sequences"
+   ],
+   "keywords": [
+    [
+     "add them",
+     "sum",
+     "both possibilities"
+    ]
+   ],
+   "misconceptions": [
+    "I thought we should multiply the two recursive calls or only make one recursive call per step."
+   ],
+   "cloze": "The ____ adds the ____ from home minus one to the ____ from away minus one.",
+   "links": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program print if home is 2 and away is 1?",
+    "call": "print(score_paths(2, 1))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def score_paths(home, away):",
+ "tests": [
+  {
+   "name": "ordinary equal score",
+   "call": "print(score_paths(2, 2))",
+   "stdin": "",
+   "expect": "6"
+  },
+  {
+   "name": "both scores zero",
+   "call": "print(score_paths(0, 0))",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "one score zero",
+   "call": "print(score_paths(0, 4))",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "larger asymmetric score",
+   "call": "print(score_paths(5, 4))",
+   "stdin": "",
+   "expect": "126"
+  }
+ ],
+ "twin_of": "samples/09-grid-paths",
+ "order": 1
+}

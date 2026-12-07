@@ -1,0 +1,275 @@
+{
+ "lesson": "10-counter",
+ "title": "Make a counter",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Independent counter state",
+   "statement": "Each call to make_counter initializes a fresh local count variable to zero.",
+   "why": "Because count lives in the call's local scope, two separate counters get their own state instead of sharing one variable. Initializing it to zero ensures the first increment produces one.",
+   "section": "s2",
+   "lines": [
+    1,
+    2
+   ],
+   "terms": [
+    "local"
+   ],
+   "keywords": [
+    [
+     "each call",
+     "every call",
+     "separate"
+    ],
+    [
+     "fresh",
+     "new",
+     "own",
+     "local"
+    ],
+    [
+     "zero",
+     "0",
+     "starts at 1"
+    ]
+   ],
+   "misconceptions": [
+    "I thought count is shared across all counters created by make_counter."
+   ],
+   "cloze": "Each call to make_counter initializes a ____ ____ count variable to ____.",
+   "links": [],
+   "case": {
+    "ask": "What does your program print if you create two counters c1 and c2, call c1() twice, and then call c2() once?",
+    "call": "c1 = make_counter()\nc2 = make_counter()\nprint(c1())\nprint(c1())\nprint(c2())",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Nested closure function",
+   "statement": "The inner function next_number forms a closure that remembers the enclosing count variable.",
+   "why": "Even after make_counter finishes running, next_number keeps a reference to that specific call's environment so the count persists between calls.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "inner function",
+    "closure",
+    "enclosing"
+   ],
+   "keywords": [
+    [
+     "inner function",
+     "nested function",
+     "closure"
+    ],
+    [
+     "remembers",
+     "keeps",
+     "enclosing",
+     "persists"
+    ]
+   ],
+   "misconceptions": [
+    "I thought local variables in make_counter disappear as soon as make_counter returns."
+   ],
+   "cloze": "The ____ next_number forms a ____ that remembers the ____ count variable.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Nonlocal count declaration",
+   "statement": "The nonlocal keyword lets next_number reassign the count variable from the enclosing scope.",
+   "why": "Without nonlocal, assigning to count inside next_number would treat it as a new local variable and raise an UnboundLocalError when reading count before assigning.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "nonlocal"
+   ],
+   "keywords": [
+    [
+     "nonlocal"
+    ],
+    [
+     "reassign",
+     "modify",
+     "update",
+     "enclosing"
+    ],
+    [
+     "unboundlocalerror",
+     "new local",
+     "error"
+    ]
+   ],
+   "misconceptions": [
+    "I thought inner functions can automatically reassign variables from an outer function without nonlocal."
+   ],
+   "cloze": "The ____ keyword lets next_number ____ the count variable from the ____.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Increment and return",
+   "statement": "Each call increments count by one before returning the updated value.",
+   "why": "Incrementing before returning ensures the sequence starts at one and advances by one on every call; returning before incrementing would start at zero.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "increments",
+    "before returning",
+    "updated"
+   ],
+   "keywords": [
+    [
+     "increment",
+     "adds one",
+     "increases"
+    ],
+    [
+     "before returning",
+     "starts at 1",
+     "updated"
+    ]
+   ],
+   "misconceptions": [
+    "I thought count resets to zero every time next_number is called."
+   ],
+   "cloze": "Each call ____ count by one ____ the ____ value.",
+   "links": [
+    "p1",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program print if you make one counter c and call c() three times in a row?",
+    "call": "c = make_counter()\nprint(c())\nprint(c())\nprint(c())",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Returning the function",
+   "statement": "Returning next_number without parentheses hands back the function object itself rather than calling it.",
+   "why": "If you wrote return next_number(), make_counter would return the integer 1 immediately instead of a reusable counter function.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "without parentheses",
+    "function object"
+   ],
+   "keywords": [
+    [
+     "without parentheses",
+     "no parentheses",
+     "function object",
+     "reference"
+    ],
+    [
+     "instead of calling",
+     "not an integer",
+     "reusable"
+    ]
+   ],
+   "misconceptions": [
+    "I thought I needed parentheses on next_number in the return statement to return the counter."
+   ],
+   "cloze": "Returning next_number ____ hands back the ____ itself rather than calling it.",
+   "links": [
+    "p2"
+   ]
+  }
+ ],
+ "starter": "def make_counter():",
+ "tests": [
+  {
+   "name": "single call returns one",
+   "call": "c = make_counter()\nprint(c())",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "several calls in a row",
+   "call": "c = make_counter()\nprint(c(), c(), c())",
+   "stdin": "",
+   "expect": "1 2 3"
+  },
+  {
+   "name": "two independent counters",
+   "call": "a = make_counter()\nb = make_counter()\nprint(a(), a(), b(), a(), b())",
+   "stdin": "",
+   "expect": "1 2 1 3 2"
+  },
+  {
+   "name": "many calls",
+   "call": "c = make_counter()\nfor _ in range(99):\n    c()\nprint(c())",
+   "stdin": "",
+   "expect": "100"
+  }
+ ],
+ "example": {
+  "problem": "Write make_savings_box(), which returns a function. Each time that function is called, it adds 5 to a savings total starting at 0 and returns the new total. Two savings boxes made by two calls keep their own totals.",
+  "code": "def make_savings_box():\n    total = 0\n    def add_five():\n        nonlocal total\n        total += 5\n        return total\n    return add_five",
+  "steps": [
+   {
+    "label": "Set the starting amount",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Create the inner function",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Access the outer variable",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Add to the total",
+    "lines": [
+     5,
+     5
+    ]
+   },
+   {
+    "label": "Return the new total",
+    "lines": [
+     6,
+     6
+    ]
+   },
+   {
+    "label": "Hand back the function",
+    "lines": [
+     7,
+     7
+    ]
+   }
+  ],
+  "call": "print(make_savings_box()())",
+  "output": "5"
+ }
+}

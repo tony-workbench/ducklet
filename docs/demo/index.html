@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-demo="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ducklet</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="code.css">
+<link rel="stylesheet" href="friends.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#home"><img class="brand-mark" src="assets/logo.png" alt="" width="26" height="26">Ducklet</a>
+  <nav class="nav" aria-label="Screens">
+    <a href="#home" data-nav="home">Problems</a>
+    <a href="#cards" data-nav="cards">Cards</a>
+    <a href="#results" data-nav="results">Results</a>
+    <a href="#settings" data-nav="settings">Settings</a>
+  </nav>
+</header>
+<main id="view"></main>
+<noscript><p class="plain">Ducklet needs JavaScript.</p></noscript>
+</body>
+</html>

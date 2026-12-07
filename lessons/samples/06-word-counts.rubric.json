@@ -1,0 +1,256 @@
+{
+ "lesson": "06-word-counts",
+ "title": "Word counts",
+ "points": [
+  {
+   "id": "p1",
+   "name": "empty counts dictionary",
+   "statement": "I create an empty dictionary called counts to map each word to its frequency.",
+   "why": "We need an empty dictionary before the loop starts so we have a place to store and update word counts as we read the text.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "dictionary"
+   ],
+   "keywords": [
+    [
+     "empty dictionary",
+     "new dictionary",
+     "{}"
+    ],
+    [
+     "store",
+     "map",
+     "track",
+     "frequency",
+     "counts"
+    ]
+   ],
+   "misconceptions": [
+    "I can just use a list instead of a dictionary to look up word counts by word."
+   ],
+   "cloze": "I create an ____ ____ called counts to map each word to its ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "lowercase the text",
+   "statement": "Calling lower() converts the entire string to lowercase before splitting it into words.",
+   "why": "Without lowercasing first, the same word with different capitalization like 'The' and 'the' would be counted as two separate keys.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "lower",
+    "lowercase"
+   ],
+   "keywords": [
+    [
+     "lower",
+     "lowercase"
+    ],
+    [
+     "same word",
+     "capitalization",
+     "case",
+     "separate keys",
+     "counted together"
+    ]
+   ],
+   "misconceptions": [
+    "Calling lower() modifies the original text variable in place."
+   ],
+   "cloze": "Calling ____() converts the entire string to ____ before splitting it into words.",
+   "links": [],
+   "case": {
+    "ask": "What does word_counts return if you pass \"The cat and the DOG\"?",
+    "call": "print(word_counts(\"The cat and the DOG\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "split and loop",
+   "statement": "Using split() breaks the string on whitespace into a list of words so the loop can iterate over each word.",
+   "why": "Without split(), the for loop would iterate over individual characters instead of whole words, and split() also safely yields an empty list on an empty string.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "split"
+   ],
+   "keywords": [
+    [
+     "split",
+     "whitespace",
+     "spaces"
+    ],
+    [
+     "list of words",
+     "each word",
+     "whole words",
+     "characters"
+    ]
+   ],
+   "misconceptions": [
+    "Without split(), the for loop would still loop over words separated by spaces."
+   ],
+   "cloze": "Using ____() breaks the string on ____ into a list of words so the loop can ____ over each word.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does word_counts return if you pass an empty string \"\"?",
+    "call": "print(word_counts(\"\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "increment with get",
+   "statement": "Using get(word, 0) returns a default of zero for unseen words so we can safely increment the count by one.",
+   "why": "If we accessed counts[word] directly on a word we have not seen yet, Python would raise a KeyError.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "get"
+   ],
+   "keywords": [
+    [
+     "get",
+     "default",
+     "zero",
+     "0"
+    ],
+    [
+     "increment",
+     "add one",
+     "+ 1",
+     "keyerror",
+     "unseen"
+    ]
+   ],
+   "misconceptions": [
+    "If a word is not in the dictionary yet, counts[word] automatically starts at zero without using get()."
+   ],
+   "cloze": "Using ____(word, 0) returns a ____ of zero for unseen words so we can safely ____ the count by one.",
+   "links": [
+    "p1",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does word_counts return if you pass \"hi hi hi\"?",
+    "call": "print(word_counts(\"hi hi hi\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "return the dictionary",
+   "statement": "The return statement after the loop finishes sends the completed frequency dictionary back to the caller.",
+   "why": "If the return statement were missing, the function would return None, and if it were indented inside the loop, it would stop after the first word.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "return"
+   ],
+   "keywords": [
+    [
+     "return",
+     "caller",
+     "sends back"
+    ],
+    [
+     "after the loop",
+     "completed",
+     "none",
+     "first word"
+    ]
+   ],
+   "misconceptions": [
+    "If I put return counts inside the for loop, it will still count all the words before returning."
+   ],
+   "cloze": "The ____ statement after the loop finishes sends the completed ____ dictionary back to the ____.",
+   "links": [
+    "p1",
+    "p4"
+   ]
+  }
+ ],
+ "starter": "def word_counts(text):",
+ "tests": [
+  {
+   "name": "ordinary mixed case sentence",
+   "call": "print(word_counts(\"The cat sat on the mat\"))",
+   "stdin": "",
+   "expect": "{'the': 2, 'cat': 1, 'sat': 1, 'on': 1, 'mat': 1}"
+  },
+  {
+   "name": "empty string",
+   "call": "print(word_counts(\"\"))",
+   "stdin": "",
+   "expect": "{}"
+  },
+  {
+   "name": "single word",
+   "call": "print(word_counts(\"Hello\"))",
+   "stdin": "",
+   "expect": "{'hello': 1}"
+  },
+  {
+   "name": "multiple repeated words",
+   "call": "print(word_counts(\"apple banana apple cherry banana apple\"))",
+   "stdin": "",
+   "expect": "{'apple': 3, 'banana': 2, 'cherry': 1}"
+  }
+ ],
+ "example": {
+  "problem": "Write snack_counts(orders), which takes a string of snack names separated by commas and returns a dictionary mapping each snack in lowercase to how many times it was ordered. For example, snack_counts(\"apple,banana,Apple\") returns {\"apple\": 2, \"banana\": 1}.",
+  "code": "def snack_counts(orders):\n    counts = {}\n    for item in orders.lower().split(\",\"):\n        counts[item] = counts.get(item, 0) + 1\n    return counts",
+  "steps": [
+   {
+    "label": "Start an empty dictionary",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Look at each item",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Add one to its count",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     5,
+     5
+    ]
+   }
+  ],
+  "call": "print(snack_counts(\"apple,banana,Apple\"))",
+  "output": "{'apple': 2, 'banana': 1}"
+ }
+}

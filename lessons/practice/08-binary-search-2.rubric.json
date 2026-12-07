@@ -1,0 +1,288 @@
+{
+ "lesson": "08-binary-search-2",
+ "title": "Check a guest list",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initial search bounds",
+   "statement": "Setting low to 0 and high to the last index defines the initial search range covering the whole list.",
+   "why": "Without subtracting 1 from the length, high would start past the end of the list and cause an index error.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "low",
+    "high"
+   ],
+   "keywords": [
+    [
+     "low",
+     "0",
+     "start"
+    ],
+    [
+     "high",
+     "len",
+     "last index",
+     "end"
+    ],
+    [
+     "range",
+     "whole list",
+     "bounds"
+    ]
+   ],
+   "misconceptions": [
+    "I can set high to len(guests) instead of len(guests) - 1 because high is exclusive."
+   ],
+   "cloze": "Setting ____ to 0 and ____ to the ____ defines the initial search ____ covering the whole list.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Loop while range valid",
+   "statement": "The while loop continues as long as low is less than or equal to high so even a one-element range is checked.",
+   "why": "Using strictly less than would skip checking the final remaining guest when low equals high.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "low",
+    "high"
+   ],
+   "keywords": [
+    [
+     "low",
+     "high",
+     "less than or equal",
+     "<="
+    ],
+    [
+     "one-element",
+     "single",
+     "last element",
+     "cross"
+    ]
+   ],
+   "misconceptions": [
+    "The loop should stop when low equals high because there are no elements left between them."
+   ],
+   "cloze": "The while loop continues as long as ____ is less than or ____ to ____ so even a ____ range is checked.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return if guests is ['Cara'] and name is 'Cara'?",
+    "call": "print(find_guest(['Cara'], 'Cara'))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Middle index calculation",
+   "statement": "Integer division of low plus high by 2 finds the middle index of the current search range.",
+   "why": "Regular division produces a float that cannot index a list, and averaging low and high keeps mid inside the active window.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "integer division",
+    "middle index",
+    "current",
+    "range"
+   ],
+   "keywords": [
+    [
+     "integer division",
+     "//",
+     "floor"
+    ],
+    [
+     "middle",
+     "mid",
+     "halfway"
+    ],
+    [
+     "low",
+     "high",
+     "current"
+    ]
+   ],
+   "misconceptions": [
+    "I can compute mid as len(guests) // 2 inside the loop instead of using low and high."
+   ],
+   "cloze": "____ of low plus high by 2 finds the ____ of the ____ search ____.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Match at middle",
+   "statement": "If the guest at mid equals name, the function immediately returns mid as the position.",
+   "why": "Returning right away stops the search as soon as the target is found instead of doing extra steps.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "mid",
+    "returns",
+    "position"
+   ],
+   "keywords": [
+    [
+     "guests[mid]",
+     "middle",
+     "equals",
+     "matches"
+    ],
+    [
+     "returns",
+     "mid",
+     "position",
+     "index"
+    ]
+   ],
+   "misconceptions": [
+    "Even after finding name at mid, the loop needs to finish before returning the index."
+   ],
+   "cloze": "If the guest at ____ ____ name, the function immediately ____ mid as the ____.",
+   "links": [
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Narrowing the bounds",
+   "statement": "Comparing guests[mid] with name alphabetically discards half the list by moving low to mid + 1 or high to mid - 1.",
+   "why": "Shifting past mid ensures the search range strictly shrinks each step so the loop cannot get stuck when mid is not a match.",
+   "section": "s2",
+   "lines": [
+    7,
+    10
+   ],
+   "terms": [
+    "alphabetically",
+    "mid + 1",
+    "mid - 1"
+   ],
+   "keywords": [
+    [
+     "alphabetically",
+     "less than",
+     "compare",
+     "sorted"
+    ],
+    [
+     "mid + 1",
+     "mid - 1",
+     "exclude mid",
+     "shrinks"
+    ],
+    [
+     "half",
+     "discard",
+     "left",
+     "right"
+    ]
+   ],
+   "misconceptions": [
+    "I can set low = mid or high = mid because mid might still be needed."
+   ],
+   "cloze": "Comparing guests[mid] with name ____ discards ____ the list by moving low to ____ or high to ____.",
+   "links": [
+    "p3",
+    "p4"
+   ],
+   "case": {
+    "ask": "What does your function return if guests is ['Alice', 'Cara', 'Evan', 'Liam', 'Zoe'] and name is 'Zoe'?",
+    "call": "print(find_guest(['Alice', 'Cara', 'Evan', 'Liam', 'Zoe'], 'Zoe'))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p6",
+   "name": "Guest not found",
+   "statement": "Returning -1 after the loop ends signals that name is missing from the guest list.",
+   "why": "If the loop finishes without returning, low has passed high and every possible position has been ruled out.",
+   "section": "s2",
+   "lines": [
+    11,
+    11
+   ],
+   "terms": [
+    "-1"
+   ],
+   "keywords": [
+    [
+     "-1",
+     "not found",
+     "missing"
+    ],
+    [
+     "loop ends",
+     "low",
+     "high",
+     "exhausted"
+    ]
+   ],
+   "misconceptions": [
+    "Returning -1 inside the else branch works the same as returning it after the loop."
+   ],
+   "cloze": "Returning ____ after the ____ signals that name is ____ from the guest list.",
+   "links": [
+    "p2",
+    "p5"
+   ],
+   "case": {
+    "ask": "What does your function return if guests is [] and name is 'Cara'?",
+    "call": "print(find_guest([], 'Cara'))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def find_guest(guests, name):",
+ "tests": [
+  {
+   "name": "ordinary case found",
+   "call": "print(find_guest(['Alice', 'Cara', 'Evan', 'Liam', 'Zoe'], 'Cara'))",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "guest not in list",
+   "call": "print(find_guest(['Alice', 'Cara', 'Evan', 'Liam', 'Zoe'], 'Noah'))",
+   "stdin": "",
+   "expect": "-1"
+  },
+  {
+   "name": "empty guest list",
+   "call": "print(find_guest([], 'Alice'))",
+   "stdin": "",
+   "expect": "-1"
+  },
+  {
+   "name": "single guest match",
+   "call": "print(find_guest(['Maya'], 'Maya'))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "larger sorted guest list",
+   "call": "guests = ['Amy', 'Ben', 'Cara', 'Dan', 'Eli', 'Fay', 'Gus', 'Hana', 'Ian', 'Jude', 'Kira', 'Liam', 'Maya', 'Noah', 'Owen', 'Pia']\nprint(find_guest(guests, 'Liam'))\nprint(find_guest(guests, 'Amy'))\nprint(find_guest(guests, 'Zack'))",
+   "stdin": "",
+   "expect": "11\n0\n-1"
+  }
+ ],
+ "twin_of": "samples/08-binary-search",
+ "order": 2
+}

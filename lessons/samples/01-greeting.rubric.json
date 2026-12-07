@@ -1,0 +1,226 @@
+{
+ "lesson": "01-greeting",
+ "title": "Greeting",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Reading user input",
+   "statement": "The input function displays the prompt Name: and reads the text the user types into the variable name.",
+   "why": "Without storing the return value of input in name, the program would lose what the user typed and could not include it in the greeting.",
+   "section": "s2",
+   "lines": [
+    1,
+    1
+   ],
+   "terms": [
+    "input",
+    "name"
+   ],
+   "keywords": [
+    [
+     "input",
+     "read",
+     "reads"
+    ],
+    [
+     "prompt",
+     "name:"
+    ],
+    [
+     "variable",
+     "store",
+     "stores",
+     "save",
+     "saves"
+    ]
+   ],
+   "misconceptions": [
+    "I thought input automatically saves or prints the user's answer without assigning it to a variable."
+   ],
+   "cloze": "The ____ function displays the ____ Name: and reads the text the user types into the variable ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Stripping outer spaces",
+   "statement": "The strip method removes leading and trailing spaces from the typed name.",
+   "why": "Without strip, extra spaces around the input would appear between the comma and the name or before the exclamation mark.",
+   "section": "s2",
+   "lines": [
+    1,
+    1
+   ],
+   "terms": [
+    "strip"
+   ],
+   "keywords": [
+    [
+     "strip",
+     "trim",
+     "remove",
+     "removes"
+    ],
+    [
+     "leading",
+     "before",
+     "start",
+     "front"
+    ],
+    [
+     "trailing",
+     "after",
+     "end",
+     "back"
+    ],
+    [
+     "spaces",
+     "whitespace"
+    ]
+   ],
+   "misconceptions": [
+    "I thought strip removes all spaces everywhere in the string, including spaces between a first and last name."
+   ],
+   "cloze": "The ____ method removes ____ and ____ spaces from the typed name.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program print if the user types two spaces, Ada, and two more spaces?",
+    "call": "",
+    "stdin": "  Ada  \n"
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Formatting the greeting",
+   "statement": "An f-string substitutes the variable name inside curly braces into the greeting before passing it to print.",
+   "why": "Using an f-string with curly braces inserts the variable's value instead of the literal word name, while keeping the required comma, space, and exclamation mark.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "print"
+   ],
+   "keywords": [
+    [
+     "f-string",
+     "format",
+     "formats",
+     "formatted"
+    ],
+    [
+     "curly braces",
+     "braces",
+     "substitute",
+     "substitutes",
+     "insert",
+     "inserts"
+    ],
+    [
+     "comma",
+     "exclamation",
+     "punctuation",
+     "greeting"
+    ]
+   ],
+   "misconceptions": [
+    "I thought writing {name} in a regular string without the f prefix would still insert the user's name."
+   ],
+   "cloze": "An ____ substitutes the variable name inside ____ into the greeting before passing it to ____.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Whitespace-only input",
+   "statement": "If the user types only spaces, strip turns name into an empty string so the program still prints Hello, !",
+   "why": "Because the program does not check whether name is empty after stripping, blank input produces an incomplete greeting with no name.",
+   "section": "s2",
+   "lines": [
+    1,
+    2
+   ],
+   "terms": [
+    "strip"
+   ],
+   "keywords": [
+    [
+     "empty",
+     "blank",
+     "nothing"
+    ],
+    [
+     "incomplete",
+     "no name",
+     "still prints"
+    ]
+   ],
+   "misconceptions": [
+    "I thought strip would ask the user again if they only typed spaces."
+   ],
+   "cloze": "If the user types only spaces, ____ turns name into an ____ so the program still prints Hello, !",
+   "links": [
+    "p2",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program print if the user only types spaces and presses Enter?",
+    "call": "",
+    "stdin": "   \n"
+   }
+  }
+ ],
+ "starter": "",
+ "tests": [
+  {
+   "name": "ordinary name",
+   "call": "",
+   "stdin": "Ada\n",
+   "expect": "Name: Hello, Ada!"
+  },
+  {
+   "name": "spaces around name",
+   "call": "",
+   "stdin": "  Ada  \n",
+   "expect": "Name: Hello, Ada!"
+  },
+  {
+   "name": "empty input",
+   "call": "",
+   "stdin": "\n",
+   "expect": "Name: Hello, !"
+  },
+  {
+   "name": "two word name",
+   "call": "",
+   "stdin": "Ada Lovelace\n",
+   "expect": "Name: Hello, Ada Lovelace!"
+  }
+ ],
+ "example": {
+  "problem": "Write a function welcome_sign(city) that takes a city name, removes any extra spaces before or after it, and returns \"Welcome to <city>!\". For example, welcome_sign(\" Paris \") returns \"Welcome to Paris!\".",
+  "code": "def welcome_sign(city):\n    clean_city = city.strip()\n    return f\"Welcome to {clean_city}!\"",
+  "steps": [
+   {
+    "label": "Remove outer spaces",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Return the formatted message",
+    "lines": [
+     3,
+     3
+    ]
+   }
+  ],
+  "call": "print(welcome_sign(\"  Paris  \"))",
+  "output": "Welcome to Paris!"
+ }
+}
