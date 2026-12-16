@@ -1,0 +1,203 @@
+{
+ "lesson": "01-greeting-1",
+ "title": "Book Label Maker",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Function definition and parameter",
+   "statement": "Line 1 defines the function book_label with a parameter named title to receive the input string.",
+   "why": "Using a parameter lets the function work on any book title passed to it rather than hardcoding a single value.",
+   "section": "s2",
+   "lines": [
+    1,
+    1
+   ],
+   "terms": [
+    "book_label",
+    "title"
+   ],
+   "keywords": [
+    [
+     "define",
+     "function",
+     "book_label"
+    ],
+    [
+     "parameter",
+     "argument",
+     "input",
+     "title"
+    ]
+   ],
+   "misconceptions": [
+    "I thought title had to be typed inside the function instead of passed as a parameter."
+   ],
+   "cloze": "Line 1 defines the function ____ with a ____ named ____ to receive the input string.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Stripping outer whitespace",
+   "statement": "Line 2 calls strip on title and stores the cleaned string in clean_title.",
+   "why": "Without strip, leading and trailing spaces from the input would remain in the final label.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "strip",
+    "clean_title",
+    "leading",
+    "trailing"
+   ],
+   "keywords": [
+    [
+     "strip",
+     "remove spaces",
+     "trim"
+    ],
+    [
+     "leading",
+     "trailing",
+     "outer",
+     "ends"
+    ],
+    [
+     "clean_title",
+     "variable",
+     "store",
+     "save"
+    ]
+   ],
+   "misconceptions": [
+    "I thought calling title.strip() modifies title in place without needing to assign it to a variable."
+   ],
+   "cloze": "Line 2 calls ____ on title and stores the cleaned string in ____.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program return if you call book_label(\" Dune \")?",
+    "call": "print(book_label(\"  Dune  \"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Preserving internal spaces",
+   "statement": "The strip method only removes whitespace from the beginning and end, leaving spaces between words intact.",
+   "why": "If we removed all spaces everywhere, multi-word book titles would run together into one word.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "whitespace",
+    "beginning",
+    "end",
+    "intact"
+   ],
+   "keywords": [
+    [
+     "only",
+     "beginning and end",
+     "outer",
+     "edges"
+    ],
+    [
+     "internal",
+     "between words",
+     "middle",
+     "intact",
+     "kept"
+    ],
+    [
+     "multi-word",
+     "run together",
+     "separate words"
+    ]
+   ],
+   "misconceptions": [
+    "I thought strip removes all spaces inside the string, including spaces between words."
+   ],
+   "cloze": "The strip method only removes ____ from the ____ and ____, leaving spaces between words ____.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your program return if you call book_label(\" The Hobbit \")?",
+    "call": "print(book_label(\"  The Hobbit  \"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Formatting and returning label",
+   "statement": "Line 3 uses an f-string to format the prefix with clean_title and returns the result.",
+   "why": "Returning the formatted string instead of printing it lets the caller use or test the label value.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "returns"
+   ],
+   "keywords": [
+    [
+     "f-string",
+     "format",
+     "interpolate"
+    ],
+    [
+     "Title:",
+     "prefix",
+     "clean_title"
+    ],
+    [
+     "return",
+     "caller",
+     "not print"
+    ]
+   ],
+   "misconceptions": [
+    "I thought using print on line 3 would do the same thing as return."
+   ],
+   "cloze": "Line 3 uses an ____ to ____ the prefix with clean_title and ____ the result.",
+   "links": [
+    "p2"
+   ]
+  }
+ ],
+ "starter": "def book_label(title):",
+ "tests": [
+  {
+   "name": "ordinary title with spaces",
+   "call": "print(book_label(\"  Dune  \"))",
+   "stdin": "",
+   "expect": "Title: Dune"
+  },
+  {
+   "name": "title without extra spaces",
+   "call": "print(book_label(\"1984\"))",
+   "stdin": "",
+   "expect": "Title: 1984"
+  },
+  {
+   "name": "only spaces input",
+   "call": "print(book_label(\"   \"))",
+   "stdin": "",
+   "expect": "Title: "
+  },
+  {
+   "name": "long multi-word title",
+   "call": "print(book_label(\"   The Hitchhiker's Guide to the Galaxy   \"))",
+   "stdin": "",
+   "expect": "Title: The Hitchhiker's Guide to the Galaxy"
+  }
+ ],
+ "twin_of": "samples/01-greeting",
+ "order": 1
+}

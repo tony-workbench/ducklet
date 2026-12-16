@@ -1,0 +1,205 @@
+{
+ "lesson": "03-fizzbuzz-1",
+ "title": "Bakery Box Labels",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Box number loop",
+   "statement": "The for loop uses range(1, total + 1) to iterate box from 1 through total.",
+   "why": "Because range starts at 0 by default and excludes its stop value, passing 1 and total + 1 ensures the labels start at box 1 and include box total.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "range",
+    "total + 1"
+   ],
+   "keywords": [
+    [
+     "1",
+     "start at 1",
+     "starts at 1",
+     "from 1"
+    ],
+    [
+     "total + 1",
+     "include total",
+     "inclusive",
+     "excludes the stop",
+     "exclusive"
+    ],
+    [
+     "each box",
+     "every number",
+     "iterate",
+     "loop"
+    ]
+   ],
+   "misconceptions": [
+    "I thought range(1, total) would include total, so I would not need to add one."
+   ],
+   "cloze": "The ____ uses ____(1, ____) to iterate box from 1 through total.",
+   "links": [],
+   "case": {
+    "ask": "What does your function print if you call bakery_labels(0)?",
+    "call": "bakery_labels(0)",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Combined divisibility check",
+   "statement": "The first condition checks box % 28 == 0 to print Special for boxes divisible by both 4 and 7.",
+   "why": "28 is the least common multiple of 4 and 7, and checking it first prevents multiples of 28 from matching the 4 or 7 branch and printing Gift or Sample instead.",
+   "section": "s2",
+   "lines": [
+    3,
+    4
+   ],
+   "terms": [
+    "box % 28 == 0"
+   ],
+   "keywords": [
+    [
+     "28",
+     "both 4 and 7",
+     "least common multiple",
+     "multiple of 4 and 7"
+    ],
+    [
+     "first",
+     "before 4",
+     "before 7",
+     "order",
+     "otherwise gift"
+    ],
+    [
+     "special",
+     "remainder 0",
+     "divisible"
+    ]
+   ],
+   "misconceptions": [
+    "I thought the order of the if and elif checks did not matter as long as all three conditions were present."
+   ],
+   "cloze": "The first condition checks ____ to print Special for boxes divisible by ____.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function print on the last line if you call bakery_labels(28)?",
+    "call": "bakery_labels(28)",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Single divisor branches",
+   "statement": "The elif branches check box % 4 == 0 and box % 7 == 0 to print Gift or Sample for single divisors.",
+   "why": "Using elif ensures that a box only receives one label, and checking a remainder of 0 identifies numbers evenly divisible by 4 or 7.",
+   "section": "s2",
+   "lines": [
+    5,
+    8
+   ],
+   "terms": [
+    "elif",
+    "box % 4 == 0",
+    "box % 7 == 0"
+   ],
+   "keywords": [
+    [
+     "elif",
+     "only one",
+     "mutually exclusive",
+     "single label"
+    ],
+    [
+     "% 4",
+     "% 7",
+     "divisible by 4",
+     "divisible by 7",
+     "remainder"
+    ],
+    [
+     "gift",
+     "sample"
+    ]
+   ],
+   "misconceptions": [
+    "I thought using separate if statements instead of elif would still print only one label per box."
+   ],
+   "cloze": "The ____ branches check ____ and ____ to print Gift or Sample for single divisors.",
+   "links": [
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Default box number",
+   "statement": "The else branch prints the box number itself when none of the divisibility conditions are true.",
+   "why": "Without the else branch, boxes not divisible by 4 or 7 would be skipped and never printed.",
+   "section": "s2",
+   "lines": [
+    9,
+    10
+   ],
+   "terms": [
+    "else",
+    "box"
+   ],
+   "keywords": [
+    [
+     "else",
+     "neither",
+     "not divisible",
+     "otherwise"
+    ],
+    [
+     "print(box)",
+     "box number",
+     "number itself",
+     "prints box"
+    ]
+   ],
+   "misconceptions": [
+    "I thought I could put print(box) after the if-elif chain without an else, forgetting it would also print after labels."
+   ],
+   "cloze": "The ____ branch prints the ____ number itself when none of the ____ conditions are true.",
+   "links": [
+    "p2",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your function print if you call bakery_labels(3)?",
+    "call": "bakery_labels(3)",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def bakery_labels(total):",
+ "tests": [
+  {
+   "name": "Example up to eight",
+   "call": "bakery_labels(8)",
+   "stdin": "",
+   "expect": "1\n2\n3\nGift\n5\n6\nSample\nGift"
+  },
+  {
+   "name": "Single box",
+   "call": "bakery_labels(1)",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "Includes special at twenty-eight",
+   "call": "bakery_labels(30)",
+   "stdin": "",
+   "expect": "1\n2\n3\nGift\n5\n6\nSample\nGift\n9\n10\n11\nGift\n13\nSample\n15\nGift\n17\n18\n19\nGift\nSample\n22\n23\nGift\n25\n26\n27\nSpecial\n29\n30"
+  }
+ ],
+ "twin_of": "samples/03-fizzbuzz",
+ "order": 1
+}

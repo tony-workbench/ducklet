@@ -1,0 +1,290 @@
+{
+ "lesson": "04-digit-sum-1",
+ "title": "Largest digit of a code",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize best to zero",
+   "statement": "The variable best starts at zero to hold the largest digit seen so far.",
+   "why": "Because every digit is at least zero, starting at zero ensures any larger digit will replace it and handles a zero input.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "best",
+    "largest digit"
+   ],
+   "keywords": [
+    [
+     "best",
+     "variable"
+    ],
+    [
+     "zero",
+     "0",
+     "smallest"
+    ],
+    [
+     "largest",
+     "biggest",
+     "maximum",
+     "handles 0",
+     "zero input"
+    ]
+   ],
+   "misconceptions": [
+    "I need to start best at negative one or else zero will not work."
+   ],
+   "cloze": "The variable ____ starts at ____ to hold the ____ seen so far.",
+   "links": [],
+   "case": {
+    "ask": "What does max_digit return if code is 0?",
+    "call": "print(max_digit(0))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Loop while digits remain",
+   "statement": "The while loop repeats as long as code is greater than zero.",
+   "why": "Once integer division reduces code to zero, all digits have been checked and the loop must stop.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "while loop",
+    "greater than zero"
+   ],
+   "keywords": [
+    [
+     "while",
+     "loop",
+     "repeats"
+    ],
+    [
+     "greater than zero",
+     "> 0",
+     "positive"
+    ],
+    [
+     "all digits",
+     "checked",
+     "stop",
+     "terminates"
+    ]
+   ],
+   "misconceptions": [
+    "I should use while code >= 0 so that zero is also checked inside the loop."
+   ],
+   "cloze": "The ____ repeats as long as code is ____.",
+   "links": []
+  },
+  {
+   "id": "p3",
+   "name": "Extract rightmost digit",
+   "statement": "Using modulo ten isolates the rightmost digit of code.",
+   "why": "The remainder when dividing by ten is always the ones digit, which lets us inspect one digit at a time without converting to a string.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "modulo ten",
+    "rightmost digit"
+   ],
+   "keywords": [
+    [
+     "modulo",
+     "% 10",
+     "remainder"
+    ],
+    [
+     "rightmost",
+     "last",
+     "ones digit"
+    ],
+    [
+     "inspect",
+     "one digit",
+     "without string"
+    ]
+   ],
+   "misconceptions": [
+    "Modulo ten gives me the leftmost digit of the number."
+   ],
+   "cloze": "Using ____ isolates the ____ of code.",
+   "links": [
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Update best when larger",
+   "statement": "The condition checks whether the current digit is greater than best and updates best.",
+   "why": "Only replacing best when digit is strictly larger guarantees that best keeps the maximum digit seen so far.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "condition",
+    "greater than",
+    "updates best"
+   ],
+   "keywords": [
+    [
+     "if",
+     "condition",
+     "checks"
+    ],
+    [
+     "greater than",
+     "larger",
+     "> best"
+    ],
+    [
+     "updates",
+     "replaces",
+     "maximum",
+     "largest"
+    ]
+   ],
+   "misconceptions": [
+    "I need an else branch to reset best when the digit is smaller."
+   ],
+   "cloze": "The ____ checks whether the current digit is ____ best and ____.",
+   "links": [
+    "p1",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does max_digit return when all digits are the same, such as 555?",
+    "call": "print(max_digit(555))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Drop rightmost digit",
+   "statement": "Floor division by ten removes the rightmost digit from code.",
+   "why": "Without shrinking code on each iteration, the loop would check the same digit forever and never terminate.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "floor division",
+    "removes",
+    "rightmost digit"
+   ],
+   "keywords": [
+    [
+     "floor division",
+     "//= 10",
+     "integer division"
+    ],
+    [
+     "removes",
+     "drops",
+     "shrinks"
+    ],
+    [
+     "infinite loop",
+     "never terminate",
+     "progress",
+     "next digit"
+    ]
+   ],
+   "misconceptions": [
+    "Using regular division with a single slash would still work the same way."
+   ],
+   "cloze": "____ by ten ____ the ____ from code.",
+   "links": [
+    "p2",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does max_digit return for a single-digit number like 7?",
+    "call": "print(max_digit(7))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p6",
+   "name": "Return largest digit",
+   "statement": "After the loop finishes, the function returns best.",
+   "why": "Returning outside the loop ensures every digit has been examined before giving back the final maximum.",
+   "section": "s2",
+   "lines": [
+    8,
+    8
+   ],
+   "terms": [
+    "returns",
+    "best"
+   ],
+   "keywords": [
+    [
+     "after the loop",
+     "finishes",
+     "outside"
+    ],
+    [
+     "returns",
+     "gives back",
+     "output"
+    ],
+    [
+     "every digit",
+     "final",
+     "maximum"
+    ]
+   ],
+   "misconceptions": [
+    "I should put the return statement inside the if block so it returns as soon as it finds a big digit."
+   ],
+   "cloze": "After the ____, the function ____ ____.",
+   "links": [
+    "p1",
+    "p2",
+    "p4"
+   ]
+  }
+ ],
+ "starter": "def max_digit(code):",
+ "tests": [
+  {
+   "name": "example number",
+   "call": "print(max_digit(3941))",
+   "stdin": "",
+   "expect": "9"
+  },
+  {
+   "name": "zero input",
+   "call": "print(max_digit(0))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "single digit",
+   "call": "print(max_digit(7))",
+   "stdin": "",
+   "expect": "7"
+  },
+  {
+   "name": "larger number",
+   "call": "print(max_digit(40281537))",
+   "stdin": "",
+   "expect": "8"
+  }
+ ],
+ "twin_of": "samples/04-digit-sum",
+ "order": 1
+}

@@ -1,0 +1,239 @@
+{
+ "lesson": "10-counter-1",
+ "title": "Turn the pages",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize page state",
+   "statement": "The outer function stores the starting value in a local variable named page.",
+   "why": "Keeping page in the outer function's frame gives each call to make_page_turner its own independent counter that persists between calls to the returned function.",
+   "section": "s2",
+   "lines": [
+    1,
+    2
+   ],
+   "terms": [
+    "outer function",
+    "local variable",
+    "independent"
+   ],
+   "keywords": [
+    [
+     "outer function",
+     "make_page_turner",
+     "enclosing scope"
+    ],
+    [
+     "stores",
+     "initializes",
+     "sets page"
+    ],
+    [
+     "independent",
+     "separate",
+     "persists",
+     "own counter"
+    ]
+   ],
+   "misconceptions": [
+    "I thought page resets back to start every time I call the returned function."
+   ],
+   "cloze": "The ____ stores the starting value in a ____ named page so each counter is ____.",
+   "links": [],
+   "case": {
+    "ask": "What does your program print if you create one page turner starting at 1 and another starting at 10, then call the first, the second, and the first again?",
+    "call": "t1 = make_page_turner(1)\nt2 = make_page_turner(10)\nprint(t1(), t2(), t1())",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Define inner closure",
+   "statement": "The inner function next_page forms a closure that retains access to page after make_page_turner returns.",
+   "why": "Without defining an inner function, make_page_turner could only compute a single number instead of returning a reusable function that remembers the current page.",
+   "section": "s2",
+   "lines": [
+    3,
+    6
+   ],
+   "terms": [
+    "inner function",
+    "closure",
+    "retains"
+   ],
+   "keywords": [
+    [
+     "inner function",
+     "nested function",
+     "next_page"
+    ],
+    [
+     "closure",
+     "remembers",
+     "retains access",
+     "keeps track"
+    ]
+   ],
+   "misconceptions": [
+    "I thought page disappears from memory as soon as make_page_turner finishes running."
+   ],
+   "cloze": "The ____ next_page forms a ____ that ____ access to page after make_page_turner returns.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Declare nonlocal page",
+   "statement": "The nonlocal declaration lets next_page reassign the page variable from the enclosing scope.",
+   "why": "Without nonlocal, Python treats page += 1 as an assignment to a new local variable inside next_page and raises an UnboundLocalError because page has not been assigned locally yet.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "nonlocal"
+   ],
+   "keywords": [
+    [
+     "nonlocal",
+     "enclosing scope",
+     "outer variable"
+    ],
+    [
+     "reassign",
+     "modify",
+     "update"
+    ],
+    [
+     "unboundlocalerror",
+     "error",
+     "new local variable"
+    ]
+   ],
+   "misconceptions": [
+    "I thought an inner function can automatically update any variable from the outer function without nonlocal."
+   ],
+   "cloze": "The ____ declaration lets next_page ____ the page variable from the ____.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Increment before returning",
+   "statement": "next_page increments page by one before returning the updated value.",
+   "why": "Updating page first ensures the first call returns one page past start and each subsequent call advances by one; returning before incrementing would return start on the first call.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "increments",
+    "updated",
+    "subsequent"
+   ],
+   "keywords": [
+    [
+     "increments",
+     "adds 1",
+     "increases"
+    ],
+    [
+     "before returning",
+     "first",
+     "then returns"
+    ],
+    [
+     "start + 1",
+     "next page",
+     "advances"
+    ]
+   ],
+   "misconceptions": [
+    "I thought returning page first and adding one afterward would give the same result on the first call."
+   ],
+   "cloze": "next_page ____ page by one before returning the ____ value so ____ calls keep advancing.",
+   "links": [
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program print if you call make_page_turner(0) and then call the returned function twice?",
+    "call": "turn = make_page_turner(0)\nprint(turn())\nprint(turn())",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Return function object",
+   "statement": "make_page_turner returns the next_page function object without calling it.",
+   "why": "Writing return next_page() would invoke next_page immediately and return an integer instead of a callable function.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "function object",
+    "callable",
+    "without calling"
+   ],
+   "keywords": [
+    [
+     "function object",
+     "function itself",
+     "reference"
+    ],
+    [
+     "without calling",
+     "no parentheses",
+     "not next_page()"
+    ],
+    [
+     "integer",
+     "callable",
+     "later"
+    ]
+   ],
+   "misconceptions": [
+    "I thought I needed parentheses after next_page on the return line to send the function back."
+   ],
+   "cloze": "make_page_turner returns the next_page ____ ____ it so the caller gets a ____.",
+   "links": [
+    "p2"
+   ]
+  }
+ ],
+ "starter": "def make_page_turner(start):",
+ "tests": [
+  {
+   "name": "Turn pages from ten",
+   "call": "turn = make_page_turner(10)\nprint(turn())\nprint(turn())\nprint(turn())",
+   "stdin": "",
+   "expect": "11\n12\n13"
+  },
+  {
+   "name": "Start from zero",
+   "call": "turn = make_page_turner(0)\nprint(turn())\nprint(turn())",
+   "stdin": "",
+   "expect": "1\n2"
+  },
+  {
+   "name": "Two independent page turners",
+   "call": "a = make_page_turner(1)\nb = make_page_turner(20)\nprint(a(), b(), a(), b())",
+   "stdin": "",
+   "expect": "2 21 3 22"
+  },
+  {
+   "name": "Turn many pages",
+   "call": "turn = make_page_turner(1000)\nfor _ in range(99):\n    turn()\nprint(turn())",
+   "stdin": "",
+   "expect": "1100"
+  }
+ ],
+ "twin_of": "samples/10-counter",
+ "order": 1
+}

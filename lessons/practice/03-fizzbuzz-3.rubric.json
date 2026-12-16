@@ -1,0 +1,196 @@
+{
+ "lesson": "03-fizzbuzz-3",
+ "title": "Floor Elevator Stops",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Inclusive range loop",
+   "statement": "The loop uses range with high + 1 so that it iterates through every floor up to and including high.",
+   "why": "Python's range stops before its second argument, so using high instead of high + 1 would omit the final floor.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "range",
+    "high + 1"
+   ],
+   "keywords": [
+    [
+     "range",
+     "loop",
+     "iterate"
+    ],
+    [
+     "high + 1",
+     "plus 1",
+     "inclusive",
+     "include high"
+    ],
+    [
+     "stop before",
+     "upper bound",
+     "omit",
+     "last floor"
+    ]
+   ],
+   "misconceptions": [
+    "I thought range(low, high) already includes both low and high."
+   ],
+   "cloze": "The loop uses ____ with ____ so that it iterates through every floor up to and ____ high.",
+   "links": [],
+   "case": {
+    "ask": "What does your program print if you call elevator_stops(5, 5)?",
+    "call": "elevator_stops(5, 5)",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Combined divisibility first",
+   "statement": "The first condition checks whether floor modulo 12 equals zero before checking 3 or 4.",
+   "why": "A number divisible by both 3 and 4 is divisible by 12, and checking it first prevents the 3 or 4 branch from matching it and printing Express or Service instead of Main.",
+   "section": "s2",
+   "lines": [
+    3,
+    4
+   ],
+   "terms": [
+    "12"
+   ],
+   "keywords": [
+    [
+     "12",
+     "both 3 and 4",
+     "divisible by both"
+    ],
+    [
+     "modulo",
+     "%",
+     "remainder"
+    ],
+    [
+     "first",
+     "before",
+     "order",
+     "otherwise Express"
+    ]
+   ],
+   "misconceptions": [
+    "I thought the order of the if statements did not matter as long as all three cases were present."
+   ],
+   "cloze": "The first condition checks whether floor ____ ____ equals zero ____ checking 3 or 4.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program print if you call elevator_stops(12, 12)?",
+    "call": "elevator_stops(12, 12)",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Exclusive single-divisor branches",
+   "statement": "The elif branches check divisibility by 3 and 4 separately so each floor prints at most one label.",
+   "why": "Using elif instead of separate if statements ensures that only the first matching condition runs for a given floor.",
+   "section": "s2",
+   "lines": [
+    5,
+    8
+   ],
+   "terms": [
+    "elif"
+   ],
+   "keywords": [
+    [
+     "elif",
+     "mutually exclusive",
+     "chained"
+    ],
+    [
+     "one label",
+     "only once",
+     "multiple lines",
+     "skip"
+    ]
+   ],
+   "misconceptions": [
+    "I thought using separate if statements would behave the same way as elif."
+   ],
+   "cloze": "The ____ branches check ____ by 3 and 4 separately so each floor prints at most ____.",
+   "links": [
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Default floor number",
+   "statement": "The else branch prints the floor number when it is not divisible by 3 or 4.",
+   "why": "Without this fallback branch, floors that do not match any divisibility rule would produce no output at all.",
+   "section": "s2",
+   "lines": [
+    9,
+    10
+   ],
+   "terms": [
+    "else",
+    "floor number"
+   ],
+   "keywords": [
+    [
+     "else",
+     "fallback",
+     "default"
+    ],
+    [
+     "floor",
+     "number",
+     "itself"
+    ],
+    [
+     "not divisible",
+     "neither",
+     "skipped",
+     "nothing printed"
+    ]
+   ],
+   "misconceptions": [
+    "I thought Python would automatically print the floor number if none of the if conditions matched."
+   ],
+   "cloze": "The ____ branch prints the ____ when it is ____ by 3 or 4.",
+   "links": [
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program print if you call elevator_stops(1, 2)?",
+    "call": "elevator_stops(1, 2)",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def elevator_stops(low, high):",
+ "tests": [
+  {
+   "name": "ordinary range with main",
+   "call": "elevator_stops(10, 13)",
+   "stdin": "",
+   "expect": "10\n11\nMain\n13"
+  },
+  {
+   "name": "single floor at zero",
+   "call": "elevator_stops(0, 0)",
+   "stdin": "",
+   "expect": "Main"
+  },
+  {
+   "name": "larger range one to fifteen",
+   "call": "elevator_stops(1, 15)",
+   "stdin": "",
+   "expect": "1\n2\nExpress\nService\n5\nExpress\n7\nService\nExpress\n10\n11\nMain\n13\n14\nExpress"
+  }
+ ],
+ "twin_of": "samples/03-fizzbuzz",
+ "order": 3
+}

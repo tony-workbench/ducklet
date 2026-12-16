@@ -1,0 +1,240 @@
+{
+ "lesson": "03-fizzbuzz-2",
+ "title": "Traffic Light Signals",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Counting each second",
+   "statement": "The loop uses range(1, seconds + 1) to iterate through every second from 1 up to and including seconds.",
+   "why": "Using seconds + 1 as the stop value is necessary because range excludes its upper bound, and starting at 1 skips 0 which would be divisible by 30.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "range",
+    "seconds + 1"
+   ],
+   "keywords": [
+    [
+     "range",
+     "loop"
+    ],
+    [
+     "seconds + 1",
+     "upper bound",
+     "stop value",
+     "excludes"
+    ],
+    [
+     "start at 1",
+     "including seconds",
+     "inclusive"
+    ]
+   ],
+   "misconceptions": [
+    "I thought range(1, seconds) would include seconds, so I don't need the plus one."
+   ],
+   "cloze": "The loop uses ____(1, ____) to ____ through every second from 1 up to and including seconds.",
+   "links": [],
+   "case": {
+    "ask": "What does your program print if you call signal_check(0)?",
+    "call": "signal_check(0)",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Checking both divisors first",
+   "statement": "The first condition checks sec % 30 == 0 to catch seconds divisible by both 5 and 6 before checking either one alone.",
+   "why": "30 is the least common multiple of 5 and 6, and checking it first prevents multiples of 30 from matching the 5 or 6 branches and printing Horn or Flash instead of Alert.",
+   "section": "s2",
+   "lines": [
+    3,
+    4
+   ],
+   "terms": [
+    "sec % 30 == 0",
+    "divisible",
+    "both"
+   ],
+   "keywords": [
+    [
+     "30",
+     "least common multiple",
+     "both 5 and 6"
+    ],
+    [
+     "first",
+     "before",
+     "order"
+    ],
+    [
+     "alert",
+     "horn",
+     "flash",
+     "wrong branch"
+    ]
+   ],
+   "misconceptions": [
+    "I can put the sec % 30 == 0 check after the 5 and 6 checks and it will still print Alert."
+   ],
+   "cloze": "The first condition checks ____ to catch seconds ____ by ____ 5 and 6 before checking either one alone.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program print on the 30th second when you call signal_check(30)?",
+    "call": "signal_check(30)",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Handling multiples of 5",
+   "statement": "The first elif branch checks sec % 5 == 0 and prints Horn when the second is divisible by 5 but not 30.",
+   "why": "Using elif instead of a separate if ensures that multiples of 30 do not print both Alert and Horn on the same second.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "elif",
+    "sec % 5 == 0",
+    "horn"
+   ],
+   "keywords": [
+    [
+     "elif",
+     "else if"
+    ],
+    [
+     "sec % 5",
+     "divisible by 5",
+     "multiple of 5"
+    ],
+    [
+     "horn",
+     "only one",
+     "not both"
+    ]
+   ],
+   "misconceptions": [
+    "I could use a plain if instead of elif here without printing two lines for 30."
+   ],
+   "cloze": "The first ____ branch checks ____ and prints ____ when the second is divisible by 5 but not 30.",
+   "links": [
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Handling multiples of 6",
+   "statement": "The second elif branch checks sec % 6 == 0 and prints Flash when the second is divisible by 6 but not 5 or 30.",
+   "why": "Chaining this check with elif guarantees that only one signal is printed per second and keeps multiples of 30 from also printing Flash.",
+   "section": "s2",
+   "lines": [
+    7,
+    8
+   ],
+   "terms": [
+    "elif",
+    "sec % 6 == 0",
+    "flash"
+   ],
+   "keywords": [
+    [
+     "elif",
+     "else if"
+    ],
+    [
+     "sec % 6",
+     "divisible by 6",
+     "multiple of 6"
+    ],
+    [
+     "flash",
+     "only one",
+     "not 30"
+    ]
+   ],
+   "misconceptions": [
+    "I need to check sec % 6 == 0 and sec % 5 != 0 explicitly even when using elif."
+   ],
+   "cloze": "The second ____ branch checks ____ and prints ____ when the second is divisible by 6 but not 5 or 30.",
+   "links": [
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Printing normal seconds",
+   "statement": "The else branch prints the number sec whenever the current second is not divisible by 5 or 6.",
+   "why": "Without the else branch, regular seconds would be skipped, or they would be printed alongside the signal words if print(sec) were placed outside the if-elif chain.",
+   "section": "s2",
+   "lines": [
+    9,
+    10
+   ],
+   "terms": [
+    "else",
+    "sec",
+    "divisible"
+   ],
+   "keywords": [
+    [
+     "else",
+     "default",
+     "fallback"
+    ],
+    [
+     "sec",
+     "number",
+     "seconds"
+    ],
+    [
+     "not divisible",
+     "neither 5 nor 6",
+     "otherwise"
+    ]
+   ],
+   "misconceptions": [
+    "If I put print(sec) after the if-elif block without else, it will only run when none of the conditions match."
+   ],
+   "cloze": "The ____ branch prints the number ____ whenever the current second is not ____ by 5 or 6.",
+   "links": [
+    "p4"
+   ],
+   "case": {
+    "ask": "What does your program print when you call signal_check(4)?",
+    "call": "signal_check(4)",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def signal_check(seconds):",
+ "tests": [
+  {
+   "name": "One second",
+   "call": "signal_check(1)",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "Six seconds",
+   "call": "signal_check(6)",
+   "stdin": "",
+   "expect": "1\n2\n3\n4\nHorn\nFlash"
+  },
+  {
+   "name": "Includes Alert at thirty",
+   "call": "signal_check(32)",
+   "stdin": "",
+   "expect": "1\n2\n3\n4\nHorn\nFlash\n7\n8\n9\nHorn\n11\nFlash\n13\n14\nHorn\n16\n17\nFlash\n19\nHorn\n21\n22\n23\nFlash\nHorn\n26\n27\n28\n29\nAlert\n31\n32"
+  }
+ ],
+ "twin_of": "samples/03-fizzbuzz",
+ "order": 2
+}

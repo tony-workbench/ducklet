@@ -1,0 +1,249 @@
+{
+ "lesson": "10-counter-2",
+ "title": "Track battery drain",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initial charge state",
+   "statement": "The function initializes charge to 100 inside make_battery so each battery starts full with its own state.",
+   "why": "Storing charge inside make_battery gives each returned function its own separate state instead of sharing one global variable.",
+   "section": "s2",
+   "lines": [
+    1,
+    2
+   ],
+   "terms": [
+    "charge"
+   ],
+   "keywords": [
+    [
+     "initializes",
+     "sets",
+     "starts"
+    ],
+    [
+     "charge",
+     "100",
+     "full"
+    ],
+    [
+     "separate",
+     "own",
+     "independent",
+     "each battery"
+    ]
+   ],
+   "misconceptions": [
+    "I thought charge should be a global variable outside make_battery so drain can see it."
+   ],
+   "cloze": "The function ____ ____ to 100 inside make_battery so each battery starts full with its ____.",
+   "links": [],
+   "case": {
+    "ask": "What does your program print if you create two batteries b1 and b2, call b1() twice, and then call b2() once?",
+    "call": "b1 = make_battery()\nb2 = make_battery()\nprint(b1())\nprint(b1())\nprint(b2())",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Inner closure function",
+   "statement": "Defining drain inside make_battery creates a closure that remembers charge after make_battery finishes.",
+   "why": "If drain were defined at the top level, it would not have access to the charge variable created inside make_battery.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "charge"
+   ],
+   "keywords": [
+    [
+     "closure",
+     "inner function",
+     "nested"
+    ],
+    [
+     "remembers",
+     "accesses",
+     "keeps",
+     "retains"
+    ],
+    [
+     "charge",
+     "variable",
+     "state"
+    ]
+   ],
+   "misconceptions": [
+    "I thought local variables like charge disappear as soon as make_battery finishes running."
+   ],
+   "cloze": "Defining drain inside make_battery creates a ____ that ____ ____ after make_battery finishes.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Nonlocal variable access",
+   "statement": "The nonlocal declaration lets drain reassign the charge variable from the enclosing scope.",
+   "why": "Without nonlocal, assigning to charge inside drain would raise an UnboundLocalError when Python tries to read charge before it is assigned locally.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "nonlocal"
+   ],
+   "keywords": [
+    [
+     "nonlocal"
+    ],
+    [
+     "modify",
+     "reassign",
+     "update",
+     "change"
+    ],
+    [
+     "outer",
+     "enclosing",
+     "make_battery",
+     "unboundlocalerror"
+    ]
+   ],
+   "misconceptions": [
+    "I thought Python automatically modifies outer variables when you use -= inside a nested function."
+   ],
+   "cloze": "The ____ declaration lets drain ____ the charge variable from the ____.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Updating and returning charge",
+   "statement": "Subtracting 10 from charge and returning it updates the remaining battery level on every call, though it can drop below zero.",
+   "why": "Updating charge in place ensures the next call starts from the reduced level, and there is no check stopping it at 0 if called more than ten times.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "subtracting",
+    "updates",
+    "below zero"
+   ],
+   "keywords": [
+    [
+     "subtract",
+     "decreases",
+     "reduces",
+     "10"
+    ],
+    [
+     "updates",
+     "persists",
+     "saves",
+     "returns"
+    ],
+    [
+     "below zero",
+     "negative",
+     "no check",
+     "doesn't stop"
+    ]
+   ],
+   "misconceptions": [
+    "I thought the battery would automatically stop at 0 without an if statement."
+   ],
+   "cloze": "____ 10 from charge and returning it ____ the remaining battery level on every call, though it can drop ____.",
+   "links": [
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program print if you create a battery and call it 11 times in a row?",
+    "call": "use = make_battery()\nfor _ in range(11):\n    print(use())",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Returning the function",
+   "statement": "Returning drain without parentheses hands back the function object itself so the caller can invoke it later.",
+   "why": "Writing return drain() would call drain once and return 90 instead of returning a reusable battery function.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "without parentheses",
+    "function object",
+    "invoke"
+   ],
+   "keywords": [
+    [
+     "without parentheses",
+     "not calling",
+     "no ()"
+    ],
+    [
+     "function object",
+     "function itself",
+     "callable"
+    ],
+    [
+     "call later",
+     "invoke",
+     "reuse",
+     "multiple times"
+    ]
+   ],
+   "misconceptions": [
+    "I thought you need parentheses after drain when returning it so it works as a function."
+   ],
+   "cloze": "Returning drain ____ hands back the ____ itself so the caller can ____ it later.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your program print if you set use = make_battery() and call use() three times?",
+    "call": "use = make_battery()\nprint(use())\nprint(use())\nprint(use())",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def make_battery():",
+ "tests": [
+  {
+   "name": "Single battery drain",
+   "call": "use = make_battery()\nprint(use())",
+   "stdin": "",
+   "expect": "90"
+  },
+  {
+   "name": "Multiple calls on one battery",
+   "call": "use = make_battery()\nprint(use())\nprint(use())\nprint(use())",
+   "stdin": "",
+   "expect": "90\n80\n70"
+  },
+  {
+   "name": "Two independent batteries",
+   "call": "b1 = make_battery()\nb2 = make_battery()\nprint(b1())\nprint(b1())\nprint(b2())",
+   "stdin": "",
+   "expect": "90\n80\n90"
+  },
+  {
+   "name": "Drain battery to zero",
+   "call": "use = make_battery()\nprint([use() for _ in range(10)])",
+   "stdin": "",
+   "expect": "[90, 80, 70, 60, 50, 40, 30, 20, 10, 0]"
+  }
+ ],
+ "twin_of": "samples/10-counter",
+ "order": 2
+}

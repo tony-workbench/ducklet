@@ -1,0 +1,315 @@
+{
+ "lesson": "07-palindrome",
+ "title": "Palindrome",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Normalize input text",
+   "statement": "Line 2 removes all spaces and converts the text to lowercase before comparing characters.",
+   "why": "The problem requires ignoring spaces and letter case, so without normalizing first, matching letters with different cases or spaces in phrases would cause false mismatches.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "spaces"
+   ],
+   "keywords": [
+    [
+     "remove spaces",
+     "strip spaces",
+     "spaces"
+    ],
+    [
+     "lowercase",
+     "case",
+     "ignore case"
+    ],
+    [
+     "false mismatch",
+     "fail",
+     "differ"
+    ]
+   ],
+   "misconceptions": [
+    "I can compare the original string directly because Python ignores case when comparing characters."
+   ],
+   "cloze": "Line 2 removes all ____ and converts the text to ____ before comparing characters.",
+   "links": [],
+   "case": {
+    "ask": "What does your function return if the input is \"Race car\"?",
+    "call": "print(is_palindrome(\"Race car\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Initialize two pointers",
+   "statement": "Line 3 sets left to the first index and right to the last index of letters.",
+   "why": "Using len(letters) - 1 for right avoids an IndexError because Python string indices start at 0, so the last character is at one less than the length.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "index",
+    "pointers",
+    "length"
+   ],
+   "keywords": [
+    [
+     "first index",
+     "0",
+     "start"
+    ],
+    [
+     "last index",
+     "len(letters) - 1",
+     "end"
+    ],
+    [
+     "zero-indexed",
+     "indexerror",
+     "out of range",
+     "off by one"
+    ]
+   ],
+   "misconceptions": [
+    "I should set right to len(letters) so it points to the last character of the string."
+   ],
+   "cloze": "Line 3 sets left to the first ____ and right to the last ____ of letters.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Loop until pointers meet",
+   "statement": "The while loop on line 4 keeps running as long as left is strictly less than right.",
+   "why": "Once left meets or passes right, every pair of characters has been checked, and skipping left == right also handles empty or single-character strings safely.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "while loop",
+    "strictly less",
+    "meet"
+   ],
+   "keywords": [
+    [
+     "left < right",
+     "less than",
+     "meet",
+     "cross"
+    ],
+    [
+     "middle",
+     "already checked",
+     "empty",
+     "single character"
+    ]
+   ],
+   "misconceptions": [
+    "The loop needs to use left <= right, otherwise an empty string or single-character string would return the wrong answer."
+   ],
+   "cloze": "The ____ on line 4 keeps running as long as left is ____ than right.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return if the input is an empty string \"\"?",
+    "call": "print(is_palindrome(\"\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Exit early on mismatch",
+   "statement": "Lines 5 and 6 immediately return False if the characters at left and right do not match.",
+   "why": "A single mismatch proves the text is not a palindrome, so there is no reason to check the remaining characters.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "return false"
+   ],
+   "keywords": [
+    [
+     "not equal",
+     "mismatch",
+     "differ",
+     "don't match"
+    ],
+    [
+     "immediately",
+     "stop",
+     "early",
+     "not a palindrome"
+    ]
+   ],
+   "misconceptions": [
+    "I should store a boolean variable and keep checking the rest of the string before returning False."
+   ],
+   "cloze": "Lines 5 and 6 ____ ____ if the characters at left and right do not match.",
+   "links": [
+    "p1",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your function return if the input is \"abca\"?",
+    "call": "print(is_palindrome(\"abca\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Move pointers inward",
+   "statement": "Lines 7 and 8 increment left and decrement right to step toward the center.",
+   "why": "Without moving both indices inward on each iteration, the loop would check the same outer pair forever and never terminate.",
+   "section": "s2",
+   "lines": [
+    7,
+    8
+   ],
+   "terms": [
+    "increment",
+    "decrement",
+    "center"
+   ],
+   "keywords": [
+    [
+     "increment",
+     "add 1",
+     "move right"
+    ],
+    [
+     "decrement",
+     "subtract 1",
+     "move left"
+    ],
+    [
+     "infinite loop",
+     "never terminate",
+     "next pair"
+    ]
+   ],
+   "misconceptions": [
+    "I only need to increment left in the loop because right automatically moves inward."
+   ],
+   "cloze": "Lines 7 and 8 ____ left and ____ right to step toward the ____.",
+   "links": [
+    "p3"
+   ]
+  },
+  {
+   "id": "p6",
+   "name": "Return True after loop",
+   "statement": "Line 9 returns True only after the entire while loop finishes without finding any mismatch.",
+   "why": "Returning True inside the loop on the first matching pair would wrongly accept non-palindromes like \"abca\" before checking the inner characters.",
+   "section": "s2",
+   "lines": [
+    9,
+    9
+   ],
+   "terms": [
+    "return true"
+   ],
+   "keywords": [
+    [
+     "after loop",
+     "loop finishes",
+     "all pairs checked"
+    ],
+    [
+     "no mismatch",
+     "inside the loop",
+     "false positive"
+    ]
+   ],
+   "misconceptions": [
+    "I could put an else branch inside the loop to return True as soon as letters[left] == letters[right]."
+   ],
+   "cloze": "Line 9 ____ only after the entire while loop ____ without finding any mismatch.",
+   "links": [
+    "p3",
+    "p4"
+   ]
+  }
+ ],
+ "starter": "def is_palindrome(text):",
+ "tests": [
+  {
+   "name": "ordinary palindrome with spaces",
+   "call": "print(is_palindrome(\"Race car\"))",
+   "stdin": "",
+   "expect": "True"
+  },
+  {
+   "name": "ordinary non palindrome",
+   "call": "print(is_palindrome(\"hello\"))",
+   "stdin": "",
+   "expect": "False"
+  },
+  {
+   "name": "empty string",
+   "call": "print(is_palindrome(\"\"))",
+   "stdin": "",
+   "expect": "True"
+  },
+  {
+   "name": "longer mixed case palindrome",
+   "call": "print(is_palindrome(\"A man a plan a canal Panama\"))",
+   "stdin": "",
+   "expect": "True"
+  }
+ ],
+ "example": {
+  "problem": "Write is_balanced_bridge(loads), which takes a list of weights placed along a bridge and returns True if the weights at matching distances from both ends are equal, and False otherwise.",
+  "code": "def is_balanced_bridge(loads):\n    left, right = 0, len(loads) - 1\n    while left < right:\n        if loads[left] != loads[right]:\n            return False\n        left += 1\n        right -= 1\n    return True",
+  "steps": [
+   {
+    "label": "Set pointers at both ends",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Loop until pointers meet",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Stop early on mismatch",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "label": "Move pointers inward",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "label": "Confirm all pairs matched",
+    "lines": [
+     8,
+     8
+    ]
+   }
+  ],
+  "call": "print(is_balanced_bridge([4, 7, 9, 7, 4]))",
+  "output": "True"
+ }
+}

@@ -1,0 +1,450 @@
+{
+ "moments": 24,
+ "graded": 20,
+ "right": 98,
+ "of": 100,
+ "per_friend": {
+  "leo": 19,
+  "rin": 20,
+  "kai": 20,
+  "roxy": 19,
+  "mia": 20
+ },
+ "confused": {
+  "Leo / Roxy": 2
+ },
+ "rows": [
+  {
+   "lesson": "04-digit-sum",
+   "moment": "plan acted out",
+   "lines": {
+    "leo": "I tried 472. I took the 2 to add it to the total, but there was no total yet, so I stopped. Which of your sentences should change?",
+    "rin": "I took the last digit of the number and tried to add it to the total, but there was no total to add it to, so I stopped. Which of your sentences should change?",
+    "kai": "Whoa, I grabbed the last digit of 472 and went to add it to the total, and I wiped out on the very first move! Which of your sentences should change?",
+    "roxy": "I tried to add the last digit to the total, and it stopped. Which sentence should change?",
+    "mia": "Okay so, I tried to grab the last digit and add it to the total, like tossing an ingredient into a bowl—wait, no, I didn't have a total yet so I just stopped! Which of your sentences should change?"
+   },
+   "guess": {
+    "kai": "kai",
+    "rin": "rin",
+    "leo": "leo",
+    "mia": "mia",
+    "roxy": "roxy"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "04-digit-sum",
+   "moment": "plan help, level 1",
+   "lines": {
+    "leo": "I tried 472. It stopped at your first sentence because total has no value yet. What should it say instead?",
+    "rin": "When I followed your first sentence, it stopped because the total has no value yet. What should it say instead, so the total exists before you add to it?",
+    "kai": "Whoa, I tried that first move, adding the last digit to the total, and the whole game crashed! Reckon we're trying to add points to a scoreboard that hasn't even been set up yet. What should that first bit say instead?",
+    "roxy": "It stopped at the first sentence. Total has no value yet. What should that first part say instead?",
+    "mia": "Ooh, wait, when I tried to add the last digit to the total, I got stuck because I didn't have a total yet! It's like trying to add groceries to a shopping list that doesn't exist. What should that first sentence say instead?"
+   },
+   "guess": {
+    "kai": "kai",
+    "roxy": "roxy",
+    "mia": "mia",
+    "leo": "leo",
+    "rin": "rin"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "04-digit-sum",
+   "moment": "plan help, level 3 (teach)",
+   "lines": {
+    "leo": "You need a starting value for the total before you add anything. Say the number is 12, you start the total at 0, add 2 to get 2, then add 1 to get 3. Where does that starting value go in your plan?",
+    "rin": "To keep a running total, you first need a starting value, such as zero. If I count coins on a desk, I begin at zero, then add a two-pence piece to get two. Where might that starting step fit into your plan?",
+    "kai": "Whoa, we crashed at kickoff because we tried adding to a total that doesn't exist yet—you've gotta set the scoreboard to zero first! In a quick game, if I score 5, that board has to start at 0 so 0 plus 5 gives me 5. Where does setting that starting score fit into your plan?",
+    "roxy": "You need a starting value. Start at zero, then add two. Where does that go in your plan?",
+    "mia": "Wait, no, I tried to add to the total and got lost because there's no starting number to add to! In my head it's like a recipe where you start with an empty bowl at zero before you tip in 2 spoons of flour and then 3 spoons of sugar to get 5. Where should your starting zero live in your plan?"
+   },
+   "guess": {
+    "kai": "kai",
+    "rin": "rin",
+    "roxy": "roxy",
+    "mia": "mia",
+    "leo": "leo"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "04-digit-sum",
+   "moment": "writing help, level 1",
+   "lines": {
+    "leo": "For 472, it should print 13. Yours prints None. What do you want it to do first?",
+    "rin": "For 472, the test expects 13, yet your function returns None. Which line of your code is meant to produce that sum?",
+    "kai": "Whoa, look at the scoreboard for that first test with 472. It's meant to show 13, but your code's putting up None instead. What do you reckon is going on there?",
+    "roxy": "It should print 13. Yours printed None. What is your plan?",
+    "mia": "Ooh, okay, so the test is expecting 13 here, but right now it's just giving back None! It's like we handed someone an empty shopping bag instead of the total. What do you think we need to do first to get those digits out?"
+   },
+   "guess": {
+    "leo": "leo",
+    "kai": "kai",
+    "roxy": "roxy",
+    "mia": "mia",
+    "rin": "rin"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "04-digit-sum",
+   "moment": "writing help, level 2",
+   "lines": {
+    "leo": "Start with 472. The last digit is 2, so we have 47 left. What is the next digit we take?",
+    "rin": "If we start with 472, the first step is to separate the last digit, which is 2, leaving us with 47. What exactly do we get if we take the next digit from 47?",
+    "kai": "Alright, first play on 472: we grab that last digit, the 2, chuck it on the scoreboard, and we're left with 47! What's our next move with 47?",
+    "roxy": "Start with 472. Pull off the 2. What's left?",
+    "mia": "Ooh, okay, so if we're looking at 472 like a queue at a cafe and we grab that 2 off the end first, what's left in the queue?"
+   },
+   "guess": {
+    "roxy": "roxy",
+    "mia": "mia",
+    "leo": "leo",
+    "kai": "kai",
+    "rin": "rin"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "04-digit-sum",
+   "moment": "writing help, level 3",
+   "lines": {
+    "leo": "In Python, the percent sign gives the remainder. So 38 % 10 gives 8, the last digit. How could you use that here?",
+    "rin": "To isolate the final digit of a whole number, Python uses the modulo operator, %, which gives the remainder after division. For instance, 58 % 10 gives 8, because 58 divided by 10 leaves a remainder of 8. How might you use that operator to begin?",
+    "kai": "Reckon we need the modulo operator, the % symbol, which gives you the remainder—like 83 % 10 gives 3! It's like peeling the last point right off the scoreboard. How could you use that in your own code to grab a digit?",
+    "roxy": "You can use % 10 to get the last digit. Like 83 % 10 gives 3. How would you use that here?",
+    "mia": "Okay, so in Python you can grab the last digit of a number using the modulo operator %, like 83 % 10 which gives 3. In my head it's like unpacking a suitcase and pulling out just the very top item first! How could you use that % 10 trick to start pulling digits off your number?"
+   },
+   "guess": {
+    "leo": "leo",
+    "rin": "rin",
+    "roxy": "roxy",
+    "kai": "kai",
+    "mia": "mia"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "05-running-max",
+   "moment": "plan acted out",
+   "lines": {
+    "leo": "I tried to put 3 into the answer list. I had no answer list, so I stopped. Which of your sentences should change?",
+    "rin": "I started going through the numbers and tried to put the first one into the answer list, only I had no answer list at all, so I stopped there. Which of your sentences should change?",
+    "kai": "Whoa, hang on! I went to put the first number into the answer list, and I couldn't even find one anywhere so the whole game just stopped. Which of your sentences should change?",
+    "roxy": "I tried to put the first number in. There was no answer list. Which sentence changes?",
+    "mia": "Okay so I started going through the numbers, and when I tried to put the first one into the answer list, I realised I didn't even have a list to put it in, so I got stuck! Which of your sentences should change?"
+   },
+   "guess": {
+    "roxy": "roxy",
+    "kai": "kai",
+    "rin": "rin",
+    "leo": "leo",
+    "mia": "mia"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "05-running-max",
+   "moment": "plan help, level 1",
+   "lines": {
+    "leo": "When I got to putting each number into the answer list, it stopped. There is no answer list yet. What should that sentence say instead?",
+    "rin": "When I followed your second sentence, it stopped because the answer list had not been created yet. What should that sentence say instead?",
+    "kai": "",
+    "roxy": "It stopped on your second sentence. What should that one say instead?",
+    "mia": "Ooh, when I tried to act out 'put each number into the answer list,' it stopped right there because I didn't know what 'answer' was! It's like trying to add to a shopping list I haven't even seen. What should that sentence say instead?"
+   },
+   "guess": {},
+   "right": null
+  },
+  {
+   "lesson": "05-running-max",
+   "moment": "plan help, level 3 (teach)",
+   "lines": {
+    "leo": "You need to remember the largest number seen so far. Say the numbers are 2, 5, 1, so it goes 2, then 5, then 5. How does that fit into your plan?",
+    "rin": "Before you can put anything into a list, you must first create an empty one to hold it. For instance, if we were collecting 2 and then 5, we would begin with an empty list, then place 2 inside, and then 5. Where exactly in your plan does that empty list begin?",
+    "kai": "Whoa, I tried to chuck the first number in, mate, but it crashed because there's no empty list yet! If we're tracking scores like 2 and 5, we gotta grab a blank scoreboard before round one so we've got somewhere to write them. Where does setting up that empty list fit in your plan?",
+    "roxy": "You have to make the box first. With 2 and 5, you grab a blank box, then put 2 in. Where does that go in your plan?",
+    "mia": "Ooh, I got lost right at the start because we tried to put something into an answer list that doesn't exist yet! In my head, you need to set up an empty list first, like grabbing a blank piece of paper before you write down 'milk' and 'eggs' on a shopping list. How does that fit into the start of your plan?"
+   },
+   "guess": {
+    "roxy": "roxy",
+    "leo": "leo",
+    "mia": "mia",
+    "kai": "kai",
+    "rin": "rin"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "05-running-max",
+   "moment": "writing help, level 1",
+   "lines": {
+    "leo": "The first test expects a list of five numbers. Yours gives back nothing. Why does it do that?",
+    "rin": "The first test expects a list of five numbers, yet your function printed None. That is because there is nothing inside the function yet to build or return a result. What exactly should the first step of your plan be?",
+    "kai": "Whoa, look at the scoreboard on that first test—it's supposed to show five numbers, but your code's giving back nothing at all! What's your game plan for this one?",
+    "roxy": "The first test should print a list. Yours printed None. Why?",
+    "mia": ""
+   },
+   "guess": {},
+   "right": null
+  },
+  {
+   "lesson": "05-running-max",
+   "moment": "writing help, level 2",
+   "lines": {
+    "leo": "We start with 3, so 3 is the largest. Next is 1. What is the largest so far?",
+    "rin": "At the first item, 3, the largest number seen so far is 3. When we move to the next item, 1, what exactly is the largest number seen so far?",
+    "kai": "Alright, first up on the scoreboard is 3, so that's the biggest we've seen and it goes straight into our new list! Next turn, we hit 1. What's the biggest number we've seen now, and what goes into the list?",
+    "roxy": "First number is 3, so biggest so far is 3. Next number is 1. What is biggest now?",
+    "mia": "Okay so in my head it's like checking off a shopping list, starting at 3, wait—what happens when we move to the 1 next?"
+   },
+   "guess": {
+    "roxy": "leo",
+    "kai": "kai",
+    "rin": "rin",
+    "leo": "roxy",
+    "mia": "mia"
+   },
+   "right": 3
+  },
+  {
+   "lesson": "05-running-max",
+   "moment": "writing help, level 3",
+   "lines": {
+    "leo": "You can start with an empty list and use append. Append 2, then append 5, and you get 2, 5. How would you use that here?",
+    "rin": "To build a new list step by step, one starts with an empty list and uses the append method to add each item to the end. If you begin with nothing and append 2, then append 8, you end up with a list containing 2 and 8. How might you use that to gather your answers as you go?",
+    "kai": "To track a high score as you go, you start a variable at None, then as scores like 2, 5, 3 come in, you update it whenever the new one is bigger—so it goes 2, then 5, then stays 5. It's heaps like a scoreboard only changing when someone actually beats the record! How could you use a variable like that inside a loop for your own list?",
+    "roxy": "You need a variable to remember the biggest value so far. Say you see two, seven, four: hold two, swap to seven, ignore four. How would you start that?",
+    "mia": "Okay so, in Python you can build up a new list by starting with an empty one and using append to tack each new item onto the end, like adding milk then eggs to a shopping list. With numbers, if you start empty, append 10, and then append 4, you end up with 10 and 4. How could you use that to start building your new list?"
+   },
+   "guess": {
+    "kai": "kai",
+    "leo": "leo",
+    "rin": "rin",
+    "mia": "mia",
+    "roxy": "roxy"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "03-fizzbuzz",
+   "moment": "plan acted out",
+   "lines": {
+    "leo": "At 3, I printed Fizz, then 3 as well. Which of your sentences should change?",
+    "rin": "When I reached 3, I printed Fizz because it divided by 3, and then I also printed 3 because it did not divide by 5. Which of your sentences should change?",
+    "kai": "I was flying through the laps up to five, hit three, called Fizz, and then still checked if it divided by five so I put three on the scoreboard too! Which of your sentences should change?",
+    "roxy": "I counted to five. At three I said Fizz, then three too. Which sentence changes?",
+    "mia": "Okay so I went down the line and when I hit 3 I called out Fizz, but then I still checked the next rule and ended up calling out 3 as well! Which of your sentences should change?"
+   },
+   "guess": {
+    "leo": "leo",
+    "rin": "rin",
+    "mia": "mia",
+    "kai": "kai",
+    "roxy": "roxy"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "03-fizzbuzz",
+   "moment": "plan help, level 1",
+   "lines": {
+    "leo": "With 5, I got 1 2 Fizz 3 4 Buzz. That extra 3 comes from your last sentence, Otherwise print the number. What should that sentence say instead?",
+    "rin": "When I followed your plan up to five, it printed Fizz and then three as well. That happens because of your final sentence, 'Otherwise print the number.' What should that sentence say instead?",
+    "kai": "Whoa, hang on, on lap 3 it printed Fizz and then still printed 3! It's that last sentence, 'Otherwise print the number', that's tripping us up because it's only looking at the 5. What should that bit say instead so it doesn't print 3?",
+    "roxy": "On 3, it printed Fizz then 3. That last sentence ran anyway. What should it say instead?",
+    "mia": "Wait, when I acted it out for three, it printed Fizz and three! That last 'otherwise' sentence is letting it sneak through, like a cafe queue where someone orders twice. What should that last sentence say instead?"
+   },
+   "guess": {
+    "rin": "rin",
+    "leo": "leo",
+    "roxy": "roxy",
+    "mia": "mia",
+    "kai": "kai"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "03-fizzbuzz",
+   "moment": "plan help, level 3 (teach)",
+   "lines": {
+    "leo": "You need an otherwise-if chain so one match skips the rest. With 4, if even say even, otherwise if under 5 say small, and it only says even. Where does that go in your plan?",
+    "rin": "I'd say the missing idea is making your checks mutually exclusive, so that once one condition holds, the rest are skipped. For instance, if we take 4 and say 'if it is even, say even; otherwise, if it is under 5, say small; otherwise say other', we only say 'even'. How would you arrange your checks so that 3 only prints Fizz?",
+    "kai": "Reckon we need an else-if chain, where you only check the next rule if the first one missed! Like in footy, if you kick a goal you take six points and stop, else if it's a behind you take one, otherwise zero. How can you link up your checks like that so it doesn't print three after Fizz?",
+    "roxy": "Only one choice should run. If it's red, pick it; if not, check blue; otherwise skip. How does that fit your plan?",
+    "mia": "Ooh, in my head it's like packing a suitcase where you only pick one thing: if it's raining pack a coat, otherwise if it's cold pack a jumper, otherwise pack a t-shirt. That's an either-or chain, so once you pick one you skip the rest. How could you link your checks together like that so 3 doesn't get printed twice?"
+   },
+   "guess": {
+    "mia": "mia",
+    "kai": "kai",
+    "roxy": "roxy",
+    "rin": "rin",
+    "leo": "leo"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "03-fizzbuzz",
+   "moment": "writing help, level 1",
+   "lines": {
+    "leo": "For 5, it should print 1, 2, Fizz, 4, Buzz. Right now it prints nothing. What should happen first?",
+    "rin": "For the first test, calling fizzbuzz with 5 should print 1, 2, Fizz, 4, and Buzz on separate lines, yet your function printed nothing at all. What causes it to produce no output?",
+    "kai": "Whoa, look at the scoreboard for that first test! It's meant to print one, two, Fizz, four, Buzz, but your code printed nothing at all. Which line of yours is supposed to put something on the board?",
+    "roxy": "Five should print one, two, Fizz, four, Buzz. Yours printed nothing. What should happen first?",
+    "mia": "Okay so, for that first test up to five, it's expecting one, two, Fizz, four, Buzz, like a little cafe order. Right now though, your code is printing nothing at all! Which line of your code is supposed to be doing that?"
+   },
+   "guess": {
+    "mia": "mia",
+    "roxy": "roxy",
+    "kai": "kai",
+    "leo": "leo",
+    "rin": "rin"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "03-fizzbuzz",
+   "moment": "writing help, level 2",
+   "lines": {
+    "leo": "Take n as 5. Start at 1, not divisible by 3 or 5, so we print 1. What happens next at 2?",
+    "rin": "Let's trace fizzbuzz of 5 from the beginning. Starting at 1, it is divisible by neither 3 nor 5, so we print 1. What happens next when we move to 2?",
+    "kai": "Alright, first lap of five, we start at one and it's not divisible by three or five, so we just shout out one! What's our next move on lap two?",
+    "roxy": "Start at 1. It doesn't divide by 3 or 5, so print 1. What happens at 2?",
+    "mia": "Okay, so in my head it's like calling out order numbers at a cafe up to 5. We start at 1, and since 1 doesn't divide by 3 or 5, we just call out 1. What do we do when we get to 2?"
+   },
+   "guess": {
+    "leo": "leo",
+    "mia": "mia",
+    "rin": "rin",
+    "roxy": "roxy",
+    "kai": "kai"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "03-fizzbuzz",
+   "moment": "writing help, level 3",
+   "lines": {
+    "leo": "Say you want 1, 2, and 3. The range function in Python, given 1 and 4, hands them out one by one and stops before 4. How would you use that in a for loop for your own limit?",
+    "rin": "In Python, the range function, given 2 and 5, produces 2, 3, and 4, stopping just before the upper bound. It is rather like a train timetable that lists every stop from the starting station up to, but not including, the terminus. How might you use range to step through each number up to and including your own limit?",
+    "kai": "To run through turns one by one, you want a for loop with range, where range from 1 to 4 gives you 1, 2, then 3, stopping right before 4! It's like ticking off laps on a track before the final whistle. How do you reckon you could use that to count through your own turns?",
+    "roxy": "In Python, range from 1 to 4 gives 1, 2, 3. A for loop steps through each one. How would you use that?",
+    "mia": ""
+   },
+   "guess": {},
+   "right": null
+  },
+  {
+   "lesson": "07-palindrome",
+   "moment": "plan acted out",
+   "lines": {
+    "leo": "With Race car, I turned it around and got rac ecaR, so I said False. Which of your sentences should change?",
+    "rin": "I turned the phrase around just as it was, and because the capital letter and the space remained, it did not match the original, so I answered False. Which of your sentences should change?",
+    "kai": "Reckon I rushed that—I flipped 'Race car' backwards straight off the bat, space and big letter and all, so it didn't match on the scoreboard and I called it False! Which of your sentences should we change?",
+    "roxy": "I flipped it as-is. It did not match, so I said False. Which sentence changes?",
+    "mia": "Okay so I took 'Race car' and flipped it straight backwards, and when I checked them side by side they didn't match, so I got False! Which of your sentences should change?"
+   },
+   "guess": {
+    "roxy": "roxy",
+    "mia": "mia",
+    "kai": "kai",
+    "leo": "leo",
+    "rin": "rin"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "07-palindrome",
+   "moment": "plan help, level 1",
+   "lines": {
+    "leo": "With \"Race car\", turning it around gives \"rac ecaR\". Your first sentence just says to turn the text around. What should happen to the spaces and capitals first?",
+    "rin": "With 'Race car', turning the text around gave False rather than True. That happens at your first sentence, 'Turn the text around.' What should that sentence say instead?",
+    "kai": "Whoa, hang on, I reckon we fumbled right at kickoff! Turning 'Race car' around straight away gave 'rac ecaR' with the space and capital still there, so it called False. What should that first sentence say instead?",
+    "roxy": "Race car gave False. Your first sentence skips spaces and case. What should it say instead?",
+    "mia": "Ooh, when I tried \"Race car\" with your first sentence, turning it around gave me \"rac ecaR\", so it didn't match! It's like trying to match a seating plan when the names are written differently. What should that first sentence say instead?"
+   },
+   "guess": {
+    "rin": "rin",
+    "roxy": "roxy",
+    "kai": "kai",
+    "mia": "mia",
+    "leo": "leo"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "07-palindrome",
+   "moment": "plan help, level 3 (teach)",
+   "lines": {
+    "leo": "Clean the text first, dropping spaces and matching case. Say the input is 'A a', which becomes 'aa'. Where does that go in your plan?",
+    "rin": "I'd say a step is missing before you turn it around: standardising the text by removing spaces and making every letter the same case. For example, 'A b' becomes 'ab', which is quite different from comparing it raw. Where does that step belong in your plan?",
+    "kai": "Whoa, on 'Race car' that gave False because of the capital R and the space! We need a pre-game warm-up here: strip out the spaces and make every letter lowercase, so 'A b' becomes 'ab'. How does that warm-up fit into your plan?",
+    "roxy": "Clean the text first, dropping spaces and matching case. So 'A b' becomes 'ab'. Where does that go in your plan?",
+    "mia": "Okay so when I tried 'Race car' it failed, because of the space and the big R! We need to clean the text first—like prepping ingredients—so 'A b' loses its space and capital and becomes 'ab'. Where does that cleanup step go in your plan?"
+   },
+   "guess": {
+    "mia": "mia",
+    "leo": "leo",
+    "roxy": "roxy",
+    "kai": "kai",
+    "rin": "rin"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "07-palindrome",
+   "moment": "writing help, level 1",
+   "lines": {
+    "leo": "For \"Race car\", it should print True. Yours prints None. What do you want it to do first?",
+    "rin": "The first test expects True, yet your function currently prints None. What causes it to return None rather than a truth value?",
+    "kai": "Whoa, look at the scoreboard for that first test! It's supposed to print True, but your code just gave back None. What's your game plan for the first move inside the function?",
+    "roxy": "The first test wants True. Yours printed None. What's your plan to check it?",
+    "mia": "Ooh, look at that first test—it's supposed to give us True, but right now it's just giving us None, like an empty plate! What's going on there?"
+   },
+   "guess": {
+    "leo": "leo",
+    "mia": "mia",
+    "kai": "kai",
+    "roxy": "roxy",
+    "rin": "rin"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "07-palindrome",
+   "moment": "writing help, level 2",
+   "lines": {
+    "leo": "Take \"Race car\". Leave out the space, and you get \"Racecar\". What do you get when you make the case the same?",
+    "rin": "If we take 'Race car' and leave out the space, we are left with 'Racecar'. What exactly does that become once we treat upper and lower case the same?",
+    "kai": "Right, let's play this out on 'Race car' like a warm-up lap! First move, I'm kicking out that space so we've got 'Racecar' left on the field. What's the next move to make the big R and little r match up?",
+    "roxy": "Take 'Race car' and drop the space. You get 'Racecar'. What's it look like all lowercase?",
+    "mia": "Ooh, okay, so if 'Race car' is like a messy shopping list, what's the very first thing we should do with it?"
+   },
+   "guess": {
+    "kai": "kai",
+    "roxy": "roxy",
+    "leo": "leo",
+    "mia": "mia",
+    "rin": "rin"
+   },
+   "right": 5
+  },
+  {
+   "lesson": "07-palindrome",
+   "moment": "writing help, level 3",
+   "lines": {
+    "leo": "The replace method swaps one piece of text for another. On 'a b', replacing a space with nothing gives 'ab'. How could you use that, and lower, on your input?",
+    "rin": "In Python, the replace method swaps one piece of text for another, so using it on \"c a t\" to swap a space for an empty string gives \"cat\". It is rather like closing up every blank gap in a library catalogue entry so the letters sit side by side. How might you use that on your own input before you begin checking the letters?",
+    "kai": "Alright, first up on the scoreboard we've gotta ditch the spaces! In Python, the replace method swaps one bit of text for another, like turning 'hi there' into 'hithere' when you swap a space for nothing. How could you use that on your first move?",
+    "roxy": "Replace swaps characters, and lower shrinks capitals. On 'A B', replacing spaces with nothing and calling lower gives 'ab'. How would you clean your string first?",
+    "mia": ""
+   },
+   "guess": {},
+   "right": null
+  }
+ ]
+}

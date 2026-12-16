@@ -1,0 +1,35 @@
+[project]
+name = "ducklet"
+version = "0.1.0"
+description = "Learn to program: write your code, trace it, and explain it to a friend who never writes it for you"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["cryptography==51.0.1"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "ruff==0.17.7"]
+
+[project.scripts]
+ducklet = "ducklet.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ducklet = ["ui/*", "ui/assets/*", "ui/assets/*/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B"]
+ignore = [
+    "E741",  # `l` for a line
+    "B905",  # the lists zipped here are made from one another
+]

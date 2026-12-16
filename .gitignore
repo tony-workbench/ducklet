@@ -1,0 +1,10 @@
+.env
+.ducklet/
+.studyfriend/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+.DS_Store
+lessons/mine/
+lessons/mine-*/

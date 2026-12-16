@@ -1,0 +1,235 @@
+{
+ "lesson": "10-counter-3",
+ "title": "Fill a tip jar",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize jar total",
+   "statement": "The outer function make_tip_jar initializes total to 0 in its enclosing frame.",
+   "why": "This sets the starting balance of the jar and creates a persistent variable that the inner function can update across calls.",
+   "section": "s2",
+   "lines": [
+    1,
+    2
+   ],
+   "terms": [
+    "total"
+   ],
+   "keywords": [
+    [
+     "outer function",
+     "make_tip_jar",
+     "enclosing"
+    ],
+    [
+     "initialize",
+     "starts at 0",
+     "zero"
+    ],
+    [
+     "persist",
+     "keep track",
+     "remember",
+     "across calls"
+    ]
+   ],
+   "misconceptions": [
+    "I thought total resets to 0 every time add_tip is called."
+   ],
+   "cloze": "The ____ make_tip_jar initializes ____ to 0 in its ____ frame.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Define inner function",
+   "statement": "The inner function add_tip is defined inside make_tip_jar as a closure that captures the enclosing scope.",
+   "why": "Because it is nested inside make_tip_jar, add_tip can access total even after make_tip_jar finishes running.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "inner function",
+    "closure",
+    "enclosing scope"
+   ],
+   "keywords": [
+    [
+     "inner function",
+     "nested function",
+     "add_tip"
+    ],
+    [
+     "closure",
+     "captures",
+     "enclosing scope",
+     "access total"
+    ]
+   ],
+   "misconceptions": [
+    "I thought add_tip could be called directly from outside make_tip_jar without returning it."
+   ],
+   "cloze": "The ____ add_tip is defined inside make_tip_jar as a ____ that captures the ____.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Declare total nonlocal",
+   "statement": "The nonlocal keyword tells Python that total refers to the variable in the enclosing make_tip_jar scope rather than creating a local variable.",
+   "why": "Without nonlocal, assigning to total with += would treat total as an uninitialized local variable and raise an UnboundLocalError.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "nonlocal"
+   ],
+   "keywords": [
+    [
+     "nonlocal"
+    ],
+    [
+     "enclosing",
+     "outer",
+     "make_tip_jar"
+    ],
+    [
+     "unboundlocalerror",
+     "error",
+     "new local",
+     "rebind",
+     "modify"
+    ]
+   ],
+   "misconceptions": [
+    "I thought nonlocal wasn't needed because Python automatically lets you modify outer variables inside a nested function."
+   ],
+   "cloze": "The ____ keyword tells Python that total refers to the variable in the ____ make_tip_jar scope rather than creating a ____.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Update and return total",
+   "statement": "Adding amount to total updates the persistent balance and returns the new total.",
+   "why": "Updating total in place ensures that future calls build on the previous balance, and returning it gives the caller the updated amount.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "returns"
+   ],
+   "keywords": [
+    [
+     "add",
+     "increment",
+     "update",
+     "+="
+    ],
+    [
+     "persistent",
+     "previous",
+     "keeps",
+     "next call"
+    ],
+    [
+     "return",
+     "new total",
+     "updated"
+    ]
+   ],
+   "misconceptions": [
+    "I thought returning total would only return the amount passed in rather than the running sum."
+   ],
+   "cloze": "Adding amount to total ____ the ____ balance and ____ the new total.",
+   "links": [
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program print if you create add_tip = make_tip_jar(), then print add_tip(5) and print add_tip(3)?",
+    "call": "add_tip = make_tip_jar()\nprint(add_tip(5))\nprint(add_tip(3))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Return function object",
+   "statement": "make_tip_jar returns the add_tip function object without calling it, so each call to make_tip_jar creates an independent jar.",
+   "why": "If you wrote return add_tip(), it would call the function immediately instead of returning a reusable tip tracker, and each call to make_tip_jar creates a separate total.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "function object",
+    "without calling",
+    "independent"
+   ],
+   "keywords": [
+    [
+     "function object",
+     "returns add_tip",
+     "without parentheses",
+     "without calling"
+    ],
+    [
+     "independent",
+     "separate",
+     "own total",
+     "multiple jars"
+    ]
+   ],
+   "misconceptions": [
+    "I thought returning add_tip would share one global total across all tip jars created by make_tip_jar."
+   ],
+   "cloze": "make_tip_jar returns the add_tip ____ ____ it, so each call to make_tip_jar creates an ____ jar.",
+   "links": [
+    "p2",
+    "p4"
+   ],
+   "case": {
+    "ask": "What is printed if you create jar1 = make_tip_jar() and jar2 = make_tip_jar(), call jar1(10), and then print jar2(2)?",
+    "call": "jar1 = make_tip_jar()\njar2 = make_tip_jar()\njar1(10)\nprint(jar2(2))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def make_tip_jar():",
+ "tests": [
+  {
+   "name": "ordinary multiple tips",
+   "call": "add_tip = make_tip_jar()\nprint(add_tip(5))\nprint(add_tip(3))\nprint(add_tip(2))",
+   "stdin": "",
+   "expect": "5\n8\n10"
+  },
+  {
+   "name": "zero and decimal tips",
+   "call": "add_tip = make_tip_jar()\nprint(add_tip(0))\nprint(add_tip(2.5))\nprint(add_tip(0))",
+   "stdin": "",
+   "expect": "0\n2.5\n2.5"
+  },
+  {
+   "name": "two separate tip jars",
+   "call": "jar1 = make_tip_jar()\njar2 = make_tip_jar()\nprint(jar1(10))\nprint(jar2(4))\nprint(jar1(5))\nprint(jar2(1))",
+   "stdin": "",
+   "expect": "10\n4\n15\n5"
+  },
+  {
+   "name": "many tips in loop",
+   "call": "add_tip = make_tip_jar()\ntotal = 0\nfor i in range(1, 51):\n    total = add_tip(i)\nprint(total)",
+   "stdin": "",
+   "expect": "1275"
+  }
+ ],
+ "twin_of": "samples/10-counter",
+ "order": 3
+}

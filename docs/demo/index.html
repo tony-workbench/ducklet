@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-demo="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Learn to program: write your code, watch it run, and explain it out loud to a friend who never writes it for you.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#12152a">
+<link rel="canonical" href="https://tony-workbench.github.io/ducklet/demo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ducklet">
+<meta property="og:description" content="Write your code, watch it run, and explain it out loud to a friend who never writes it for you.">
+<meta property="og:url" content="https://tony-workbench.github.io/ducklet/demo/">
+<meta property="og:image" content="https://tony-workbench.github.io/ducklet/img/write.png">
+<meta property="og:image:alt" content="The Write step: the problem and its tests, the editor, and the friend">
+<meta name="twitter:card" content="summary_large_image">
+<title>Ducklet</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="code.css">
+<link rel="stylesheet" href="friends.css">
+<link rel="modulepreload" href="api.js">
+<link rel="modulepreload" href="code.js">
+<link rel="modulepreload" href="delivery.js">
+<link rel="modulepreload" href="demo.js">
+<link rel="modulepreload" href="dom.js">
+<link rel="modulepreload" href="friend.js">
+<link rel="modulepreload" href="reactions.js">
+<link rel="modulepreload" href="replay.js">
+<link rel="modulepreload" href="screens.js">
+<link rel="modulepreload" href="session.js">
+<link rel="modulepreload" href="sounds.js">
+<link rel="modulepreload" href="trace.js">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<button class="skip" type="button">Skip to the page</button>
+<header class="bar">
+  <a class="brand" href="#home"><img class="brand-mark" src="assets/logo.png" alt="" width="26" height="26">Ducklet</a>
+  <nav class="nav" aria-label="Screens">
+    <a href="#home" data-nav="home">Problems</a>
+    <a href="#cards" data-nav="cards">Cards</a>
+    <a href="#results" data-nav="results">Results</a>
+    <a href="#settings" data-nav="settings">Settings</a>
+  </nav>
+</header>
+<main id="view" tabindex="-1"></main>
+<noscript><p class="plain">Ducklet needs JavaScript.</p></noscript>
+</body>
+</html>

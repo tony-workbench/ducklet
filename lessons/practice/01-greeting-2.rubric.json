@@ -1,0 +1,224 @@
+{
+ "lesson": "01-greeting-2",
+ "title": "Order Confirmation Note",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Function and item parameter",
+   "statement": "The function order_note takes one parameter named item so it can accept any item name passed by the caller.",
+   "why": "Using a parameter lets the same function format different item names instead of hardcoding a single value.",
+   "section": "s2",
+   "lines": [
+    1,
+    1
+   ],
+   "terms": [
+    "order_note"
+   ],
+   "keywords": [
+    [
+     "parameter",
+     "argument",
+     "input"
+    ],
+    [
+     "accept",
+     "pass",
+     "receive",
+     "different",
+     "any"
+    ]
+   ],
+   "misconceptions": [
+    "I thought the parameter name item had to match the variable name outside the function."
+   ],
+   "cloze": "The function ____ takes one ____ named item so it can accept any item name passed by the ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Stripping outer whitespace",
+   "statement": "Calling strip on item removes any extra spaces from the beginning and end of the string.",
+   "why": "Without strip, leading or trailing spaces in the input would appear inside the final confirmation note.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "strip"
+   ],
+   "keywords": [
+    [
+     "strip",
+     "trim"
+    ],
+    [
+     "beginning",
+     "start",
+     "leading",
+     "front"
+    ],
+    [
+     "end",
+     "trailing",
+     "back"
+    ]
+   ],
+   "misconceptions": [
+    "I thought strip removes all spaces from the string, including spaces between words."
+   ],
+   "cloze": "Calling ____ on item removes any extra spaces from the ____ and ____ of the string.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does order_note(\" tea \") return?",
+    "call": "print(order_note(\"  tea  \"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Assigning the stripped result",
+   "statement": "The result of item.strip() is stored in clean_item because strings are immutable and strip does not change item in place.",
+   "why": "If we called item.strip() without saving its return value, item would still have the extra spaces when we build the note.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "clean_item"
+   ],
+   "keywords": [
+    [
+     "store",
+     "assign",
+     "save",
+     "clean_item"
+    ],
+    [
+     "immutable",
+     "does not change",
+     "does not modify",
+     "in place",
+     "new string"
+    ]
+   ],
+   "misconceptions": [
+    "I thought calling item.strip() modifies the original item variable directly without needing assignment."
+   ],
+   "cloze": "The result of item.strip() is stored in ____ because strings are ____ and strip does not change item ____.",
+   "links": [
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Formatting and returning note",
+   "statement": "An f-string combines the prefix, clean_item, and a trailing period, and return sends that string back to the caller.",
+   "why": "Using return instead of print gives the caller the formatted text so it can be stored, tested, or displayed later.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "return"
+   ],
+   "keywords": [
+    [
+     "f-string",
+     "format",
+     "combines",
+     "interpolates"
+    ],
+    [
+     "return",
+     "sends back",
+     "not print"
+    ]
+   ],
+   "misconceptions": [
+    "I thought using print inside the function would give the same result as return when someone calls order_note."
+   ],
+   "cloze": "An ____ combines the prefix, clean_item, and a trailing period, and ____ sends that string back to the ____.",
+   "links": [
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Preserving internal spaces",
+   "statement": "Multi-word item names keep the spaces between words because strip only removes whitespace at the outer edges.",
+   "why": "If the code removed all spaces instead of using strip, a multi-word item like green tea would be mashed into one word.",
+   "section": "s2",
+   "lines": [
+    2,
+    3
+   ],
+   "terms": [
+    "multi-word",
+    "whitespace",
+    "outer edges"
+   ],
+   "keywords": [
+    [
+     "between words",
+     "middle",
+     "internal",
+     "multi-word"
+    ],
+    [
+     "keep",
+     "preserve",
+     "only outer",
+     "only ends"
+    ]
+   ],
+   "misconceptions": [
+    "I thought strip would remove the space between green and tea in green tea."
+   ],
+   "cloze": "____ item names keep the spaces between words because strip only removes ____ at the ____.",
+   "links": [
+    "p2",
+    "p4"
+   ],
+   "case": {
+    "ask": "What does order_note(\" green tea \") return?",
+    "call": "print(order_note(\"  green tea  \"))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def order_note(item):",
+ "tests": [
+  {
+   "name": "example with spaces",
+   "call": "print(order_note(\"  tea  \"))",
+   "stdin": "",
+   "expect": "Ordered: tea."
+  },
+  {
+   "name": "no extra spaces",
+   "call": "print(order_note(\"coffee\"))",
+   "stdin": "",
+   "expect": "Ordered: coffee."
+  },
+  {
+   "name": "only whitespace",
+   "call": "print(order_note(\"   \"))",
+   "stdin": "",
+   "expect": "Ordered: ."
+  },
+  {
+   "name": "multi-word item",
+   "call": "print(order_note(\"  iced green tea latte  \"))",
+   "stdin": "",
+   "expect": "Ordered: iced green tea latte."
+  }
+ ],
+ "twin_of": "samples/01-greeting",
+ "order": 2
+}

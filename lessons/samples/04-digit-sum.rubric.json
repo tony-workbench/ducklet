@@ -1,0 +1,291 @@
+{
+ "lesson": "04-digit-sum",
+ "title": "Digit sum",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize digit accumulator",
+   "statement": "The variable total starts at zero to accumulate the sum of the digits.",
+   "why": "Without initializing total to zero, adding to it inside the loop would raise a NameError, and starting at zero ensures the sum is accurate even when n is zero.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "sum"
+   ],
+   "keywords": [
+    [
+     "total",
+     "variable",
+     "accumulator"
+    ],
+    [
+     "zero",
+     "0"
+    ],
+    [
+     "sum",
+     "add",
+     "accumulate"
+    ]
+   ],
+   "misconceptions": [
+    "I need to initialize total to n instead of zero so I do not lose the original number."
+   ],
+   "cloze": "The variable total starts at ____ to ____ the ____ of the digits.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Loop while digits remain",
+   "statement": "The while loop continues as long as n is greater than zero so every digit is processed.",
+   "why": "Once n reaches zero, all digits have been removed, so stopping prevents an infinite loop and returns zero immediately if the input is zero.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "while loop",
+    "greater than zero",
+    "processed"
+   ],
+   "keywords": [
+    [
+     "while",
+     "loop",
+     "repeats"
+    ],
+    [
+     "greater than zero",
+     "positive",
+     "> 0",
+     "not zero"
+    ],
+    [
+     "all digits",
+     "every digit",
+     "infinite loop",
+     "stops"
+    ]
+   ],
+   "misconceptions": [
+    "Using n >= 0 would be safer so that zero is also handled inside the loop."
+   ],
+   "cloze": "The ____ continues as long as n is ____ so every digit is ____.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return if n is 0?",
+    "call": "print(digit_sum(0))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Extract last digit",
+   "statement": "Using modulo ten extracts the rightmost digit of n and adds it to total.",
+   "why": "In base ten, the remainder after dividing by ten is always the ones digit, which lets us read each digit without converting n to a string.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "total"
+   ],
+   "keywords": [
+    [
+     "modulo",
+     "% 10",
+     "remainder"
+    ],
+    [
+     "last digit",
+     "rightmost digit",
+     "ones digit"
+    ],
+    [
+     "adds",
+     "total",
+     "sum"
+    ]
+   ],
+   "misconceptions": [
+    "n % 10 gives the first digit on the left rather than the last digit on the right."
+   ],
+   "cloze": "Using ____ ten extracts the ____ of n and adds it to ____.",
+   "links": [
+    "p1",
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return if n is 409?",
+    "call": "print(digit_sum(409))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Drop last digit",
+   "statement": "Integer division by ten removes the rightmost digit from n so the loop makes progress.",
+   "why": "Without integer division, n would never shrink to zero and the loop would run forever, while regular division would produce floats and inaccurate remainders.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "integer division",
+    "removes",
+    "progress"
+   ],
+   "keywords": [
+    [
+     "integer division",
+     "// 10",
+     "floor division"
+    ],
+    [
+     "removes",
+     "drops",
+     "chops off",
+     "shrinks"
+    ],
+    [
+     "progress",
+     "terminates",
+     "reaches zero",
+     "infinite loop"
+    ]
+   ],
+   "misconceptions": [
+    "Using regular division n /= 10 would work the same way as integer division here."
+   ],
+   "cloze": "____ by ten ____ the rightmost digit from n so the loop makes ____.",
+   "links": [
+    "p2",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your function return if n is 7?",
+    "call": "print(digit_sum(7))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Return final sum",
+   "statement": "The return statement outputs the final accumulated total after the loop finishes.",
+   "why": "Returning total outside the loop ensures all digits are summed first; returning inside the loop would exit after only the first digit.",
+   "section": "s2",
+   "lines": [
+    6,
+    6
+   ],
+   "terms": [
+    "return"
+   ],
+   "keywords": [
+    [
+     "return",
+     "outputs",
+     "gives back"
+    ],
+    [
+     "final",
+     "accumulated",
+     "total"
+    ],
+    [
+     "after the loop",
+     "loop finishes",
+     "all digits"
+    ]
+   ],
+   "misconceptions": [
+    "Putting return total inside the while loop would still give the full sum."
+   ],
+   "cloze": "The ____ statement outputs the final ____ total after the ____.",
+   "links": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  }
+ ],
+ "starter": "def digit_sum(n):",
+ "tests": [
+  {
+   "name": "ordinary three digit number",
+   "call": "print(digit_sum(472))",
+   "stdin": "",
+   "expect": "13"
+  },
+  {
+   "name": "zero",
+   "call": "print(digit_sum(0))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "single digit number",
+   "call": "print(digit_sum(9))",
+   "stdin": "",
+   "expect": "9"
+  },
+  {
+   "name": "larger multi digit number",
+   "call": "print(digit_sum(987654321))",
+   "stdin": "",
+   "expect": "45"
+  }
+ ],
+ "example": {
+  "problem": "Write count_fives(ticket), which counts how many times the digit 5 appears in a non-negative whole number ticket, without turning it into a string. count_fives(5258) is 2.",
+  "code": "def count_fives(ticket):\n    count = 0\n    while ticket > 0:\n        if ticket % 10 == 5:\n            count += 1\n        ticket //= 10\n    return count",
+  "steps": [
+   {
+    "label": "Start the counter",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Loop while digits remain",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Count matching last digit",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "label": "Drop the last digit",
+    "lines": [
+     6,
+     6
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     7,
+     7
+    ]
+   }
+  ],
+  "call": "print(count_fives(5258))",
+  "output": "2"
+ }
+}

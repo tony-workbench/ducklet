@@ -1,0 +1,273 @@
+{
+ "lesson": "02-count-vowels-1",
+ "title": "Count Home Row Letters",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Function signature",
+   "statement": "The function count_home_row takes a single string parameter named word.",
+   "why": "Defining a function with a parameter lets callers pass any string to be checked without hardcoding the input.",
+   "section": "s2",
+   "lines": [
+    1,
+    1
+   ],
+   "terms": [
+    "word"
+   ],
+   "keywords": [
+    [
+     "parameter",
+     "argument",
+     "input"
+    ],
+    [
+     "word",
+     "string",
+     "text"
+    ]
+   ],
+   "misconceptions": [
+    "I thought word had to be a single character instead of a whole string."
+   ],
+   "cloze": "The function count_home_row takes a single ____ ____ named ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Initialize hit counter",
+   "statement": "The variable hits starts at zero before the loop begins.",
+   "why": "Without initializing hits to zero, Python would raise a NameError when adding to it, and starting at zero ensures an empty string returns zero.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "hits"
+   ],
+   "keywords": [
+    [
+     "hits",
+     "counter",
+     "variable"
+    ],
+    [
+     "zero",
+     "0",
+     "starts",
+     "initialize"
+    ],
+    [
+     "before",
+     "empty",
+     "NameError"
+    ]
+   ],
+   "misconceptions": [
+    "I could initialize hits inside the loop and it would still keep the total count."
+   ],
+   "cloze": "The variable ____ starts at ____ ____ the loop begins.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does count_home_row return if word is the empty string \"\"?",
+    "call": "print(count_home_row(\"\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Lowercase character loop",
+   "statement": "The for loop iterates over each character in word converted to lowercase.",
+   "why": "Calling lower ensures uppercase home row letters are matched without needing to list both cases in the check.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "for loop",
+    "iterates",
+    "lowercase"
+   ],
+   "keywords": [
+    [
+     "for loop",
+     "iterates",
+     "each character",
+     "each letter"
+    ],
+    [
+     "lowercase",
+     "lower",
+     "uppercase",
+     "case"
+    ]
+   ],
+   "misconceptions": [
+    "I thought word.lower() permanently changes the original word variable."
+   ],
+   "cloze": "The ____ ____ over each character in word converted to ____.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does count_home_row return if word is \"FLASH\" in all uppercase?",
+    "call": "print(count_home_row(\"FLASH\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Home row check",
+   "statement": "The if statement checks whether letter is a member of the home row string.",
+   "why": "Using the in operator tests membership against all nine home row letters at once, filtering out non-home-row characters and punctuation.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "home row"
+   ],
+   "keywords": [
+    [
+     "if",
+     "checks",
+     "condition"
+    ],
+    [
+     "in",
+     "membership",
+     "member",
+     "appears"
+    ],
+    [
+     "home row",
+     "asdfghjkl",
+     "nine letters"
+    ]
+   ],
+   "misconceptions": [
+    "I thought letter in \"asdfghjkl\" requires the letters in word to be in that exact order."
+   ],
+   "cloze": "The ____ checks whether letter is a ____ of the ____ string.",
+   "links": [
+    "p3"
+   ],
+   "case": {
+    "ask": "What does count_home_row return if word is \"quiet!\"?",
+    "call": "print(count_home_row(\"quiet!\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Increment hit counter",
+   "statement": "When the condition is true, hits is incremented by one.",
+   "why": "Adding one for each matching character accumulates the total number of home row letters found so far.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "hits"
+   ],
+   "keywords": [
+    [
+     "incremented",
+     "adds one",
+     "increases",
+     "count"
+    ],
+    [
+     "matching",
+     "true",
+     "home row"
+    ]
+   ],
+   "misconceptions": [
+    "I thought hits += 1 runs on every iteration even when the if condition is false."
+   ],
+   "cloze": "When the condition is ____, ____ is ____ by one.",
+   "links": [
+    "p2",
+    "p4"
+   ]
+  },
+  {
+   "id": "p6",
+   "name": "Return final count",
+   "statement": "After the loop finishes, the function returns the total stored in hits.",
+   "why": "Returning outside the loop lets all characters be checked first; returning inside the loop would exit after the first character.",
+   "section": "s2",
+   "lines": [
+    6,
+    6
+   ],
+   "terms": [
+    "returns",
+    "hits"
+   ],
+   "keywords": [
+    [
+     "returns",
+     "outputs",
+     "gives back"
+    ],
+    [
+     "after the loop",
+     "finishes",
+     "outside the loop"
+    ]
+   ],
+   "misconceptions": [
+    "I could put return hits inside the loop and it would still count the whole word."
+   ],
+   "cloze": "____ the loop finishes, the function ____ the total stored in ____.",
+   "links": [
+    "p2",
+    "p3",
+    "p5"
+   ]
+  }
+ ],
+ "starter": "def count_home_row(word):",
+ "tests": [
+  {
+   "name": "ordinary mixed case word",
+   "call": "print(count_home_row(\"Flash\"))",
+   "stdin": "",
+   "expect": "5"
+  },
+  {
+   "name": "empty string",
+   "call": "print(count_home_row(\"\"))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "no home row letters",
+   "call": "print(count_home_row(\"qwerty\"))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "all home row letters",
+   "call": "print(count_home_row(\"ASDFghjkl\"))",
+   "stdin": "",
+   "expect": "9"
+  },
+  {
+   "name": "longer word",
+   "call": "print(count_home_row(\"Supercalifragilisticexpialidocious\"))",
+   "stdin": "",
+   "expect": "12"
+  }
+ ],
+ "twin_of": "samples/02-count-vowels",
+ "order": 1
+}
