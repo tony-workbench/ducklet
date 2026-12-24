@@ -1,0 +1,39 @@
+/* The recorded demo only: a line at the foot of the page, outside the app, and a ring on the next button. */
+
+html[data-demo] {
+  /* ad-hoc: one line of small words */
+  --foot: 40px;
+}
+html[data-demo] body {
+  padding-bottom: calc(var(--foot) + env(safe-area-inset-bottom));
+}
+html[data-demo] .pick {
+  /* ad-hoc: 1 px for the border of the bar */
+  min-height: calc(100dvh - var(--bar) - var(--foot) - 1px);
+}
+.demo-banner {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  display: grid;
+  place-content: center;
+  min-height: calc(var(--foot) + env(safe-area-inset-bottom));
+  padding: 0 var(--sm) env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line);
+  background: var(--hall);
+  color: var(--ink-2);
+  font: var(--caption);
+  text-align: center;
+}
+.demo-next {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 3px !important;
+  /* ad-hoc: clear of the bar on top and the line at the foot when it is scrolled to */
+  scroll-margin: 72px 0 76px;
+  animation: demo-ring 1.4s ease-in-out infinite;
+}
+@keyframes demo-ring {
+  50% {
+    outline-color: var(--accent);
+  }
+}

@@ -1,0 +1,17 @@
+{"lesson": "tea", "title": "Brewing green tea", "points": [
+ {"id": "p1", "name": "Cooler water", "statement": "Green tea is brewed with water at about 75 degrees, not boiling water.",
+  "why": "Boiling water burns the delicate leaves and pulls out bitter compounds fast.", "section": "s1",
+  "terms": ["75 degrees", "bitter compounds"], "keywords": [["75", "cooler", "not boiling", "below boiling"], ["bitter", "burn"]],
+  "misconceptions": ["I think you must use fully boiling water or the green tea leaves will not open at all."],
+  "cloze": "Green tea is brewed at about ____ degrees because boiling water makes it ____.", "links": []},
+ {"id": "p2", "name": "Short steep", "statement": "Green tea steeps for only one to two minutes.",
+  "why": "After about three minutes mostly bitter tannins come out, so a long steep is harsh.", "section": "s2",
+  "terms": ["tannins", "steep"], "keywords": [["one to two minutes", "a minute or two", "short", "two minutes"], ["tannin", "harsh"]],
+  "misconceptions": ["I believe steeping it for ten minutes simply makes the tea healthier with no downside."],
+  "cloze": "Steep for one to two ____; after three minutes the ____ come out.", "links": ["p1"]},
+ {"id": "p3", "name": "Second cup", "statement": "The same leaves can be brewed again if all the water is poured off.",
+  "why": "Pouring the water off stops the steeping, and the second cup needs a little longer because the easy parts are gone.", "section": "s3",
+  "terms": ["pour off", "second cup"], "keywords": [["again", "second", "twice", "reuse"], ["pour", "drain", "empty"], ["longer", "more time"]],
+  "misconceptions": ["I think used leaves have nothing left and must be thrown away after one cup."],
+  "cloze": "The leaves can be brewed ____ if you ____ all the water.", "links": []}
+]}

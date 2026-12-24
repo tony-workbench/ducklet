@@ -1,0 +1,286 @@
+{
+ "lesson": "08-binary-search-3",
+ "title": "Find a high score",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize search bounds",
+   "statement": "Line 2 sets low to 0 and high to the last index of scores so the search starts across the entire list.",
+   "why": "Starting high at len(scores) - 1 keeps the upper bound within valid indices and avoids an IndexError. If scores is empty, high becomes -1, which immediately skips the loop.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "low",
+    "high"
+   ],
+   "keywords": [
+    [
+     "low",
+     "start",
+     "left"
+    ],
+    [
+     "high",
+     "end",
+     "right",
+     "last index",
+     "len(scores) - 1"
+    ],
+    [
+     "entire list",
+     "whole list",
+     "all elements",
+     "valid indices"
+    ]
+   ],
+   "misconceptions": [
+    "I should set high to len(scores) so the last element is included in the search."
+   ],
+   "cloze": "Line 2 sets ____ to 0 and ____ to the ____ of scores so the search starts across the ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Loop continuation condition",
+   "statement": "The while loop keeps running as long as low is less than or equal to high, so at least one element remains to check.",
+   "why": "Using <= instead of < ensures that when low and high meet at a single remaining index, that element is still inspected. Without the equals sign, a target at the final remaining position would be skipped.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "less than or equal",
+    "at least one element"
+   ],
+   "keywords": [
+    [
+     "low <= high",
+     "less than or equal",
+     "meet",
+     "equal"
+    ],
+    [
+     "at least one",
+     "one element",
+     "single element",
+     "not empty",
+     "still elements"
+    ]
+   ],
+   "misconceptions": [
+    "I can use while low < high because when low equals high there is nothing left to search."
+   ],
+   "cloze": "The while loop keeps running as long as low is ____ to high, so ____ remains to check.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program return if you call find_score([500], 500)?",
+    "call": "print(find_score([500], 500))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Calculate middle index",
+   "statement": "Line 4 computes the midpoint index mid between low and high using floor division.",
+   "why": "Integer division // guarantees that mid is a valid whole-number index for accessing scores. Checking the middle element cuts the remaining search space in half on every iteration.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "mid"
+   ],
+   "keywords": [
+    [
+     "middle",
+     "midpoint",
+     "mid",
+     "halfway"
+    ],
+    [
+     "floor division",
+     "integer division",
+     "//",
+     "whole number"
+    ]
+   ],
+   "misconceptions": [
+    "I can use regular division / here because Python automatically converts it for list indexing."
+   ],
+   "cloze": "Line 4 computes the ____ index ____ between low and high using ____.",
+   "links": [
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Return matching index",
+   "statement": "If scores[mid] equals target_score, the function immediately returns mid as the found position.",
+   "why": "Returning right away stops unnecessary iterations once the target is found. Returning mid gives the position in the list rather than the score itself.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "target_score",
+    "mid"
+   ],
+   "keywords": [
+    [
+     "equals",
+     "matches",
+     "=="
+    ],
+    [
+     "returns mid",
+     "index",
+     "position"
+    ],
+    [
+     "stops",
+     "immediately",
+     "right away",
+     "exits"
+    ]
+   ],
+   "misconceptions": [
+    "I should return scores[mid] when the target is found."
+   ],
+   "cloze": "If scores[mid] equals ____, the function ____ ____ as the found position.",
+   "links": [
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Adjust bounds descending",
+   "statement": "Because scores is sorted from highest to lowest, when scores[mid] is greater than target_score we move low to mid + 1, and otherwise we move high to mid - 1.",
+   "why": "In descending order, smaller values lie to the right at higher indices and larger values lie to the left at lower indices. Adding or subtracting 1 excludes mid, which was already checked, preventing an infinite loop.",
+   "section": "s2",
+   "lines": [
+    7,
+    10
+   ],
+   "terms": [
+    "highest to lowest",
+    "mid + 1",
+    "mid - 1"
+   ],
+   "keywords": [
+    [
+     "highest to lowest",
+     "descending",
+     "largest first",
+     "reverse"
+    ],
+    [
+     "right",
+     "higher indices",
+     "low = mid + 1",
+     "mid + 1"
+    ],
+    [
+     "left",
+     "lower indices",
+     "high = mid - 1",
+     "mid - 1"
+    ]
+   ],
+   "misconceptions": [
+    "When scores[mid] is greater than target_score, I should move high to mid - 1 just like in standard binary search."
+   ],
+   "cloze": "Because scores is sorted from ____, when scores[mid] is greater than target_score we move low to ____, and otherwise we move high to ____.",
+   "links": [
+    "p3",
+    "p4"
+   ],
+   "case": {
+    "ask": "What does your program return if you call find_score([980, 850, 720, 610, 490], 610)?",
+    "call": "print(find_score([980, 850, 720, 610, 490], 610))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p6",
+   "name": "Not-found fallback",
+   "statement": "When the while loop ends without finding target_score, line 11 returns -1 to signal that the score is absent.",
+   "why": "The loop only terminates when low exceeds high, which means the search space is empty and target_score cannot be in scores. Without this line, the function would implicitly return None instead of -1.",
+   "section": "s2",
+   "lines": [
+    11,
+    11
+   ],
+   "terms": [
+    "-1"
+   ],
+   "keywords": [
+    [
+     "loop ends",
+     "low > high",
+     "not found",
+     "empty"
+    ],
+    [
+     "returns -1",
+     "-1"
+    ],
+    [
+     "absent",
+     "not in list",
+     "missing",
+     "instead of none"
+    ]
+   ],
+   "misconceptions": [
+    "If the target is not in the list, the loop will return -1 on its own inside the else branch."
+   ],
+   "cloze": "When the ____ without finding target_score, line 11 returns ____ to signal that the score is ____.",
+   "links": [
+    "p2",
+    "p5"
+   ],
+   "case": {
+    "ask": "What does your program return if you call find_score([980, 850, 720], 700)?",
+    "call": "print(find_score([980, 850, 720], 700))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def find_score(scores, target_score):",
+ "tests": [
+  {
+   "name": "score found in list",
+   "call": "print(find_score([980, 850, 720, 610, 490], 610))",
+   "stdin": "",
+   "expect": "3"
+  },
+  {
+   "name": "empty scores list",
+   "call": "print(find_score([], 500))",
+   "stdin": "",
+   "expect": "-1"
+  },
+  {
+   "name": "target score not found",
+   "call": "print(find_score([980, 850, 720, 610, 490], 700))",
+   "stdin": "",
+   "expect": "-1"
+  },
+  {
+   "name": "large descending list",
+   "call": "print(find_score(list(range(10000, 0, -10)), 2500))",
+   "stdin": "",
+   "expect": "750"
+  }
+ ],
+ "twin_of": "samples/08-binary-search",
+ "order": 3
+}

@@ -1,0 +1,1 @@
+More help. Take the failing input and do the first step by hand with its real values, out loud. Then name the next step in a few words and ask them to add it to the plan as a sentence. At most 60 words.

@@ -1,0 +1,165 @@
+[
+ {
+  "name": "keeps what append gives",
+  "lesson": "fresh/01-dot-stairs",
+  "code": "def stairs(n):\n    rows = []\n    for step in range(1, n + 1):\n        dots = \".\" * (n - step)\n        rows = rows.append(dots + \"#\" * step)\n    return \"\\n\".join(rows)",
+  "lines": [
+   5
+  ],
+  "repair": "append changes the list itself and gives back None: take the 'rows =' away"
+ },
+ {
+  "name": "counts rows, not columns",
+  "lesson": "fresh/03-column-totals",
+  "code": "def column_totals(table):\n    totals = [0] * len(table)\n    for row in table:\n        for place in range(len(row)):\n            totals[place] += row[place]\n    return totals",
+  "lines": [
+   2
+  ],
+  "repair": "one zero for each column: the length of the first row, table[0]"
+ },
+ {
+  "name": "begins one too early",
+  "lesson": "fresh/04-always-climbing",
+  "code": "def is_climbing(heights):\n    for i in range(len(heights)):\n        if heights[i] <= heights[i - 1]:\n            return False\n    return True",
+  "lines": [
+   2
+  ],
+  "repair": "start the range at 1, because the first number has none before it"
+ },
+ {
+  "name": "always looks at the first",
+  "lesson": "fresh/04-always-climbing",
+  "code": "def is_climbing(heights):\n    for i in range(1, len(heights)):\n        if heights[i] <= heights[0]:\n            return False\n    return True",
+  "lines": [
+   3
+  ],
+  "repair": "compare with the number just before, at i - 1, not with the first one"
+ },
+ {
+  "name": "a remainder of one",
+  "lesson": "03-fizzbuzz",
+  "code": "def fizzbuzz(n):\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            print(\"FizzBuzz\")\n        elif i % 3 == 1:\n            print(\"Fizz\")\n        elif i % 5 == 0:\n            print(\"Buzz\")\n        else:\n            print(i)",
+  "lines": [
+   5
+  ],
+  "repair": "compare the remainder with 0, not with 1"
+ },
+ {
+  "name": "the whole word as the key",
+  "lesson": "unseen/07-word-shelves",
+  "code": "def shelves(words):\n    groups = {}\n    for word in words:\n        first = word\n        if first not in groups:\n            groups[first] = []\n        groups[first].append(word)\n    return groups",
+  "lines": [
+   4
+  ],
+  "repair": "take only the first letter, word[0]"
+ },
+ {
+  "name": "adds the number, not one",
+  "lesson": "unseen/08-pairs-that-fit",
+  "code": "def count_pairs(nums, target):\n    count = 0\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                count += nums[i]\n    return count",
+  "lines": [
+   6
+  ],
+  "repair": "add 1 for each pair, not the number"
+ },
+ {
+  "name": "works for one value only",
+  "lesson": "unseen/01-hours-and-minutes",
+  "code": "def clock(minutes):\n    minutes = 135\n    hours = minutes // 60\n    left = minutes % 60\n    return f\"{hours} h {left} min\"",
+  "lines": [
+   2
+  ],
+  "repair": "take the line away that sets minutes to 135"
+ },
+ {
+  "name": "a number joined to text",
+  "lesson": "unseen/11-squeeze",
+  "code": "def squeeze(text):\n    result = \"\"\n    count = 0\n    for i in range(len(text)):\n        count += 1\n        if i == len(text) - 1 or text[i] != text[i + 1]:\n            result += text[i] + count\n            count = 0\n    return result",
+  "lines": [
+   7
+  ],
+  "repair": "turn count into text with str()"
+ },
+ {
+  "name": "the test the wrong way round",
+  "lesson": "unseen/10-lists-in-lists",
+  "code": "def deep_sum(items):\n    total = 0\n    for item in items:\n        if isinstance(item, int):\n            total += deep_sum(item)\n        else:\n            total += item\n    return total",
+  "lines": [
+   4
+  ],
+  "repair": "ask whether the item is a list, not a number"
+ },
+ {
+  "name": "moves the wrong way",
+  "lesson": "unseen/09-secret-shift",
+  "code": "def shift(text, key):\n    alphabet = \"abcdefghijklmnopqrstuvwxyz\"\n    result = \"\"\n    for sign in text:\n        if sign in alphabet:\n            place = (alphabet.index(sign) - key) % 26\n            result += alphabet[place]\n        else:\n            result += sign\n    return result",
+  "lines": [
+   6
+  ],
+  "repair": "plus key in place of minus key"
+ },
+ {
+  "name": "notes it before it looks",
+  "lesson": "unseen/06-first-repeat",
+  "code": "def first_repeat(items):\n    seen = set()\n    for item in items:\n        seen.add(item)\n        if item in seen:\n            return item\n    return \"no repeat\"",
+  "lines": [
+   4,
+   5
+  ],
+  "repair": "look first whether the item is in seen, and only then add it: the add goes below the if"
+ },
+ {
+  "name": "one step instead of a whole team",
+  "lesson": "fresh/05-split-into-teams",
+  "code": "def teams(names, size):\n    result = []\n    for start in range(0, len(names)):\n        end = start + size\n        if end <= len(names):\n            result.append(names[start:end])\n    return result",
+  "lines": [
+   3
+  ],
+  "repair": "go on by size each time: a third value, size, in range"
+ },
+ {
+  "name": "compares a letter with itself",
+  "lesson": "07-palindrome",
+  "code": "def is_palindrome(text):\n    letters = text.replace(\" \", \"\").lower()\n    left, right = 0, len(letters) - 1\n    while left < right:\n        if letters[left] != letters[left]:\n            return False\n        left += 1\n        right -= 1\n    return True",
+  "lines": [
+   5
+  ],
+  "repair": "compare with the letter at right"
+ },
+ {
+  "name": "gives the number, not the place",
+  "lesson": "08-binary-search",
+  "code": "def find(nums, target):\n    low, high = 0, len(nums) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if nums[mid] == target:\n            return target\n        if nums[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1",
+  "lines": [
+   6
+  ],
+  "repair": "give back mid, the place, not target"
+ },
+ {
+  "name": "times in place of plus",
+  "lesson": "09-grid-paths",
+  "code": "def paths(rows, cols):\n    if rows == 1 or cols == 1:\n        return 1\n    return paths(rows - 1, cols) * paths(rows, cols - 1)",
+  "lines": [
+   4
+  ],
+  "repair": "add the two results in place of multiplying them"
+ },
+ {
+  "name": "a letter forgotten",
+  "lesson": "02-count-vowels",
+  "code": "def count_vowels(text):\n    count = 0\n    for letter in text.lower():\n        if letter in \"aeiu\":\n            count += 1\n    return count",
+  "lines": [
+   4
+  ],
+  "repair": "the letter o is missing in the text of vowels"
+ },
+ {
+  "name": "calls it too soon",
+  "lesson": "10-counter",
+  "code": "def make_counter():\n    count = 0\n    def next_number():\n        nonlocal count\n        count += 1\n        return count\n    return next_number()",
+  "lines": [
+   7
+  ],
+  "repair": "give the function itself back, without the brackets"
+ }
+]

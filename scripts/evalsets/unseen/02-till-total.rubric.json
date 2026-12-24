@@ -1,0 +1,224 @@
+{
+ "lesson": "02-till-total",
+ "title": "Till total",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Start at zero",
+   "statement": "The total starts at 0 before any price is typed.",
+   "why": "Without a starting value there would be nothing to add the first price to, and typing done first could not give 0.",
+   "section": "s2",
+   "lines": [
+    1,
+    1
+   ],
+   "terms": [
+    "total"
+   ],
+   "keywords": [
+    [
+     "total",
+     "sum"
+    ],
+    [
+     "0",
+     "zero",
+     "starting value"
+    ]
+   ],
+   "misconceptions": [
+    "The total can be created inside the loop when the first price comes."
+   ],
+   "cloze": "The ____ starts at 0 before any price is typed.",
+   "links": [],
+   "case": {
+    "ask": "What does your program print if done is typed straight away?",
+    "call": "",
+    "stdin": "done\n"
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Repeat until done",
+   "statement": "The while loop keeps going as long as the typed text is not done.",
+   "why": "Nobody knows in advance how many prices there will be, so the loop has to stop on a word and not after a count.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "while",
+    "done"
+   ],
+   "keywords": [
+    [
+     "while",
+     "loop",
+     "repeat"
+    ],
+    [
+     "done",
+     "stop"
+    ]
+   ],
+   "misconceptions": [
+    "A loop has to know how many prices will come before it starts."
+   ],
+   "cloze": "The ____ loop keeps going as long as the typed text is not ____.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Turn text into a number",
+   "statement": "int turns the typed text into a whole number before it is added to the total.",
+   "why": "input always gives text, and adding text to a number stops the program with an error.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "int",
+    "number"
+   ],
+   "keywords": [
+    [
+     "int",
+     "turns",
+     "convert"
+    ],
+    [
+     "number",
+     "whole number"
+    ],
+    [
+     "text",
+     "string"
+    ]
+   ],
+   "misconceptions": [
+    "input gives a number when the person types digits."
+   ],
+   "cloze": "____ turns the typed text into a whole ____ before it is added to the total.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Ask again inside the loop",
+   "statement": "The last line of the loop asks for the next price, so the loop has a new text to check.",
+   "why": "Without asking again the typed text would never change and the same price would be added forever.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "price"
+   ],
+   "keywords": [
+    [
+     "asks",
+     "ask again",
+     "next price",
+     "input"
+    ],
+    [
+     "loop"
+    ],
+    [
+     "new",
+     "change",
+     "forever"
+    ]
+   ],
+   "misconceptions": [
+    "The first input line runs again by itself each time the loop repeats."
+   ],
+   "cloze": "The last line of the loop asks for the next ____, so the loop has a new text to check.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your program print if the user types 5, then 5, then done?",
+    "call": "",
+    "stdin": "5\n5\ndone\n"
+   }
+  }
+ ],
+ "starter": "",
+ "tests": [
+  {
+   "name": "three prices",
+   "call": "",
+   "stdin": "4\n10\n6\ndone\n",
+   "expect": "Price: Price: Price: Price: Total: 20"
+  },
+  {
+   "name": "done straight away",
+   "call": "",
+   "stdin": "done\n",
+   "expect": "Price: Total: 0"
+  },
+  {
+   "name": "one price",
+   "call": "",
+   "stdin": "7\ndone\n",
+   "expect": "Price: Price: Total: 7"
+  },
+  {
+   "name": "many prices",
+   "call": "",
+   "stdin": "1\n2\n3\n4\n5\n100\ndone\n",
+   "expect": "Price: Price: Price: Price: Price: Price: Price: Total: 115"
+  }
+ ],
+ "example": {
+  "problem": "Write sips(cup), which returns how many sips of 30 ml it takes until the cup holds less than 30 ml. sips(100) is 3.",
+  "code": "def sips(cup):\n    count = 0\n    while cup >= 30:\n        cup -= 30\n        count += 1\n    return count",
+  "steps": [
+   {
+    "label": "Start the count",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Repeat while it lasts",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Change what is checked",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Count the round",
+    "lines": [
+     5,
+     5
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     6,
+     6
+    ]
+   }
+  ],
+  "call": "print(sips(100))",
+  "output": "3"
+ }
+}

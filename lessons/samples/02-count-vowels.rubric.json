@@ -1,0 +1,281 @@
+{
+ "lesson": "02-count-vowels",
+ "title": "Count the vowels",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize vowel counter",
+   "statement": "Setting count to zero before the loop creates a starting total for the vowels.",
+   "why": "Without initializing count to zero, trying to add one inside the loop would raise a NameError because the variable does not exist yet.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "zero",
+    "starting total"
+   ],
+   "keywords": [
+    [
+     "count",
+     "counter",
+     "variable"
+    ],
+    [
+     "zero",
+     "0",
+     "starting",
+     "initialize"
+    ],
+    [
+     "before loop",
+     "nameerror",
+     "exist"
+    ]
+   ],
+   "misconceptions": [
+    "I can skip setting count to zero because Python automatically starts new variables at zero."
+   ],
+   "cloze": "Setting count to ____ before the loop creates a ____ for the vowels.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Loop over lowercase letters",
+   "statement": "The loop converts the text to lowercase and iterates through one character at a time.",
+   "why": "Calling lower ensures uppercase vowels like A or E are matched without having to check both uppercase and lowercase letters.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "lowercase",
+    "iterates",
+    "character"
+   ],
+   "keywords": [
+    [
+     "lower",
+     "lowercase"
+    ],
+    [
+     "loop",
+     "iterate",
+     "each character",
+     "each letter"
+    ],
+    [
+     "uppercase",
+     "capital",
+     "either case"
+    ]
+   ],
+   "misconceptions": [
+    "Calling text.lower() permanently changes the original text string passed into the function."
+   ],
+   "cloze": "The loop converts the text to ____ and ____ through one ____ at a time.",
+   "links": [],
+   "case": {
+    "ask": "What does your function return if you pass in \"APPLE\"?",
+    "call": "print(count_vowels(\"APPLE\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Check for vowel membership",
+   "statement": "The condition checks whether the current character is inside the string of five vowels.",
+   "why": "Without this membership check, every character including consonants, spaces, and punctuation would be counted.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "condition",
+    "membership"
+   ],
+   "keywords": [
+    [
+     "if",
+     "condition",
+     "check"
+    ],
+    [
+     "in",
+     "aeiou",
+     "vowels"
+    ],
+    [
+     "consonants",
+     "ignore",
+     "only vowels"
+    ]
+   ],
+   "misconceptions": [
+    "The in operator checks whether the whole text equals aeiou instead of checking a single letter."
+   ],
+   "cloze": "The ____ checks whether the current character is inside the string of five vowels.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return if you pass in \"rhythm!\"?",
+    "call": "print(count_vowels(\"rhythm!\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Increment the vowel count",
+   "statement": "Adding one to count updates the running total each time a vowel is found.",
+   "why": "Using assignment instead of += 1 would reset count to one on every vowel instead of accumulating the total.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "running total",
+    "accumulating"
+   ],
+   "keywords": [
+    [
+     "add 1",
+     "increment",
+     "+= 1"
+    ],
+    [
+     "running total",
+     "accumulate",
+     "each vowel"
+    ]
+   ],
+   "misconceptions": [
+    "Writing count = 1 instead of count += 1 would still count all the vowels."
+   ],
+   "cloze": "Adding one to count updates the ____ each time a vowel is found.",
+   "links": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Return the final count",
+   "statement": "Returning count after the loop finishes sends the total number of vowels back to the caller.",
+   "why": "If return were inside the loop, the function would exit on the first character; if omitted, it would return None.",
+   "section": "s2",
+   "lines": [
+    6,
+    6
+   ],
+   "terms": [
+    "returning",
+    "after the loop",
+    "caller"
+   ],
+   "keywords": [
+    [
+     "return",
+     "send back"
+    ],
+    [
+     "after loop",
+     "loop finishes",
+     "outside loop"
+    ],
+    [
+     "none",
+     "exit early",
+     "first character"
+    ]
+   ],
+   "misconceptions": [
+    "I can put return count inside the loop so it returns the updated count after each vowel."
+   ],
+   "cloze": "____ count ____ finishes sends the total number of vowels back to the ____.",
+   "links": [
+    "p1",
+    "p4"
+   ],
+   "case": {
+    "ask": "What does your function return if you pass in an empty string \"\"?",
+    "call": "print(count_vowels(\"\"))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def count_vowels(text):",
+ "tests": [
+  {
+   "name": "ordinary mixed case string",
+   "call": "print(count_vowels(\"Hello World\"))",
+   "stdin": "",
+   "expect": "3"
+  },
+  {
+   "name": "empty string",
+   "call": "print(count_vowels(\"\"))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "string with no vowels",
+   "call": "print(count_vowels(\"bcdfg\"))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "longer sentence",
+   "call": "print(count_vowels(\"The Quick Brown Fox Jumps Over The Lazy Dog\"))",
+   "stdin": "",
+   "expect": "11"
+  }
+ ],
+ "example": {
+  "problem": "Write count_passing(grades), which takes a string of single-letter grades and returns how many of them are passing grades (a, b, or c, in either case).",
+  "code": "def count_passing(grades):\n    total = 0\n    for grade in grades.lower():\n        if grade in \"abc\":\n            total += 1\n    return total",
+  "steps": [
+   {
+    "label": "Start the running count",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Loop over lowercase characters",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Check for a match",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Add one to count",
+    "lines": [
+     5,
+     5
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     6,
+     6
+    ]
+   }
+  ],
+  "call": "print(count_passing(\"AbFcD\"))",
+  "output": "3"
+ }
+}

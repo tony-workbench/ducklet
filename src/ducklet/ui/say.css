@@ -1,0 +1,110 @@
+/* Answering the friend: the box, Send, hold to talk, and what waits to be sent. */
+
+.say {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--xs);
+}
+.say:has(.mic:not([hidden])) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+textarea.say-box {
+  /* ad-hoc: seven lines, then it scrolls (autoGrow in dom.js) */
+  min-height: var(--btn-md-h);
+  max-height: 168px;
+  resize: none;
+}
+.say-next {
+  overflow: hidden;
+  color: var(--ink-2);
+  font: var(--body-sm-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* there all the time, so that a screen reader says what comes in; empty it takes no room, not even a gap */
+.say-next:empty {
+  position: absolute;
+}
+.talk {
+  display: grid;
+  gap: var(--xs);
+}
+.mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sm);
+  height: var(--btn-md-h);
+  padding: 0 var(--md);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.mic:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.mic-icon {
+  /* ad-hoc: the head of the microphone */
+  position: relative;
+  width: 8px;
+  height: 12px;
+  margin: 0 var(--xxs) var(--xxs);
+  border-radius: var(--r-badge);
+  background: currentColor;
+}
+.mic-icon::after {
+  /* ad-hoc: the holder around the head of the microphone */
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 5px;
+  width: 12px;
+  height: 9px;
+  border: var(--stroke) solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  translate: 2px 0;
+  scale: 1.33 1;
+}
+.mic-label {
+  font: var(--btn-sm-font);
+  white-space: nowrap;
+}
+.mic.recording {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: var(--on-light);
+}
+.mic.recording .mic-icon {
+  /* ad-hoc: as slow as a breath */
+  animation: listening 1s ease-in-out infinite alternate;
+}
+.mic.working {
+  opacity: 0.7; /* ad-hoc: at work, still readable */
+}
+.mic:disabled {
+  opacity: var(--btn-disabled);
+  cursor: not-allowed;
+}
+@keyframes listening {
+  to {
+    opacity: 0.35;
+  }
+}
+@media (pointer: coarse) {
+  textarea.say-box,
+  .mic {
+    min-height: var(--touch);
+  }
+}
+@media (max-width: 340px) {
+  /* room for the few words in the box beside the friend */
+  .talk textarea.say-box {
+    padding-inline: var(--xs);
+  }
+}

@@ -1,0 +1,364 @@
+/* Plan: the learner's words, and the stage where the friend acts them out. */
+
+.code-work.plan {
+  grid-template: 'plan side' auto 'stage side' 1fr / minmax(0, 1fr) var(--friend-w);
+  gap: var(--md) var(--lg);
+}
+.plan-panel {
+  grid-area: plan;
+  display: grid;
+  gap: var(--md);
+  min-width: 0;
+  padding: var(--md) var(--lg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+}
+.plan-panel .problem-mini {
+  background: var(--surface-2);
+}
+.plan-form,
+.script-slot {
+  display: grid;
+  gap: var(--sm);
+}
+.script-slot {
+  justify-items: start;
+}
+.plan-form .actions,
+.script-slot .actions {
+  margin: 0;
+}
+textarea.plan-box {
+  /* ad-hoc: six lines to write in */
+  min-height: 176px;
+  padding: var(--md);
+  background: var(--surface-2);
+  font: var(--body-lg);
+}
+
+/* one sentence a line; the words that made the run go wrong are marked */
+.script,
+.plan-lines {
+  display: grid;
+  width: 100%;
+  counter-reset: line;
+}
+.script li,
+.plan-lines li {
+  /* ad-hoc: room for two digits */
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--xxs) var(--xs);
+  padding: var(--xs) 0;
+  counter-increment: line;
+}
+.script li::before,
+.plan-lines li::before {
+  content: counter(line);
+  grid-area: 1 / 1;
+  color: var(--edge);
+  font: var(--code-sm);
+  text-align: right;
+}
+.script li {
+  color: var(--ink-2);
+  font: var(--body-lg);
+}
+.script .blamed {
+  color: var(--ink);
+}
+.script .blamed::before {
+  color: var(--bad);
+}
+.script mark {
+  /* ad-hoc: under the tails of the letters */
+  padding: 0 var(--xxs);
+  border-radius: var(--r-badge);
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+  text-decoration: underline var(--r-xs) var(--bad);
+  text-underline-offset: 3px;
+}
+
+/* the stage */
+.stage-panel {
+  grid-area: stage;
+  display: grid;
+  gap: var(--md);
+  min-width: 0;
+}
+.stage-panel:not(:has(.stage, .card-help)),
+.help-cards:empty {
+  display: none;
+}
+.stage {
+  display: grid;
+  gap: var(--md);
+}
+.stage.empty {
+  /* ad-hoc: the stage keeps its place while the friend thinks */
+  place-items: center;
+  min-height: 300px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-xl);
+}
+.stage.empty .think {
+  flex-direction: column;
+}
+.think-words {
+  color: var(--ink-2);
+  font: var(--h4);
+}
+.stage-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sm);
+}
+.stage-call code {
+  padding: var(--xxs) var(--sm);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font: var(--code-md);
+}
+.stage-tally {
+  display: flex;
+  gap: var(--xxs);
+}
+.stage-tally .dot {
+  width: var(--dot-lg);
+  height: var(--dot-lg);
+  border-radius: var(--r-full);
+  background: var(--bad);
+}
+.stage-tally .dot.pass {
+  background: var(--good);
+}
+.lane {
+  display: grid;
+  gap: var(--sm);
+  padding: var(--sm) var(--md) var(--md);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.lane-label {
+  font: var(--h5);
+}
+.lane.yours .lane-label {
+  color: var(--warn);
+}
+.lane.real .lane-label {
+  color: var(--good-ink);
+}
+.lane-row {
+  /* ad-hoc: the names of variables, eight letters */
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sm);
+}
+.lane-row:has(.bead-tag) {
+  padding-bottom: var(--xl);
+}
+.lane-name {
+  /* ad-hoc: as tall as a bead */
+  justify-self: end;
+  color: var(--ink-3);
+  font: var(--code-sm);
+  line-height: 28px;
+}
+.beads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--xs) var(--xxs);
+}
+.bead {
+  /* ad-hoc: a longer value is cut and shows whole in its hint */
+  position: relative;
+  max-width: 16em;
+}
+.bead-v {
+  /* ad-hoc: a single digit is still a bead */
+  display: block;
+  overflow: hidden;
+  min-width: 34px;
+  padding: var(--strip) var(--sm);
+  border-radius: var(--r-pill);
+  color: var(--on-light);
+  font: var(--code-sm);
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lane.yours .bead-v {
+  background: var(--warn);
+}
+.lane.real .bead-v {
+  background: var(--good-ink);
+}
+.lane.yours .off ~ .bead .bead-v {
+  opacity: 0.4; /* ad-hoc: after the runs part, the rest steps back */
+}
+.lane .bead.more .bead-v {
+  min-width: 0;
+  background: none;
+  color: var(--ink-3);
+}
+.lane .bead.off .bead-v {
+  outline: var(--strip) solid var(--bad-line);
+  outline-offset: 2px;
+  background: var(--bad);
+}
+.bead.on .bead-v {
+  outline: var(--strip) solid var(--good-line);
+}
+.bead-tag {
+  /* ad-hoc: about two lines */
+  position: absolute;
+  top: calc(100% + var(--xs));
+  left: 50%;
+  width: max-content;
+  max-width: min(22em, 100vw - 2 * var(--md));
+  padding: var(--xxs) var(--xs);
+  border-radius: var(--r-badge);
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+  font: var(--caption-strong);
+  text-align: center;
+  translate: -50% 0;
+  /* parts.js brings it into the window from beyond the left edge; WebKit never forgets a page that was once too wide */
+  margin-inline: var(--nudge, -100vw) calc(-1 * var(--nudge, -100vw));
+}
+.bead.pop {
+  /* ad-hoc: the bead lands with a small bounce */
+  animation: bead-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+@keyframes bead-in {
+  /* ad-hoc: from just under its place */
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+}
+.stage-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--xs) var(--xl);
+}
+.res {
+  display: grid;
+}
+.res-label {
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.res-v {
+  font: var(--code-lg);
+  overflow-wrap: anywhere;
+}
+.res.yours .res-v {
+  color: var(--bad);
+}
+.res.real .res-v,
+.stage-result.same .res.yours .res-v {
+  color: var(--good-ink);
+}
+
+/* the friend's cards: a reminder, an example on another problem */
+.help-cards {
+  display: grid;
+  gap: var(--sm);
+}
+.card-help {
+  padding: var(--md);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.card-help .hint-title {
+  margin-bottom: var(--xs);
+  color: var(--ink);
+  font: var(--h5);
+}
+.example-problem {
+  margin-bottom: var(--sm);
+  color: var(--ink-2);
+}
+.example-steps li {
+  /* ad-hoc: the name of a step */
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--xxs) var(--sm);
+  padding: var(--xs) 0;
+  border-top: 1px solid var(--line);
+}
+.step-label {
+  font: var(--body-md-medium);
+}
+.step-code {
+  font: var(--code-sm);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.example-run {
+  margin-top: var(--sm);
+  color: var(--ink-2);
+}
+@media (min-width: 1101px) {
+  /* nothing on the stage yet: the box to write in takes the room */
+  .code-work.plan:not(:has(.stage, .card-help)) {
+    grid-template: 'plan side' 1fr / minmax(0, 1fr) var(--friend-w);
+  }
+  .code-work.plan:not(:has(.stage, .card-help)) .plan-panel {
+    align-self: stretch;
+    grid-template-rows: auto auto 1fr;
+  }
+  .code-work.plan:not(:has(.stage, .card-help)) .plan-form {
+    grid-template-rows: 1fr auto;
+  }
+}
+@media (max-width: 820px) {
+  .code-work.plan {
+    grid-template: 'side' auto 'plan' auto 'stage' auto / minmax(0, 1fr);
+  }
+  /* rows that wrap, as in Write (write.css), so that the box to answer in stays at the foot of the window: what the friend
+     says of the run stands under the plan it is about, and over it when help came as a card */
+  .code-work.plan:has(.stage:not(.empty)) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--md) var(--sm);
+  }
+  .code-work.plan:has(.stage:not(.empty)) > .panel {
+    width: 100%;
+  }
+  .code-work.plan:has(.stage:not(.empty)) > .plan-panel {
+    order: 1;
+  }
+  .code-work.plan:has(.stage:not(.empty)):has(.card-help) > .plan-panel {
+    order: 4;
+  }
+  .plan-panel {
+    padding: var(--md);
+    border-radius: var(--r-bubble);
+  }
+  .stage.empty {
+    /* ad-hoc: half as tall on a phone */
+    min-height: 160px;
+  }
+  .lane.yours .off ~ .bead:not(.more) {
+    display: none;
+  }
+  .lane-row {
+    /* ad-hoc: six letters on a phone */
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .example-steps li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

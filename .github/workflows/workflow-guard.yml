@@ -1,0 +1,51 @@
+# A pull request that changes what runs in CI is stopped until the owner has looked at it: it needs the label
+# ci:reviewed, set by the owner of the repository after the last push. A push takes the label away, and so does
+# reopening: a push to a closed pull request is not told to anyone. It reads the pull request through the API and never
+# checks out its code.
+name: workflow guard
+
+on:
+  pull_request_target:  # zizmor: ignore[dangerous-triggers] the workflow of main runs, no code of the pull request does
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions: {}
+
+concurrency:  # by action too: a waiting run is dropped for a newer one, and the one of a push must take the label away
+  group: workflow-guard-${{ github.event.pull_request.number }}-${{ github.event.action }}
+
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write  # to take the label away
+      issues: read
+    steps:
+      - name: Changes under .github need the owner's label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          PR: ${{ github.event.pull_request.number }}
+          PUSHED: ${{ github.event.action == 'synchronize' || github.event.action == 'reopened' }}
+        run: |
+          set -euo pipefail
+          labelled="$(gh api "repos/$REPO/issues/$PR/labels" --jq 'any(.[]; .name == "ci:reviewed")')"
+          if [ "$PUSHED" = true ] && [ "$labelled" = true ]; then
+            gh api "repos/$REPO/issues/$PR/labels/ci:reviewed" -X DELETE --silent
+            labelled=false
+          fi
+          touched="$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)')"
+          if ! grep -qE '^(\.github/(workflows|actions)/|\.githooks/|verify\.sh$)' <<<"$touched"; then
+            echo "Nothing that runs in CI is changed."
+            exit 0
+          fi
+          by="$(gh api --paginate "repos/$REPO/issues/$PR/events" \
+            --jq '.[] | select(.event == "labeled" and .label.name == "ci:reviewed") | .actor.login' | tail -n 1)"
+          if [ "$labelled" = true ] && [ "$by" = "$OWNER" ]; then
+            echo "The owner has reviewed the change."
+            exit 0
+          fi
+          echo "::error::This changes what runs in CI. The owner reviews it and then sets the label ci:reviewed again."
+          exit 1

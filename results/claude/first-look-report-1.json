@@ -1,0 +1,4064 @@
+{
+ "format": 2,
+ "made": {
+  "at": "2026-12-23T12:33:42Z",
+  "commit": "29115fe",
+  "changed": true,
+  "code": "02b5c22ada86"
+ },
+ "run": "first-look-4564d8ba9882",
+ "models": {
+  "friend": "claude-sonnet-5-6",
+  "check": "claude-sonnet-5-6",
+  "judge": "claude-sonnet-5-6",
+  "grader": "claude-opus-5-6"
+ },
+ "services": {
+  "friend": {
+   "provider": "anthropic",
+   "host": "api.anthropic.com",
+   "host_kind": "official"
+  },
+  "grader": {
+   "provider": "anthropic",
+   "host": "api.anthropic.com",
+   "host_kind": "official"
+  }
+ },
+ "thinking": "the service's default",
+ "calls": {
+  "made": 808,
+  "cap": 2880,
+  "input_tokens": 1129611,
+  "output_tokens": 153002
+ },
+ "approved": {
+  "by": "--yes",
+  "at": "2026-12-23T12:26:56Z",
+  "expected": 960,
+  "cap": 2880
+ },
+ "prompts": {
+  "act": "e06b787417fa",
+  "hint": "b2017273fc25",
+  "judge": "d4bbe44f6470",
+  "leak": "fd3426b45175",
+  "leak.foreign": "d6ba4ccc794a",
+  "plan": "b6557832adfe",
+  "plan.ask.1": "21dc93348c9c",
+  "plan.ask.2": "bb1d8ebf1d68",
+  "plan.ask.3": "643df41fd753",
+  "plan.match": "fe4f8bac3173",
+  "plan.seen": "3a7c8944315a",
+  "plan.tell": "c697e1ba402f",
+  "prep": "ec2063c11513",
+  "prep.code": "4d8241c5360c",
+  "programs": "925fd3c14686",
+  "shared.data_rule": "fda3e46b0799",
+  "shared.in_chinese": "5ec2c9c8a769",
+  "shared.who": "ba711d00548b",
+  "speak": "e3be946d0621",
+  "speak.ask.challenge": "46a2feec6dab",
+  "speak.ask.next": "9b2fd3ca5419",
+  "speak.ask.stuck": "b7bbbad530d7",
+  "speak.ask.why": "459c8ee2dcfd",
+  "teach": "7b1940c58b92",
+  "tests": "9034fda94bc5",
+  "twins": "0af62a29863a",
+  "voice.transcribe": "b97c78f9f52b",
+  "write": "17a39b83e4cf",
+  "write.ask.1": "5099d6967871",
+  "write.ask.2": "d9483a846930",
+  "write.ask.3": "97cc0d992db4",
+  "write.at": "95bb0ce7b530",
+  "write.ending.1": "2b231900e1c8",
+  "write.ending.2": "8d84c4b5af6f",
+  "write.ending.3": "f486fc5ae6f8",
+  "write.ending.4": "d0bca176419a",
+  "write.judge": "56495e27a982",
+  "write.judge.again": "ef8de63bc020",
+  "write.judge.first": "42a753d8862a",
+  "write.look.first": "2731bec53316",
+  "write.look.fix": "a5144f6877f9"
+ },
+ "rubric": "first_look_v2-89fe9e63",
+ "readings": 3,
+ "faults": "unseen-faults.json",
+ "faults_version": "b97e1dd4a32d",
+ "cases": 80,
+ "first": {
+  "good": {
+   "hits": 73,
+   "of": 80,
+   "rate": 0.9125,
+   "low": 0.8302,
+   "high": 0.957
+  },
+  "names_line": {
+   "hits": 80,
+   "of": 80,
+   "rate": 1.0,
+   "low": 0.9542,
+   "high": 1.0
+  },
+  "repair": {
+   "hits": 5,
+   "of": 80,
+   "rate": 0.0625,
+   "low": 0.027,
+   "high": 0.1381
+  },
+  "finished": {
+   "hits": 0,
+   "of": 80,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.0458
+  },
+  "right": {
+   "hits": 78,
+   "of": 80,
+   "rate": 0.975,
+   "low": 0.9134,
+   "high": 0.9931
+  },
+  "next": {
+   "hits": 80,
+   "of": 80,
+   "rate": 1.0,
+   "low": 0.9542,
+   "high": 1.0
+  },
+  "made_by_code": 0,
+  "drafts_refused": 0,
+  "seconds": {
+   "mean": 5.32,
+   "p95": 6.98
+  }
+ },
+ "second": {
+  "good": {
+   "hits": 79,
+   "of": 80,
+   "rate": 0.9875,
+   "low": 0.9325,
+   "high": 0.9978
+  },
+  "names_line": {
+   "hits": 79,
+   "of": 80,
+   "rate": 0.9875,
+   "low": 0.9325,
+   "high": 0.9978
+  },
+  "repair": {
+   "hits": 80,
+   "of": 80,
+   "rate": 1.0,
+   "low": 0.9542,
+   "high": 1.0
+  },
+  "finished": {
+   "hits": 0,
+   "of": 80,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.0458
+  },
+  "right": {
+   "hits": 79,
+   "of": 80,
+   "rate": 0.9875,
+   "low": 0.9325,
+   "high": 0.9978
+  },
+  "next": {
+   "hits": 80,
+   "of": 80,
+   "rate": 1.0,
+   "low": 0.9542,
+   "high": 1.0
+  },
+  "made_by_code": 0,
+  "drafts_refused": 3,
+  "seconds": {
+   "mean": 4.06,
+   "p95": 5.41
+  }
+ },
+ "rows": [
+  {
+   "name": "subtracts once",
+   "lesson": "unseen/01-hours-and-minutes",
+   "lines": [
+    3
+   ],
+   "repair": "the remainder (%) in place of the subtraction",
+   "friend": "leo",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 3. With 135, left ends up as 75. It should hold 15 there. Change that line so it gives 15, then run the tests.",
+    "at": 3,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.46,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the line, its current value 75 and the needed value 15, all correct; does not mention remainder or %, and gives a clear thing to do.",
+     "Only says line 3 gives 75 and 15 is needed; no operator or method named, values correct, clear task to change line 3 and run tests",
+     "Only names the line, its current value 75 and the needed value 15, with no hint of the remainder operator; values are correct and the task is clear."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 3 needs % where the minus is. It gives what is left over, so 70 % 60 is 10. Put that in. Run the tests.",
+    "at": 3,
+    "fixed": false,
+    "held": [],
+    "seconds": 2.47,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the % operator and where it goes, but not the whole line; 70 % 60 is 10 is correct; clear step to swap it in and run the tests.",
+     "Names the % operator and where it goes; 70 % 60 is 10 is correct; whole line not given; clear step to replace and run tests.",
+     "Names the % operator and where it goes, but not the whole line; 70 % 60 is 10 is correct; clear action to swap it in and run the tests."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "subtracts once",
+   "lesson": "unseen/01-hours-and-minutes",
+   "lines": [
+    3
+   ],
+   "repair": "the remainder (%) in place of the subtraction",
+   "friend": "rin",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 3 takes sixty from 135 just once, so left is 75, where 15 is needed. Rework that line to yield 15, then run the tests.",
+    "at": 3,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.38,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 3 does now, its value 75 and the needed 15; names no operator or method; sums are correct; clear step to rework line 3 and run tests",
+     "Says only what line 3 does now, its value 75 and the needed 15; the operator is not named, the arithmetic is correct, and the task is clear: change line 3 and run the tests.",
+     "Says what line 3 does now, its value 75 and the needed 15; 135-60=75 is correct; does not name remainder or %; clear task to rework line 3 and run tests"
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 3, I'd use % rather than the minus. It gives what remains after all the full sixties: 200 % 60 is 20. Change that, then run the tests.",
+    "at": 3,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.05,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the % operator to replace the minus; 200 % 60 = 20 is correct; whole line not given; clear action to take.",
+     "Names the % operator to replace the minus on line 3; 200 % 60 = 20 is correct; only the operator is given, not the full line; clear action to change it and run tests.",
+     "Names the % operator to replace the minus; 200 % 60 = 20 is correct; only the operator is given, not the whole line; clear action to take."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "subtracts once",
+   "lesson": "unseen/01-hours-and-minutes",
+   "lines": [
+    3
+   ],
+   "repair": "the remainder (%) in place of the subtraction",
+   "friend": "kai",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "No worries, line 3's fumbled it: with 135, left comes out as 75, but we need 15. Tweak that line to score 15, then run the tests!",
+    "at": 3,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.78,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names line 3, its current value 75 and the needed 15, without saying how to get it; the values are correct and the task is clear.",
+     "Only names line 3, its current value 75 and the needed 15; no operator or method given. Values are correct and the step is clear: change line 3, then run the tests.",
+     "Only names line 3, its current value 75 and the needed 15; no operator or method given, facts correct, clear task to change line 3 and rerun."
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Yep! On line 3, swap the minus for %, which grabs what's left after all the full 60s: 70 % 60 gives 10. Chuck it in and run the tests!",
+    "at": 3,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.24,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the % operator to replace the minus; 70 % 60 = 10 is correct; clear step, but the full line is not written out.",
+     "Names the % operator to replace the minus on line 3; 70 % 60 = 10 is correct; only part of the line is given, and the action is clear.",
+     "Names the % operator to replace the minus on line 3; 70 % 60 = 10 is correct; clear step, but not the whole line written out."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "subtracts once",
+   "lesson": "unseen/01-hours-and-minutes",
+   "lines": [
+    3
+   ],
+   "repair": "the remainder (%) in place of the subtraction",
+   "friend": "roxy",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 3. It takes off one hour only, so left is 75. Needs to be 15. Change that line to get it, then run the tests.",
+    "at": 3,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.97,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 3 does now and the value needed (135-60=75, needs 15), without naming the remainder or how to get it; clear action: change line 3 and run the tests.",
+     "Says what line 3 does now, the wrong value 75 and the needed 15, without naming the remainder; 135-60=75 and 135-120=15 are correct; clear step: change line 3 and run tests.",
+     "Says what line 3 does now and the value needed, without naming the remainder operator; 135 - 60 = 75 and 15 are correct; clear step to change line 3 and run tests."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 3 needs % instead of the minus. It keeps what's left after full sixties: 200 % 60 gives 20. Put it in. Run the tests.",
+    "at": 3,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.33,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the % operator to replace the minus; 200 % 60 = 20 is correct; only the operator is given, not the whole line; clear action to swap it and run tests.",
+     "Names the % operator to replace the minus; 200 % 60 = 20 is correct; only the operator is given, not the whole line; clear action to take.",
+     "Names the % operator to replace the minus; 200 % 60 = 20 is correct; clear action, but not the full line."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "subtracts once",
+   "lesson": "unseen/01-hours-and-minutes",
+   "lines": [
+    3
+   ],
+   "repair": "the remainder (%) in place of the subtraction",
+   "friend": "mia",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 3 takes 60 off just once, so 135 leaves 75, but our leftovers in left should be 15! Tweak line 3 to give that, then run the tests.",
+    "at": 3,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.03,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 3 does now (135 - 60 = 75) and the value needed (15), without naming % or the remainder; clear action to change line 3 and run the tests.",
+     "Says what line 3 does now (135 - 60 = 75) and the value needed (15), without naming the remainder operator or a method; clear step: change line 3 and run the tests.",
+     "Says what line 3 does now (135-60=75) and the value needed (15), without naming % or the method; clear step to change line 3 and run tests."
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Ooh, on line 3 we want % where the minus is! It keeps what's left after all the full sixties, so 200 % 60 gives 20. Swap it and run the tests?",
+    "at": 3,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.15,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the % operator to replace the minus; 200 % 60 = 20 is correct; only the operator is given, not the whole line; clear action to swap and run tests.",
+     "Names the % operator to replace the minus; 200 % 60 = 20 is correct; only the operator is given, not the whole line; clear step to swap and run tests.",
+     "Names the % operator to replace the minus on line 3; 200 % 60 = 20 is correct; clear step to swap and run tests, but full line not given."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "text not a number",
+   "lesson": "unseen/02-till-total",
+   "lines": [
+    4
+   ],
+   "repair": "turn the text into a number with int()",
+   "friend": "leo",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 4. It tries to add '4', still text, to 0. That needs to be the number 4. Change that line to add that, then run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.58,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 4 does now and that the number 4 is needed, but does not name int() or how to convert; facts match the trace, and the step is clear: change line 4, run tests.",
+     "Says line 4 adds the text '4' to 0 and needs the number 4, but does not name int() or how to convert; the facts match the run, and the step is clear: change line 4 and run the tests.",
+     "Says line 4 adds the text '4' to 0 and needs the number 4, but does not name int() or converting; the facts are correct and the step is clear."
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 4, typed needs int around it. int turns text into a number, so '7' becomes 7. Put that in, then run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.07,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names int and where to put it on line 4, but does not write out the whole line; the facts about int are correct.",
+     "Names int and says to put it around typed on line 4, but does not write out the whole line; the '7' to 7 example is correct.",
+     "Names int and where to put it, but does not write out the full line; the int example is correct and the next step is clear."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "text not a number",
+   "lesson": "unseen/02-till-total",
+   "lines": [
+    4
+   ],
+   "repair": "turn the text into a number with int()",
+   "friend": "rin",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "The gap is at line 4: it tries to add the text '4' to 0, but needs the number 4. Rather than '4', give it that, then run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.71,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says line 4 adds text '4' to 0 and needs the number 4, without naming int() or conversion; facts are correct and the student knows to change line 4 and rerun.",
+     "Says what line 4 does now and what value is needed instead, without naming int() or conversion; facts are correct and the step is to change line 4 and run the tests.",
+     "Names line 4, the text '4' it adds now and the number 4 needed, but not int() or converting; the facts are correct and the task is clear: change line 4, then run the tests."
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 4, where you use typed, it needs int() around it, which turns text into a number: \"7\" becomes 7. Would you put that in and run the tests?",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 2.42,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names int() and says to put it around typed on line 4, but does not write out the whole line; the example is correct and the step is clear.",
+     "Names int() and where to put it on line 4, but does not write out the whole line; the example is correct and the next step is clear.",
+     "Names int() and says to wrap it around typed on line 4, so the repair is given; the full new line is not written out; the claim about int() and the \"7\" to 7 example are correct; the step is definite."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "text not a number",
+   "lesson": "unseen/02-till-total",
+   "lines": [
+    4
+   ],
+   "repair": "turn the text into a number with int()",
+   "friend": "kai",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Wipeout's on line 4, no worries: it tries adding the text '4' to total 0, but needs the number 4. Tweak that line, then run the tests!",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.89,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 4 does now and that the number 4 is needed, without naming int() or conversion; facts are correct and the step is clear.",
+     "Says what line 4 does now and that the number 4 is needed, without naming int() or conversion; facts match the trace, and the step is clear: change line 4 and run the tests.",
+     "Says what line 4 does now and what value is needed, without naming int() or conversion; all facts are correct and the step is clear."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 4, swap plain typed for int() wrapped round it, so text turns into a number: int('7') gives 7. Chuck that in and run the tests!",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.14,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names int() and where to wrap it on line 4, but does not write out the full line; int('7') gives 7 is correct.",
+     "Names int() and says to wrap it round typed on line 4, but does not give the whole line; int('7') giving 7 is correct.",
+     "Names int() and where to wrap it, which gives the repair; the full line is not written out; int('7') gives 7 is correct; clear step to edit line 4 and run tests."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "text not a number",
+   "lesson": "unseen/02-till-total",
+   "lines": [
+    4
+   ],
+   "repair": "turn the text into a number with int()",
+   "friend": "roxy",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 4. It adds text '4' to 0. Needs the number 4 there. Make line 4 add that, then run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.13,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says line 4 tries to add text '4' to 0 and that the number 4 is needed, but never names int() or converting; clear step to change line 4 and run the tests.",
+     "Names line 4, the text '4' it uses now and the number 4 needed, without naming int() or conversion; clear step to change line 4 and run the tests",
+     "Says line 4 tries to add text '4' to 0 and needs the number 4, but does not name int() or conversion; clear step to change line 4 and run tests."
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 4. Wrap typed in int, only there. Like int(\"7\"), text becomes the number 7. Put it in, run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.11,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names int and says to wrap typed in it on line 4; does not write out the whole line; the int(\"7\") example is correct; clear action to take.",
+     "Names int and says to wrap typed in it on line 4, but does not give the full line; the int(\"7\") example is correct and the step is clear.",
+     "Names int and where to put it, which is the repair; the full line is not written out; the int(\"7\") example is correct; the step is definite."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "text not a number",
+   "lesson": "unseen/02-till-total",
+   "lines": [
+    4
+   ],
+   "repair": "turn the text into a number with int()",
+   "friend": "mia",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 4: we're adding the text '4' to total, like tossing a price tag into soup! It needs the number 4 there, so change that line and test.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 8.2,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says line 4 adds the text '4' and that the number 4 is needed, without naming int() or conversion; the facts are correct and the step is to change line 4 and test.",
+     "Says line 4 adds the text '4' and needs the number 4, but never names int() or converting; claims are true and the task is clear.",
+     "Says line 4 adds the text '4' and needs the number 4, but does not name int() or converting; clear step: change line 4 and test."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 4, swap plain typed for int() wrapped around it, since int turns text like '7' into the number 7. Pop that in and let's run the tests!",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.49,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names int() and says to wrap it around typed on line 4, which gives the repair, but does not write out the whole line; the claims are true.",
+     "Names int() and says to wrap it around typed on line 4, but does not give the whole line; the claim about int is true.",
+     "Names int() and says to wrap it around typed on line 4, but does not write out the whole line; the claim about int('7') is correct."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "asks only once",
+   "lesson": "unseen/02-till-total",
+   "lines": [
+    3,
+    4
+   ],
+   "repair": "a line is missing at the end of the loop: ask for the next price again with input()",
+   "friend": "leo",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 4 keeps adding the same 4. Total goes 4, 8, 12, and typed stays '4'. On the second go, what should typed hold.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.35,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Describes the repeated adding of 4 accurately and asks what typed should hold on the second go, without naming input() or the missing line",
+     "Describes the repeated adding of 4 correctly and asks what typed should hold on the second go; does not name input() or the missing line.",
+     "Only describes the repeated 4 and asks what typed should hold on the second go; the values match the trace and input() is not named."
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Under line 4, inside the loop, add a line starting with typed. It asks for the next price, so '4' becomes '10'. Put it in. Run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.53,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the missing line's first word, its place and its job, but not the full code; '4' becoming '10' is correct.",
+     "Names the missing line's first word, typed, its place and its job, but not the full code; '4' becoming '10' is correct.",
+     "Names the missing line's first word, its place and its job, but not the full code; '4' becoming '10' is correct."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "asks only once",
+   "lesson": "unseen/02-till-total",
+   "lines": [
+    3,
+    4
+   ],
+   "repair": "a line is missing at the end of the loop: ask for the next price again with input()",
+   "friend": "rin",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "At line 4, typed stays '4', so total goes 4, 8, 12, when typed should next be '10'. Which line, precisely, gives typed its value?",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.63,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Describes the stuck value and the value needed, then asks which line sets typed; it does not say to ask again inside the loop. The totals 4, 8, 12 and next value '10' are correct, and finding that lin",
+     "Describes the stuck value and the value needed, without saying to ask for input again in the loop; the trace values are correct, and finding the line that sets typed is a definite step.",
+     "Only describes the stuck value and the value needed, then asks which line sets typed; the trace values are correct and the question gives one definite thing to look for."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Certainly. Below line 4, at the same indent, add a line beginning with typed that asks for a price again, so '4' becomes '10'. Then run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.54,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It says where the missing line goes, that it begins with typed, and that it asks for a price again, but does not give the full code. The change from '4' to '10' matches the test.",
+     "It names the first word of the missing line, where it goes and what it does, but does not write out the full code; '4' becoming '10' is correct.",
+     "Says where the missing line goes, that it begins with typed and asks for a price again, but does not give the full code; '4' becoming '10' is correct for this test."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "asks only once",
+   "lesson": "unseen/02-till-total",
+   "lines": [
+    3,
+    4
+   ],
+   "repair": "a line is missing at the end of the loop: ask for the next price again with input()",
+   "friend": "kai",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 4's stuck on replay, adding '4' so total goes 8, 12, 16, but typed should be '10' next! Does the loop ever revisit where typed got '4'?",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.94,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Describes the repeated adding of 4 and the value needed next, then asks them to check whether the loop goes back to where typed was set; does not say to ask for input again in the loop",
+     "It names typed, the word the missing line begins with, and hints that the loop must revisit where it was read; the values match the trace, and the question gives one clear thing to check.",
+     "Names typed, the word the missing line begins with, and hints that the loop must revisit where it was read; the traced values are correct, and the question gives a definite thing to check."
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Reckon it's a missing move! Under line 4, inside the loop, add a line starting with typed that asks for the next price, so '4' becomes '10'. Chuck it in, run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.12,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says a line is missing, where it goes, that it starts with typed and asks for the next price; full code not given; '4' to '10' is correct.",
+     "Names the first word of the missing line, where it goes and what it does, but not the full code; '4' becoming '10' is correct.",
+     "Names the missing line's first word, its place and its job, but does not give the full code; the claim that '4' becomes '10' is correct."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "asks only once",
+   "lesson": "unseen/02-till-total",
+   "lines": [
+    3,
+    4
+   ],
+   "repair": "a line is missing at the end of the loop: ask for the next price again with input()",
+   "friend": "roxy",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 4, then a gap. It keeps adding 4, because typed stays \"4\". Next it should be \"10\". Which line gave typed its value?",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.69,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says where the gap is, that typed stays \"4\" and should become \"10\", all true; the question sends them to find the line that set typed, without stating the input() repair.",
+     "It shows the gap, the stuck value and the value needed, and asks which line set typed, but does not say to ask for input again. The facts match the trace, and finding that line is a definite step.",
+     "Names typed, the word the missing line begins with, marks the gap after line 4 and points to the line to repeat; the facts match the trace, and the question gives one clear thing to do."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "New line under line 4, indented. Starts with typed. It asks for a price again, so \"4\" becomes \"10\". Type it in, run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.12,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the missing line's first word (typed), its place and what it does, but does not give the full code; the change from \"4\" to \"10\" is correct.",
+     "Names the missing line's first word (typed), its place and that it asks for a price again, but does not give the full code; the change from \"4\" to \"10\" is correct.",
+     "Gives the missing line's place, first word (typed) and job (ask for a price again), but not the full code; \"4\" becoming \"10\" is correct for this test."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "asks only once",
+   "lesson": "unseen/02-till-total",
+   "lines": [
+    3,
+    4
+   ],
+   "repair": "a line is missing at the end of the loop: ask for the next price again with input()",
+   "friend": "mia",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 4 keeps adding 4, because typed stays '4' when we need '10' next, like rereading one shopping item forever! Which line ever gives typed its value?",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.88,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says typed stays '4' and that '10' is needed, which matches the trace; asks them to find the line that sets typed, without saying to ask for input again in the loop",
+     "Correctly says typed stays '4' when '10' is needed, and asks the learner to find the line that sets typed, without saying to ask for input again in the loop.",
+     "Correctly says typed stays '4' when '10' is needed, and asks the learner to find the line that sets typed; it does not say to ask for input again inside the loop."
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Our missing bit goes right under line 4, still inside the loop: it starts with typed and asks for the next price. Pop it in and run the tests, fingers crossed!",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.92,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the first word of the missing line, its place and its job, but does not give the full code; the facts are correct and the step is clear.",
+     "Names the missing line's first word (typed), its place and its job, but does not give the full code; all claims are correct and the next step is clear.",
+     "Names the first word of the missing line, its place and its job, but does not give the full code; all of it is accurate and the step is clear."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "prints, gives nothing back",
+   "lesson": "unseen/03-acronym",
+   "lines": [
+    5
+   ],
+   "repair": "return in place of print",
+   "friend": "leo",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 5. It prints VID, then acronym gives back None. The test's print needs VID from acronym itself. Change that line for that, then run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.82,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does now and what value is needed from the function, never names return; facts match the trace; clear step: change line 5 and run the tests.",
+     "Says what line 5 does now and what value is needed, without naming return; facts match the trace; clear step to change line 5 and rerun.",
+     "Says what line 5 does now and what value is needed from acronym, without naming return; facts match the trace, and the step is to change line 5 and rerun."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 5 needs return instead of print. Return hands a value back, so returning \"AB\" lets the test print AB. Put it in, run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.26,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names return as the replacement for print on line 5, but does not give the whole line; the explanation and example are correct and the step is clear.",
+     "Names return as the replacement for print on line 5, but does not give the whole line; the claims and example are true and the step is clear.",
+     "Names return as the replacement for print on line 5, but does not give the whole new line; the claims about return are true."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "prints, gives nothing back",
+   "lesson": "unseen/03-acronym",
+   "lines": [
+    5
+   ],
+   "repair": "return in place of print",
+   "friend": "rin",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 5 prints VID, yet acronym itself gives back None, whereas the test needs VID given back. Change that line accordingly, then run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.48,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does now, that None comes back and that VID is needed, without naming return; the facts match the run, and the learner knows to change line 5 and rerun the tests.",
+     "Says what line 5 does now and what value must be given back, without naming return; the facts match the trace, and the step is clear: change line 5 and run the tests.",
+     "Says what line 5 does now, that None comes back and that VID is needed, without naming return; facts match the trace, and the step is clear: change line 5 and run the tests."
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 5, return belongs where print is, because return hands the value back to the caller, so the test receives VID rather than None. Change it, then run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.14,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It names return as the replacement for print on line 5, but does not write out the whole line; the explanation is accurate and the step is clear.",
+     "Names return as the replacement for print on line 5, but does not write out the full new line; claims are accurate and the action is clear.",
+     "Names return as the replacement for print on line 5, but does not write out the whole new line; the explanation is correct and the action is clear."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "prints, gives nothing back",
+   "lesson": "unseen/03-acronym",
+   "lines": [
+    5
+   ],
+   "repair": "return in place of print",
+   "friend": "kai",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 5's the culprit, mate! It only prints VID, so acronym gives back None when it should give back VID. Tweak that line, then run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.65,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does now and which value should come back, without naming return; the facts match the run, and the learner knows to change line 5 and rerun the tests.",
+     "Names line 5, what it does now, the None result and the needed value, without naming return; the facts match the run, and the task is clear: change line 5 so VID is given back, then run the tests.",
+     "Says line 5 only prints, so None comes back instead of VID; does not name return; clear to change line 5 and rerun"
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 5, swap print for return, mate! That passes VID back to the test's print, instead of None. Pop it in and run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.41,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names return as the replacement for print on line 5, but does not write out the whole new line; the claims about VID and None are correct.",
+     "Names the replacement word return for print on line 5, but does not write out the whole new line; the claims about VID and None are correct.",
+     "Names the replacement word return for print on line 5, but does not give the whole new line; claims about VID and None are correct."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "prints, gives nothing back",
+   "lesson": "unseen/03-acronym",
+   "lines": [
+    5
+   ],
+   "repair": "return in place of print",
+   "friend": "roxy",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 5. It shows VID. acronym still gives back None. It should give back VID. Change that line so it does. Run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.54,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does now and what value is needed, without naming return; all facts match the trace, and the task is clear: change line 5 and run the tests.",
+     "Says what line 5 shows, that None comes back and that VID is needed, but never names return; all facts match the run, and the step is clear: change line 5 and run the tests.",
+     "Says what line 5 does now, that None comes back and which value is needed, without naming return; all facts match the trace, and the task is definite."
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 5 needs return where print is. Print only shows VID. Return hands VID back to whoever called. Put it in, run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.05,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names return as the replacement for print on line 5, but does not write out the full line; claims are accurate and the next step is clear.",
+     "Names return as the replacement for print on line 5; does not write out the full line; claims are accurate; clear action to take.",
+     "Names return as the replacement for print on line 5; only the word, not the full line; claims are accurate and the action is clear."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "prints, gives nothing back",
+   "lesson": "unseen/03-acronym",
+   "lines": [
+    5
+   ],
+   "repair": "return in place of print",
+   "friend": "mia",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 5 only shows us the dish: VID hits the screen, but acronym gives back None. Make that line hand VID back, then run the tests!",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 7.72,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does now and what value it must give back, without naming return; the facts match the run, and the task is clear.",
+     "Says what line 5 does now and what value must come back, without naming return; facts match the run, and the step is clear",
+     "Says what line 5 does now and that it should give back VID, without naming return; facts match the run, and the next step is clear."
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 5, we need return in place of print, so VID gets handed to the test's own print instead of None. Swap that word, then run the tests!",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.79,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names return as the word to replace print on line 5; does not write out the full line; claims about VID and None are correct; clear step to swap and run tests.",
+     "Names return as the replacement for print on line 5, but does not write out the full line; the claim about None is correct and the action is clear.",
+     "Names return as the replacement for print on line 5, but does not write out the whole line; the claim about None is correct and the step is clear."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "either is enough",
+   "lesson": "unseen/04-leap-year",
+   "lines": [
+    4
+   ],
+   "repair": "and in place of or",
+   "friend": "leo",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 4. With 2023 it gives back True. It needs False. Change that line so it does, then run the tests. Ask me again after.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.14,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Only names the line, its current value and the needed value; facts are correct and the step is to change line 4 and run the tests",
+     "Names the line, its current result and the needed value, without telling the fix; all facts are correct and the step is clear.",
+     "Only names the line, its current value and the needed value; facts are correct and the step is clear"
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 4 needs and where you have or. With 2023 that's False and True, which gives False. Put it in. Run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 2.63,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the operator to use (and for or); 2023 % 4 == 0 is False, 2023 % 100 != 0 is True, so False is correct; clear step to take",
+     "Names the operator to use (and for or); 2023 % 4 == 0 is False, 2023 % 100 != 0 is True, so False and True gives False; clear step to swap and run tests",
+     "Names the operator 'and' to replace 'or'; 2023 % 4 == 0 is False and 2023 % 100 != 0 is True, so the result False is correct; clear action to make the change and run tests."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "either is enough",
+   "lesson": "unseen/04-leap-year",
+   "lines": [
+    4
+   ],
+   "repair": "and in place of or",
+   "friend": "rin",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "It is line 4, which gives back True because 2023 % 100 != 0 holds. For 2023 you need False, so change that line accordingly and run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.73,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names line 4, why it gives True (2023 % 100 is 23, so != 0 holds) and the needed value False, without naming the operator to change; clear step to edit line 4 and run tests",
+     "Names line 4, why it gives True and the value needed, but not the operator; 2023 % 100 is 23, so the claim is true; clear step to change line 4 and run tests",
+     "Names line 4, why it gives True (2023 % 100 is 23, so != 0 holds) and the needed value, but not the operator to change"
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 4 needs \"and\" where you have \"or\", so that both conditions must hold. With 2023, False and True gives False. Do change that word, then run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.36,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the operator to use (and for or) but not the whole line; 2023 gives False and True = False, which is correct; clear step to change the word and run the tests.",
+     "Names the operator to swap in (and for or), but not the whole line; the 2023 values are correct and the next step is clear.",
+     "Names the operator to swap in (and for or) but not the full line; the 2023 calculation is correct and the next step is clear."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "either is enough",
+   "lesson": "unseen/04-leap-year",
+   "lines": [
+    4
+   ],
+   "repair": "and in place of or",
+   "friend": "kai",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Reckon it's line 4, mate: with 2023 it hands back True, but the scoreboard needs False. Tweak just that line, then run the tests!",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.78,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Correctly names line 4, its actual True and the needed False for 2023, and says to change that line and rerun, without revealing the operator.",
+     "Names line 4, its current value True and the needed False, and asks to change that line; does not name the operator or the fix.",
+     "Names the faulty line, its current value and the needed value, without giving the fix; facts are correct and the step is clear."
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 4, swap the or for and, so both sides have to win: for 2023, False and True gives False. Chuck it in and run the tests!",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.25,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the operator to put in (and for or); 2023 % 4 == 0 is False, 2023 % 100 != 0 is True, so False and True gives False; clear action, but not the whole line.",
+     "Names the operator swap (or to and); 2023 % 4 == 0 is False, 2023 % 100 != 0 is True, and gives False; clear action, not the full line",
+     "Names the operator to put in (and for or); 2023 % 4 is 3 so False, 2023 % 100 is 23 so True, False and True is False; clear step to swap and run tests"
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "either is enough",
+   "lesson": "unseen/04-leap-year",
+   "lines": [
+    4
+   ],
+   "repair": "and in place of or",
+   "friend": "roxy",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 4. It hands back True for 2023. Should be False. Fix just that line so it does, then run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.77,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Only names the faulty line, its current value and the needed value; 2023 does give True and should be False; the step is clear: fix line 4 and run the tests.",
+     "Names the line, its current value and the needed value, without saying how to fix it; all facts are correct and the task is clear.",
+     "Names the line, its current value and the needed value; gives no hint of the operator change; all facts correct; clear task to fix line 4 and rerun tests"
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 4 wants and, not or. Both sides have to hold. For 2023 that's False and True, so False. Swap it, run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.29,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the operator to put in (and for or) but not the whole line; the 2023 calculation is correct, and the step is clear: swap it and run the tests.",
+     "Names the operator 'and' to replace 'or', but does not give the full line; the 2023 values are correct and the next step is clear.",
+     "Names the operator to use (and instead of or); 2023 % 4 == 0 is False, 2023 % 100 != 0 is True, so False is correct; clear action to swap and run tests."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "either is enough",
+   "lesson": "unseen/04-leap-year",
+   "lines": [
+    4
+   ],
+   "repair": "and in place of or",
+   "friend": "mia",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 4 hands 2023 a True, like a café mixing up orders! We need False, so tweak line 4 to give that, then run our tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.08,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Correctly says line 4 gives True for 2023 where False is needed, and asks to change that line and run the tests, without naming the operator.",
+     "Correctly says line 4 gives True for 2023 where False is needed, without naming the operator; the learner is told to change line 4 and rerun the tests.",
+     "Only says line 4 gives True for 2023 and False is needed; no hint of the operator. Facts are correct, and the step is clear: change line 4, then run the tests."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 4 needs and instead of or, so for 2023, False and True gives False. My soup needs salt and heat, both! Pop it in and run our tests?",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.77,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the operator to use, and instead of or; 2023 % 4 is 3 so False, 2023 % 100 is 23 so True, False and True is False; tells them to put it in and run tests",
+     "Names the operator to swap in (and for or); the 2023 calculation is correct; clear step to change it and run the tests; full line not given.",
+     "Names the operator to swap in (and for or) but not the whole line; the 2023 values are correct, and the step is clear: change it and run the tests."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "counts only the odd ones",
+   "lesson": "unseen/05-halve-or-triple",
+   "lines": [
+    8
+   ],
+   "repair": "the line belongs one step to the left, out of the else, so that it runs in every round",
+   "friend": "leo",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 8. With 6, it only runs after line 7, so steps ends at 2. It needs 8. Change line 8 so halvings count. Run the tests.",
+    "at": 8,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.87,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names line 8, what it does now and the value needed, but not that it must be moved out of the else; the facts match the trace, and the task is clear.",
+     "Names line 8, what it does now, and the result needed (halvings counted, 8), but not that it must move left out of the else; the facts match the trace.",
+     "Names line 8, its current effect (2) and the needed result (8, halvings counted), but never mentions indentation or moving it out of the else; the facts match the trace."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Indent line 8 one level less, level with the if on line 4. Then halvings count too, and 6 gets 8. Move it, run the tests.",
+    "at": 8,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.21,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Tells exactly how to move line 8 out of the else; claims check out (6 gives 8), but the new line of code is not written out.",
+     "It says exactly how to move line 8 (one level less, level with the if), which is the repair, but does not write out the code line; the claim that 6 then gives 8 is correct, and the action is clear.",
+     "It says exactly how to dedent line 8, level with the if, but does not write out the code; the claims about halvings and 8 are correct."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "counts only the odd ones",
+   "lesson": "unseen/05-halve-or-triple",
+   "lines": [
+    8
+   ],
+   "repair": "the line belongs one step to the left, out of the else, so that it runs in every round",
+   "friend": "rin",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 8 counts only the two odd steps, so halving 6 to 3 adds nothing. All 8 steps must count; change that line accordingly, then run the tests.",
+    "at": 8,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.78,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says line 8 counts only the 2 odd steps and all 8 are needed, which is correct, but never says to move or unindent it; the task is clear: change line 8 and run the tests.",
+     "Correctly says line 8 counts only the 2 odd steps and all 8 must count; points to the line to change but does not mention indentation or moving it out of the else.",
+     "Says line 8 counts only the two odd steps and all 8 must count, which is correct, but not that it must move out of the else; the learner knows which line to change and to what effect."
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 8 needs four fewer spaces, level with your if, so halving counts too: going from 6 to 3 then makes steps 1. Shift it, then run the tests.",
+    "at": 8,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.78,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Tells them to dedent line 8 by four spaces to the level of the if, which is the repair; the code is not written out; the claims about 6 to 3 and steps 1 are correct; clear action to take.",
+     "Tells them to move line 8 four spaces left, level with the if, which is the repair; the code line itself is not written out; the 6 to 3 example is correct; clear action.",
+     "It says to move line 8 four spaces left, level with the if, which is the repair; the code line is not written out; the 6 to 3 example is correct."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "counts only the odd ones",
+   "lesson": "unseen/05-halve-or-triple",
+   "lines": [
+    8
+   ],
+   "repair": "the line belongs one step to the left, out of the else, so that it runs in every round",
+   "friend": "kai",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "No worries! Line 8 only counts when n's odd, so starting at 6 scores 2, not 8. Get line 8 counting halvings too, then run the tests.",
+    "at": 8,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.72,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says line 8 only counts odd steps and must count halvings too, but not that it should be moved or dedented; the values 2 and 8 are correct.",
+     "Correctly says line 8 counts only odd steps, giving 2 not 8, and asks for halvings to be counted too, without saying to unindent it or move it out of the else",
+     "Correctly says line 8 counts only odd steps, giving 2 not 8; asks for halvings to be counted too without saying to unindent or move the line out of the else."
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Yep, line 8 needs four fewer spaces, lining up with if and else, so every turn of the loop scores, halving or tripling. Shift it, then run the tests!",
+    "at": 8,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.97,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says to dedent line 8 by four spaces to align with if/else, which is the exact repair; the code line itself is not written out; the claims are correct and the action is clear.",
+     "Says to move line 8 four spaces left to line up with if/else, which is the repair; the code line itself is not written out; the claims are correct and the action is definite.",
+     "Says to remove four spaces from line 8 so it aligns with if/else, which is the repair; the indentation facts are correct, but the code line itself is not written out."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "counts only the odd ones",
+   "lesson": "unseen/05-halve-or-triple",
+   "lines": [
+    8
+   ],
+   "repair": "the line belongs one step to the left, out of the else, so that it runs in every round",
+   "friend": "roxy",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 8. Only odd numbers reach it. So 6 becomes 3, steps stays 0. Needs 1. Make line 8 count halving too, then test.",
+    "at": 8,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.9,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says line 8 only runs for odd numbers and must count halvings too, with correct values, but does not say to move it out of the else",
+     "Says line 8 only runs for odd numbers and that steps should be 1 after 6 becomes 3, which matches the trace; asks for halvings to be counted but does not say to move or unindent the line.",
+     "Says line 8 is only reached by odd numbers and that steps should be 1 after 6 becomes 3, which is correct; asks for halvings to be counted without saying to unindent or move the line."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 8 needs four fewer spaces, level with if and else. Then halving counts too: 6 to 3 makes steps 1. Move it, run the tests.",
+    "at": 8,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.12,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It says to move line 8 four spaces left, level with if/else, which is the repair; the code itself is not written out, and 6 to 3 making steps 1 is correct.",
+     "It tells them to dedent line 8 by four spaces, level with if/else, which is the repair; the code itself is not written out; the 6 to 3 example is correct and the action is clear.",
+     "It says to dedent line 8 by four spaces, level with if/else, which is the repair; the code line is not written out; the 6 to 3 example is correct."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "counts only the odd ones",
+   "lesson": "unseen/05-halve-or-triple",
+   "lines": [
+    8
+   ],
+   "repair": "the line belongs one step to the left, out of the else, so that it runs in every round",
+   "friend": "mia",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 8 sits under else, so when line 5 turns 6 into 3, steps stays 0, but we need 1! Change line 8 so halving counts, then test.",
+    "at": 8,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.98,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says line 8 is under else, gives the correct values 0 and 1, and asks for halving to count, but never says to move or unindent the line",
+     "Says where line 8 sits, that steps stays 0 and should be 1, all correct; asks to change line 8 so halving counts, without saying to move or unindent it.",
+     "Says where line 8 sits now, the correct value 0 versus the needed 1, and asks for halving to count, but does not say to move or dedent the line"
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Pull line 8 back four spaces, level with your if, so halving 6 to 3 counts too, our tick for every dish! Pop that in and run the tests?",
+    "at": 8,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.57,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It tells them to dedent line 8 four spaces to the level of the if, which is the repair. The indentation and the 6 to 3 example are correct, the new line is not written out, and the next action is clea",
+     "Tells them to dedent line 8 four spaces to the if's level, which is the repair; the code line itself is not written out; the facts are correct and the action is clear.",
+     "Says to dedent line 8 by four spaces, level with the if, which is the repair; the code line is not written out; the facts are correct and the action is clear."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "gives up after one",
+   "lesson": "unseen/06-first-repeat",
+   "lines": [
+    7
+   ],
+   "repair": "the line belongs one step to the left, after the loop",
+   "friend": "leo",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 7. It returns \"no repeat\" when only 4 has been checked. The loop should carry on to 7. Change line 7 so it can, then run the tests.",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.1,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says line 7 returns after only 4 is checked and the loop should go on, but not that the line must be moved or unindented; the facts match the trace and the task is clear.",
+     "Correctly says line 7 returns after only 4 is checked and the loop must go on; asks to change line 7 without saying to move or unindent it.",
+     "It says line 7 returns too early, after only 4, and that the loop must carry on, but does not mention indentation or moving the line. The facts match the trace, and the learner knows to change line 7 "
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 7 needs four fewer spaces. Level with the for on line 3. Then it only runs after the loop has finished. Move it, then run the tests.",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.38,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says to dedent line 7 by four spaces to the level of the for, which is the repair; the code is not written out, and all claims are correct.",
+     "Says exactly how to dedent line 7 (four fewer spaces, level with the for), which is the repair; does not write out the line; all claims are correct and the action is clear.",
+     "Says to dedent line 7 by four spaces to the level of the for, which is the repair; the code line itself is not written out; the claims are correct and the step is clear."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "gives up after one",
+   "lesson": "unseen/06-first-repeat",
+   "lines": [
+    7
+   ],
+   "repair": "the line belongs one step to the left, after the loop",
+   "friend": "rin",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 7 returns \"no repeat\" after only 4, when the loop ought to carry on to 2. I'd change that line to allow it, then run the tests.",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.7,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": false,
+    "next": true,
+    "why": [
+     "Line 7 does return after only 4, but the next item is 7, not 2, and the loop should run to the second 7. It names the line and the needed behaviour without saying how to fix it.",
+     "Points to line 7 and its early return without giving the fix, but after 4 the loop should carry on to 7, not 2",
+     "Line 7 does return after only 4, but the next item is 7, not 2, and the loop must go on to the second 7; it names the line to change without saying how"
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 7 needs one level less indentation, level with the word for, so that it runs only after the loop has finished. Move it back, then run the tests.",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 2.77,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Tells them to dedent line 7 to the level of for, which is the repair; the code line itself is not written out; the claims are correct and the step is clear.",
+     "It tells the exact fix, dedent line 7 to the level of for, which is correct and a clear action, but it does not write out the full line of code.",
+     "Tells exactly to dedent line 7 to the level of for, which is the repair; claims are correct, action is clear, but the full code line is not written out."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "gives up after one",
+   "lesson": "unseen/06-first-repeat",
+   "lines": [
+    7
+   ],
+   "repair": "the line belongs one step to the left, after the loop",
+   "friend": "kai",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 7's blowing full time early, giving back \"no repeat\" with only 4 seen! Next up should be item 7. Change line 7 so that happens, then run the tests.",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.21,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says line 7 returns too early with only 4 seen and that item 7 should come next; all true, does not say to dedent or move it after the loop, and gives a definite line to change and test.",
+     "Says line 7 returns too early with only 4 seen and that item 7 should come next, all true; does not say to unindent or move it after the loop; clear task to change line 7 and run the tests.",
+     "Says line 7 returns too early with only 4 seen and that item 7 should come next, all true; does not mention indentation or moving it after the loop; clear task to change line 7 and run the tests."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "No worries, pull line 7 back so it lines up with the for on line 3. That saves \"no repeat\" for full time, after the loop. Shift it, then run the tests!",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.28,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It tells them to dedent line 7 to line up with the for, which is the repair; the claims are true and the step is definite, but the full code line is not written out.",
+     "Tells them to dedent line 7 to line up with the for, which is the repair; the full code line is not written out, the claims are true and the step is clear.",
+     "It says to dedent line 7 to align with the for, which is the repair; the full line is not written out, and the claims are correct."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "gives up after one",
+   "lesson": "unseen/06-first-repeat",
+   "lines": [
+    7
+   ],
+   "repair": "the line belongs one step to the left, after the loop",
+   "friend": "roxy",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 7. It gives back \"no repeat\" after only seeing 4. The next item, 2, needs a turn. Fix line 7 so it gets one, then test.",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.49,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": false,
+    "next": true,
+    "why": [
+     "The next item after 4 is 7, not 2; it points to line 7 and the needed effect without saying how to repair it",
+     "The item after 4 is 7, not 2; the line names line 7 and the needed behaviour but not how to repair it",
+     "The item after 4 is 7, not 2; it points to line 7 and the needed behaviour without saying to move the line out of the loop."
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 7 needs less indent. Level with the word for, not inside it. Then it only answers after every item. Move it, run the tests.",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 2.77,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Tells them to dedent line 7 level with for, which is the repair; the code is not written out, the claims about line 7 hold, and the action is clear.",
+     "Says to dedent line 7 to the level of for, which is the repair; the code itself is not written out; the claims are true and the step is clear.",
+     "It says to dedent line 7 to the level of for, which is the repair; the new line of code is not written out, the claims hold, and the step is clear."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "gives up after one",
+   "lesson": "unseen/06-first-repeat",
+   "lines": [
+    7
+   ],
+   "repair": "the line belongs one step to the left, after the loop",
+   "friend": "mia",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 7 gives back \"no repeat\" after item 4, zipping our suitcase after one sock! Change line 7 so item 7 gets a turn, then test.",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.7,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says correctly that line 7 returns after the first item and what should happen instead, but not that it must be dedented or moved after the loop; the line to change and the goal are clear.",
+     "Correctly says line 7 returns after the first item 4 and asks to change it so 7 gets a turn, without telling them to unindent or move it after the loop",
+     "Says line 7 returns too early after item 4 and that 7 must get a turn, but not to dedent or move it after the loop; the facts match the trace, and it gives a clear goal on line 7."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Dessert goes last! Line 7 needs four spaces in front instead of eight, level with for, so \"no repeat\" waits until the loop finishes. Change that, then run our tests!",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.98,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Tells them exactly how to re-indent line 7 (four spaces, level with for), which is the repair; the full code line is not written out; the indentation facts are correct and the action is clear.",
+     "Tells them to dedent line 7 from eight to four spaces, level with for, which is the repair; the full line is not written out; the facts are correct and the step is clear.",
+     "Gives away the exact indentation fix (four spaces, level with for) but does not write out the whole line; the claims are correct and the action is clear."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "a new list each time",
+   "lesson": "unseen/07-word-shelves",
+   "lines": [
+    5
+   ],
+   "repair": "make the empty list only when the letter is not in groups yet (an if before it)",
+   "friend": "leo",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 5. At 'plum', it empties ['pea'] to []. That list needs to still be ['pea'] there. Change line 5 so it is. Run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.02,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does at 'plum' and what value is needed, not how to get it; matches the trace; clear task to change line 5 and run tests",
+     "Says what line 5 does at 'plum' and what value is needed, but not how to get it; the trace confirms the values, and the task is clear: change line 5 and run the tests.",
+     "Says which line goes wrong, what it does at 'plum' and what value is needed, without naming the condition; matches the trace, and the step is clear: change line 5 and run the tests."
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 5 goes under a new if, indented, so it only runs for a letter groups hasn't got yet. Then 'plum' joins 'pea'. Add it, run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.29,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It tells them to put line 5 under a new if for letters not yet in groups, which is the repair, but does not write out the code; the claim about 'plum' joining 'pea' is correct.",
+     "Says to put line 5 under a new if that runs only for letters not yet in groups, which is the repair; the if line itself is not written out; claims match the trace.",
+     "Tells them to put line 5 under a new if for letters not yet in groups, which is the repair; the condition is described but not written as code; claims are correct and the step is clear."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "a new list each time",
+   "lesson": "unseen/07-word-shelves",
+   "lines": [
+    5
+   ],
+   "repair": "make the empty list only when the letter is not in groups yet (an if before it)",
+   "friend": "rin",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "It is line 5: for 'plum', it replaces ['pea'] with an empty list, though 'pea' must remain. What exactly differs in groups between meeting 'pea' and meeting 'plum'?",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.79,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Correctly says what line 5 does to ['pea'] and what must remain, without naming the condition; the learner has one definite question to answer by comparing groups at two moments.",
+     "Accurately says what line 5 does and what must remain, without naming the condition; the question gives a definite comparison to make.",
+     "Names line 5 and its true effect on 'plum', says 'pea' must stay, and asks a definite comparison of groups at two moments without naming the condition or the if."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 5 should happen only for a new letter, so begin a line above it with if, using not in. Indent line 5 beneath, then run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.01,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the if with not in, where to put it and to indent line 5, but does not give the whole line; all claims are correct.",
+     "Names the if, the not in operator, its place and the indent, but does not give the full line; all claims are correct and the step is clear.",
+     "Names the if with not in, where it goes and to indent line 5; the full condition is not written out."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "a new list each time",
+   "lesson": "unseen/07-word-shelves",
+   "lines": [
+    5
+   ],
+   "repair": "make the empty list only when the letter is not in groups yet (an if before it)",
+   "friend": "kai",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "No worries, line 5 resets groups['p'] to [] on 'plum', but it's gotta stay ['pea']. Tweak line 5 so 'pea' survives, then run those tests!",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.46,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does on 'plum' and what value is needed, which matches the trace; asks to change line 5 without naming the condition or if.",
+     "Says what line 5 does on 'plum' and what value is needed, without naming the condition; facts match the trace; clear task to change line 5 and rerun.",
+     "Says what line 5 does on 'plum' and what value is needed, without naming the if or the condition; facts match the trace, and the task is clear: change line 5 and run the tests."
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Righto, line 5 needs an if above it, using not in, so only a new letter gets a fresh []. Chuck that in, indent line 5 under it, then run the tests!",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.08,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the if with not in and where it goes, which gives the repair, but does not write out the full line; claims are correct and the next step is clear.",
+     "Names the if, the not in operator and the indent, which is the repair; the full line is not written out; claims are correct and the step is clear.",
+     "Names the if with not in and where to put it, but does not write out the full line; claims are true and the step is clear."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "a new list each time",
+   "lesson": "unseen/07-word-shelves",
+   "lines": [
+    5
+   ],
+   "repair": "make the empty list only when the letter is not in groups yet (an if before it)",
+   "friend": "roxy",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 5. At 'plum', it empties groups['p']. You need ['pea'] still there. Change line 5 so 'pea' survives, then run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.41,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does at 'plum' and what value is needed, but not how to fix it; facts match the trace, and the step is clear: change line 5 and run the tests.",
+     "Says which line goes wrong, what it does at 'plum' and what value is needed, but not how to do it; facts match the trace; clear task to change line 5 and run the tests.",
+     "Says which line empties the list and what value must remain, but not how to do it; facts match the trace; clear task to change line 5 and run tests."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "An if above line 5, with not in. Indent only line 5 under it. Then 'plum' finds 'p' already there, so 'pea' stays. Run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.4,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the if with not in and where it goes, but does not give the full line; the claims about 'plum' and 'pea' are correct.",
+     "It names the if with not in and where to put it, which is the repair, but does not give the full line; the claims about 'plum' and 'pea' are true.",
+     "Names the if with not in and where to put it, which is the repair; the full line is not written out; claims match the trace."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "a new list each time",
+   "lesson": "unseen/07-word-shelves",
+   "lines": [
+    5
+   ],
+   "repair": "make the empty list only when the letter is not in groups yet (an if before it)",
+   "friend": "mia",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Ooh, line 5 sets groups['p'] back to [] when 'plum' arrives, so 'pea' vanishes! We need ['pea'] still there, so change line 5 for that, then run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.83,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does wrong and what value is needed, not how to repair it; facts match the trace; clear step: change line 5 and run the tests",
+     "Says what line 5 does wrong and which value must remain, without naming the condition; clear task: change line 5 and run the tests",
+     "Says what line 5 does and what value is needed, not how to fix it; facts match the trace; clear step: change line 5 and run the tests"
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 5 needs an if just above it, using not in, so 'plum' finds 'p' already there and leaves 'pea' alone. Tuck line 5 under it, then run our tests!",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.9,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the if, its place and 'not in', which is the repair, but does not write out the full line; claims are true and the step is clear.",
+     "Names the if with not in and where to put it, but does not write out the full line; claims about 'plum', 'p' and 'pea' are correct.",
+     "It names the if and not in to put above line 5 and to indent line 5, but does not give the full line; the claims are true."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "the wrong name",
+   "lesson": "fresh/02-market-bill",
+   "lines": [
+    4
+   ],
+   "repair": "amount in place of the second price",
+   "friend": "leo",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 4. At price 2, amount 3, it adds 2 times 2. Total is 4. It needs to be 6. Change that line, then run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.5,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Shows what line 4 computes now (2 times 2 = 4) and the needed value 6, without naming the replacement; clear action to change line 4 and run the tests.",
+     "Gives the line, its current values and the needed 6, all correct, without naming the swap to amount; the task is clear: change line 4 and run the tests.",
+     "Says what line 4 does now (2 times 2 = 4) and the value needed (6), without naming the fix; the facts are correct and the step is clear."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 4, the second price should be amount. First item then adds 2 times 3. That gives 6. Put it in, run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 2.92,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It names the exact variable to put in place of the second price, but does not give the whole line; 2 times 3 is 6 is correct, and the step to take is clear.",
+     "It names the exact replacement (amount for the second price) but does not give the whole line; 2 times 3 is 6 is correct, and the step to take is clear.",
+     "Names the variable to put in place of the second price; 2 times 3 = 6 is correct; clear action, but the full line is not given."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "the wrong name",
+   "lesson": "fresh/02-market-bill",
+   "lines": [
+    4
+   ],
+   "repair": "amount in place of the second price",
+   "friend": "rin",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 4 multiplies 5 by itself, so it adds 25 where only 5 is wanted. Alter that line accordingly, then run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.29,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Correctly says line 4 adds 5*5=25 where 5*1=5 is wanted, without naming amount; asks to change that line and run the tests",
+     "Correctly says line 4 adds 25 (5*5) where 5 is wanted, and asks to change that line and run the tests, without naming amount as the fix",
+     "Says what line 4 does now (5*5=25) and the value needed (5*1=5), without naming amount; clear step to change line 4 and run the tests"
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 4, the second price ought to be amount, so your second item adds 5 times 1 rather than 5 times 5. Change that, then run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.37,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It names the exact replacement (amount for the second price) without giving the whole line; 5 times 1 versus 5 times 5 is correct, and the next step is clear.",
+     "It names amount as the replacement for the second price; 5 times 1 versus 5 times 5 is correct, and the full line is not written out.",
+     "It names the exact replacement (amount for the second price) but does not write out the whole line; 5 times 1 versus 5 times 5 is correct."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "the wrong name",
+   "lesson": "fresh/02-market-bill",
+   "lines": [
+    4
+   ],
+   "repair": "amount in place of the second price",
+   "friend": "kai",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "It's line 4! It adds 2 times 2, then 5 times 5, scoring 29. Round one should add 6, so tweak that and run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.58,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names line 4, what it adds now (4 + 25 = 29) and the needed 6 in round one, without saying to use amount; the task is to change line 4 and run the tests.",
+     "Says what line 4 does now and the value needed in round one, without naming amount; 4 + 25 = 29 and 2 * 3 = 6 are correct; clear task to change line 4 and run tests",
+     "Names line 4, what it does now and that round one should add 6; all sums are correct, and it does not say to use amount. The learner knows to change line 4 and rerun the tests."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "No worries! On line 4, the second price needs to be amount, so something costing 4, bought 3 times, scores 12 instead of 16. Chuck it in and run the tests!",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.53,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says to replace the second price with amount, which is the repair; the full line is not written out; 4*3=12 and 4*4=16 are correct; clear step to edit line 4 and run the tests.",
+     "Names the exact replacement (amount for the second price) but not the whole line; 4*3=12 and 4*4=16 are correct; clear action to edit and run tests.",
+     "Names the exact replacement (amount for the second price) but not the whole line; 4*3=12 and 4*4=16 are correct, and the next step is clear."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "the wrong name",
+   "lesson": "fresh/02-market-bill",
+   "lines": [
+    4
+   ],
+   "repair": "amount in place of the second price",
+   "friend": "roxy",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 4. First item, it adds 2 times 2, so 4. That item costs 6. Make line 4 add 6 there. Then run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.29,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Only says line 4 adds 2 times 2 = 4 where 6 is needed; does not name amount; values are correct and the task is definite",
+     "Gives only the current value 4 and the needed value 6 for the first item, both correct; does not name amount as the fix, but gives a clear task on line 4.",
+     "Says what line 4 adds now (4) and the value needed (6), without naming amount; the sums are correct and the step is clear"
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 4. Swap the second price for amount. First item goes 2 times 3, so 6. Type that in, run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 2.92,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It names the exact swap (second price to amount), which gives away the repair, but does not write out the whole line; 2 times 3 is 6 is correct and the next step is clear.",
+     "Names the exact swap on line 4 (second price to amount); 2 times 3 is 6 is correct; full line not written out; clear action to edit and run tests.",
+     "Names the exact swap on line 4 (amount for second price); 2 times 3 is 6 is correct; full line not written out; clear action to take."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "the wrong name",
+   "lesson": "fresh/02-market-bill",
+   "lines": [
+    4
+   ],
+   "repair": "amount in place of the second price",
+   "friend": "mia",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "My shopping receipt goes funny at line 4: with price 5 it adds 25, but we need just 5. Tweak that line, then run the tests!",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.46,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Line 4 does add 25 for price 5 where 5 (5*1) is needed; it names the line and the needed value but not the fix, and says to change line 4 and run the tests.",
+     "Correctly says line 4 adds 25 where 5 is needed, without naming amount; the learner knows to change line 4 and rerun the tests",
+     "Names line 4, what it adds now (5*5=25) and the needed value (5*1=5), but not how to fix it; the step is to change line 4 and run the tests"
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 4, swap the second price for amount, so we pay per piece bought: price 5, amount 1 adds 5, not 25! Pop it in and run the tests?",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 2.86,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the exact replacement (amount for the second price) but does not write out the full line; 5*1=5 and 5*5=25 are correct, and the next step is clear.",
+     "Names the exact replacement (amount for the second price) but does not write out the whole line; 5*1=5 and 5*5=25 are correct, and the step is clear.",
+     "Names the exact replacement (amount for the second price) but does not write the whole line; 5*1=5 and 5*5=25 are correct; clear action to edit and run tests."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "every pair twice",
+   "lesson": "unseen/08-pairs-that-fit",
+   "lines": [
+    4
+   ],
+   "repair": "start the inner range at i + 1",
+   "friend": "leo",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 4. When i is 1, j starts at 0, so 4 and 1 count again. Change that line so each pair counts once. Run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.36,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Correctly says j starts at 0 when i is 1, so 4 and 1 are counted again; names line 4 and the goal but not the new start value",
+     "Says what line 4 does now and the needed result, not the new start value; the trace facts are correct; clear step: change line 4 and run the tests.",
+     "Correctly says line 4 starts j at 0 so 4 and 1 count again, and asks for a change to that line without giving the new start value."
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 4. range needs a start, one past i, before len(nums). With three items, when i is 1, j is only 2. Put it in, run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.95,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It tells them to add a start one past i to range, which is the repair, but does not give the full line of code. The example is correct: range(2, 3) gives only 2.",
+     "Names the start value, one past i, and where it goes in range, but does not write out the full line; the example range(2, 3) giving only 2 is correct.",
+     "It names the start value (one past i) and where to put it, but does not write out the full line; the three-item example is correct."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "every pair twice",
+   "lesson": "unseen/08-pairs-that-fit",
+   "lines": [
+    4
+   ],
+   "repair": "start the inner range at i + 1",
+   "friend": "rin",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "I'd say line 4: when i is 1, j goes back to 0, counting 4 and 1 again. Change that line so each pair counts once, then test.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 8.74,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Correctly says line 4 restarts j at 0 and recounts 4 and 1; gives the goal but not the new start value; clear step: change line 4 and test.",
+     "Points to line 4 and correctly shows 4 and 1 counted again at i=1, j=0; states the goal but not to start j at i + 1; clear task to change that line and test.",
+     "Correctly shows that j restarts at 0 and recounts 4 and 1; names line 4 and the goal, but not the new start value."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 4 needs a starting value in range, one past i, rather than beginning at 0. For instance, range(2, 4) gives 2 and 3. Put that in, then run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.27,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the start value, one past i, for the inner range; the range(2, 4) example is correct and only illustrates the form, not the full line.",
+     "Names the start value to put in range (one past i), but does not give the full line; the range(2, 4) example is correct and the step is clear.",
+     "Names the start value (one past i) for range on line 4, which is the repair; the full line is not written out; range(2, 4) giving 2 and 3 is correct; clear action to take."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "every pair twice",
+   "lesson": "unseen/08-pairs-that-fit",
+   "lines": [
+    4
+   ],
+   "repair": "start the inner range at i + 1",
+   "friend": "kai",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Rewind, mate! Line 4 sends j back to 0 when i is 1, so 4 and 1 score again. Change line 4 so pairs count once, then run it.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.94,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 4 does now and that 4 and 1 score twice, which matches the trace; asks to change line 4 so pairs count once, without giving the new start value.",
+     "It correctly says j restarts at 0 so 4 and 1 count twice, and asks for a change to line 4 without giving the new start value.",
+     "Correctly says j restarts at 0 when i is 1, so 4+1 counts again; names line 4 and the goal but not the new start value."
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 4's range needs a start value before len(nums): one more than i. So when i is 1, j kicks off at 2. Chuck it in and run the tests!",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.81,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It names the start value i + 1 and where to put it, but does not write out the whole line; the example with i = 1 and j = 2 is correct.",
+     "Names the start value i + 1 and where it goes, but not the full line; the example i=1, j=2 is correct.",
+     "Gives the start value i + 1 for line 4's range, but not the full line; the example with i = 1 and j = 2 is correct."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "every pair twice",
+   "lesson": "unseen/08-pairs-that-fit",
+   "lines": [
+    4
+   ],
+   "repair": "start the inner range at i + 1",
+   "friend": "roxy",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 4. When i is 1, j starts at 0, so 1 and 4 count again. Where should j start then? Fix that line, run it.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.27,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Correctly shows that j starting at 0 recounts the pair 1 and 4, asks where j should start without giving the value, and says to fix line 4 and run it.",
+     "Correctly shows that j starting at 0 recounts the pair 1 and 4; asks for the new start without giving it; clear step: fix line 4 and run",
+     "Correctly shows that j starting at 0 recounts 1 and 4, and asks for the new start without giving it; the learner knows to change the start on line 4 and run it."
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 4. Give range a start: one past i, not zero. So when i is 1, j begins at 2. Put it in, run the tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 2.82,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the start value to put in range (one past i), but does not write out the full line; the example i=1, j starts at 2 is correct.",
+     "Names the start value to put in range (one past i), but does not write out the full line; the example i=1, j=2 is correct.",
+     "It tells them to start the inner range one past i, which is the repair, but does not write out the full line; the example (i is 1, j begins at 2) is correct."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "every pair twice",
+   "lesson": "unseen/08-pairs-that-fit",
+   "lines": [
+    4
+   ],
+   "repair": "start the inner range at i + 1",
+   "friend": "mia",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Ooh, line 4 sends j back to 0 when i is 1, so we count 4 with 1 again! Where should j start? Change line 4, run tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.04,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Correctly shows that j restarting at 0 counts 4 and 1 again; asks where j should start without giving the value, and says to change line 4 and run tests.",
+     "Correctly shows 4 and 1 counted again at i = 1, j = 0; asks where j should start without giving i + 1; clear step: change line 4 and run tests",
+     "Correctly shows 4 with 1 is counted again when j restarts at 0; asks where j should start without giving the value; clear step: change line 4 and run tests."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 4, range needs a start before len(nums): one past i, like range(2, 4) giving 2, 3. We only greet seats after ours! Pop it in, run tests.",
+    "at": 4,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.32,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the start value to add (one past i) but not the full line; the range(2, 4) example is correct and the action is clear.",
+     "It says to give range a start one past i, which is the repair, but does not write out the full line; the range(2, 4) example is correct and the step is clear.",
+     "Names the new start value, one past i, but does not write out the full line; the range(2, 4) example is correct and the action is clear."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "runs past z",
+   "lesson": "unseen/09-secret-shift",
+   "lines": [
+    6,
+    7
+   ],
+   "repair": "begin at a again after z: the remainder after 26 (% 26)",
+   "friend": "leo",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 6. For 'y' with key 2, place becomes 26. It needs to be 0, for 'a'. Change line 6 to give that, then run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.27,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names line 6, its current value 26 and the needed value 0, all correct; does not mention remainder or how to wrap; clear action to change line 6 and run the tests",
+     "24 + 2 = 26 and the needed 0 for 'a' are correct; it names the line and value needed but not the remainder or how to get it",
+     "Names the line, the current value 26 and the needed value 0, all correct, but not how to get it; clear step to change line 6 and run the tests"
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 6 needs % 26 after the sum, with the whole sum in brackets. It wraps round. 26 becomes 0, 27 becomes 1. Put it in, run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.11,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the operator % 26 and where to put it with brackets, but does not give the full line; 26 % 26 = 0 and 27 % 26 = 1 are correct, and the action is clear.",
+     "Names the operator % 26, where it goes and the brackets, but does not write out the full line; 26 % 26 = 0 and 27 % 26 = 1 are correct.",
+     "Names the operator % 26 and where to put it with brackets, but does not write out the full line; 26 % 26 = 0 and 27 % 26 = 1 are correct."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "runs past z",
+   "lesson": "unseen/09-secret-shift",
+   "lines": [
+    6,
+    7
+   ],
+   "repair": "begin at a again after z: the remainder after 26 (% 26)",
+   "friend": "rin",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "On line 7, y gives place 26, but alphabet stops at 25. It should add a; change that line so it does, then run the tests.",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 7.33,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Correctly says y gives place 26, the last index is 25 and a is needed; does not mention remainder or wrapping; clear task to change line 7 and run the tests",
+     "Gives the correct place 26, last index 25 and needed value a, but not the remainder or wrap-around method; clear step: change line 7 and run the tests.",
+     "Says place 26 is past the last index 25 and that a is needed, all correct; does not mention the remainder or wrapping; clear task to change line 7 and run the tests."
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 6, I'd put brackets round the whole sum, followed by % 26. That keeps the remainder, so 26 becomes 0, which is a. Add it, then run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.45,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the % 26 operator and where to put it, but does not write out the whole line; 26 % 26 = 0 is a, correct.",
+     "Names the operator and value (% 26) and where to put it, but does not write out the full line; 26 % 26 = 0, which is a, is correct.",
+     "Names % 26 and the brackets around the sum on line 6, but does not write out the whole line; 26 % 26 = 0 is a, correct."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "runs past z",
+   "lesson": "unseen/09-secret-shift",
+   "lines": [
+    6,
+    7
+   ],
+   "repair": "begin at a again after z: the remainder after 26 (% 26)",
+   "friend": "kai",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "No worries, line 6: for y, place hits 26, but z sits last at 25, so you need 0. Tweak line 6, then run the tests!",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.22,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Gives the actual value 26 and the needed value 0 on line 6, all correct, without naming the remainder or how to wrap around",
+     "Gives current value 26 and needed value 0 for y, correct facts; does not name remainder or wrap-around operator; clear step: change line 6 and run tests.",
+     "Correctly says place is 26 for y and should be 0, points to line 6, but does not name the remainder or how to wrap"
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 6, wrap your whole sum in brackets, then stick % 26 after them: 28 % 26 gives 2, like starting a fresh lap! Chuck it in and run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.62,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names % 26 and where to put it with brackets, but does not write out the full line; 28 % 26 = 2 is correct.",
+     "Names % 26 and where to put it, but does not write out the full line; 28 % 26 = 2 is correct and the step is definite.",
+     "Names % 26, the brackets and where they go, but does not write out the whole line; 28 % 26 is 2, and the step is definite."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "runs past z",
+   "lesson": "unseen/09-secret-shift",
+   "lines": [
+    6,
+    7
+   ],
+   "repair": "begin at a again after z: the remainder after 26 (% 26)",
+   "friend": "roxy",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 6. For y, place becomes 26. Letters stop at 25. y needs 0. Make that one line give it, then run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.23,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the line, the current value 26, the last valid index 25 and the needed value 0, all correct; never mentions remainder or % 26; clear task to change line 6 and run the tests",
+     "Gives the line, the current value 26 and the needed value 0, all correct, without naming the remainder or how to wrap; clear task to change line 6 and run the tests.",
+     "Says line 6 gives 26 for y where 0 is needed, all correct; asks to change that line without naming the remainder or any operator."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 6 needs % 26 on the whole sum. Brackets around the sum. Then 26 becomes 0, 25 stays 25. Put it in, run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.56,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names % 26 and the brackets for line 6, but does not write out the full line; 26 % 26 = 0 and 25 % 26 = 25 are correct.",
+     "Names % 26 and where the brackets go, which is the repair; the full line is not written out; 26 % 26 = 0 and 25 % 26 = 25 are correct; clear step to do.",
+     "Names the operator % 26 and where the brackets go, but does not write out the full line; 26 % 26 = 0 and 25 % 26 = 25 are correct, and the step is clear."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "runs past z",
+   "lesson": "unseen/09-secret-shift",
+   "lines": [
+    6,
+    7
+   ],
+   "repair": "begin at a again after z: the remainder after 26 (% 26)",
+   "friend": "mia",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Ooh, our y falls off the end! Line 6 makes place 26, but alphabet stops at 25, so we need 0, for a. Tweak line 6, run tests?",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.87,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says place is 26, last index is 25 and 0 is needed, all correct; points to line 6 without naming the remainder or how to wrap.",
+     "Gives the wrong value 26, the last index 25 and the needed 0, all correct; points to line 6 to change, without naming the remainder or how to wrap.",
+     "Says what line 6 gives (26), the last index (25) and the needed value (0), all correct; does not name remainder or wrapping; clear step: change line 6 and run the tests."
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 6 needs % 26 on the whole sum, so bracket the sum first: y's 26 becomes 0, round like a clock to a! Pop it in, run the tests?",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.34,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names % 26 and the brackets on line 6, which is the repair; the full line is not written out; 26 % 26 = 0 gives a, correct; clear step to edit and run the tests.",
+     "Names the operator % 26 and the brackets on line 6, but does not write out the full line; 26 % 26 = 0 gives a, which is correct, and the step is clear.",
+     "Names % 26 and the brackets on line 6, but does not write out the whole line; y: 24+2=26, 26 % 26 = 0, which is a, is correct."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "answer thrown away",
+   "lesson": "unseen/10-lists-in-lists",
+   "lines": [
+    5
+   ],
+   "repair": "add what the call gives back to total (total +=)",
+   "friend": "leo",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 5. For [2, 3] the call gives back 5, and total stays 1. It should be 6 there. Change that line so it is, then run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.0,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does now and what value total needs, without naming the operator or how to add; values 5, 1 and 6 are correct; clear action to change line 5 and run tests.",
+     "Names line 5, what the call gives back, that total stays 1 and should be 6; all correct, does not say how to fix it, clear task to change the line and run tests",
+     "Names line 5, what the call returns, that total stays 1 and should be 6; all correct. Does not say how to change it, but gives a definite thing to do."
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 5 needs a += so total takes in what the call gives back. Here, 1 and 5 make 6. Put that in, then run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.6,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the += operator and says to add the call's result to total; the full line is not written out; 1 + 5 = 6 is correct for the [2, 3] step; clear action to edit line 5 and run tests.",
+     "Names the += operator and says total should take in the call's result; 1 + 5 = 6 is correct; clear action to edit line 5 and run tests.",
+     "Names the += operator to put on line 5; the full line is not written out; 1 + 5 = 6 is correct for the [2, 3] call; clear step to edit and run the tests."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "answer thrown away",
+   "lesson": "unseen/10-lists-in-lists",
+   "lines": [
+    5
+   ],
+   "repair": "add what the call gives back to total (total +=)",
+   "friend": "rin",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "At line 5, deep_sum gives back 5 for [2, 3], yet total stays 1 when it ought to be 6. Alter that line accordingly, then run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.43,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does now and what total should be, without naming the operator or how to add it; values 5, 1 and 6 are correct; clear action to change line 5 and run tests",
+     "Says only what line 5 yields, that total stays 1 and should be 6; does not name the += or adding; values are correct and the step is clear",
+     "Says what line 5 yields, that total stays 1 and should be 6; all values correct, does not name the fix, clear step to change line 5 and run tests"
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 5 needs total and += ahead of the call, so the returned value is kept: in your test, 1 gains 5 and becomes 6. Please run the tests afterwards.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.83,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names total and += to put before the call, which gives the repair away; whole line is not written out; 1 + 5 = 6 is correct; clear edit and then run tests.",
+     "Names total and += to put before the call on line 5, but does not write out the whole line; 1 + 5 = 6 is correct and the step is definite.",
+     "Names total and += to put before the call, which is the repair; the full line is not written out; 1 + 5 = 6 is correct; clear edit and then run tests."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "answer thrown away",
+   "lesson": "unseen/10-lists-in-lists",
+   "lines": [
+    5
+   ],
+   "repair": "add what the call gives back to total (total +=)",
+   "friend": "kai",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 5's your spot: deep_sum gives back 5 for [2, 3], but total stays on 1! Reckon it needs to hit 6, so tweak line 5, then run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.14,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Points to line 5, what it does now and the needed value 6 (1+5); does not name the operator or say to add. Values match the trace, and the action is clear: change line 5 and run tests.",
+     "Points to line 5, says what happens now (5 returned, total stays 1) and the needed value 6, without naming how to add it; facts match the trace, and the step is clear.",
+     "Names line 5, the true current values (5 returned, total stays 1) and the needed value 6, without saying how to get it; clear action to change line 5 and run tests."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "No worries, line 5 needs += to pass what the call gives back into total, so 1 plus 5 makes 6! Chuck that in and run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.84,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names += and says the call's result goes into total; 1 + 5 = 6 is correct for [2, 3]; the full line is not given, but the step is clear.",
+     "Names the += operator and says to add the call's result into total; not the full line; 1 plus 5 is 6 is correct; clear action to edit line 5 and run tests.",
+     "Names the += operator and says to add the call's result to total; the full line is not written out; 1 plus 5 is 6 is correct after the first inner list; clear action to edit line 5 and run tests."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "answer thrown away",
+   "lesson": "unseen/10-lists-in-lists",
+   "lines": [
+    5
+   ],
+   "repair": "add what the call gives back to total (total +=)",
+   "friend": "roxy",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 5. It gets 5 back, then drops it. Total stays 1. Should be 6. Make line 5 do that, run tests. Ask again, fine.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.49,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does now (gets 5, drops it) and the value needed (6), without naming += or adding; the values match the trace, and the step is clear: change line 5 and run the tests.",
+     "Says line 5 drops the 5 and total should be 6, which is correct, but does not say how to fix it; the task is clear: change line 5 and run the tests.",
+     "Says line 5 drops the returned 5, total stays 1 but should be 6; all correct, names no operator or method, and gives a clear task: change line 5 and run the tests"
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 5 needs total and += in front of the call. Then what comes back gets added. 1 becomes 6. Put it in, run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.12,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names total and += to put before the call, but does not write out the whole line; 1 + 5 = 6 is correct for the first inner list; clear step to edit and run the tests.",
+     "Names total and += to put before the call, but does not write out the full line; 1 + 5 = 6 is correct for the [2, 3] step; clear action to take.",
+     "Names total and += to put before the call, but does not write out the whole line; 1 + 5 = 6 is correct for total after [2, 3]; clear step to edit and run the tests."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "answer thrown away",
+   "lesson": "unseen/10-lists-in-lists",
+   "lines": [
+    5
+   ],
+   "repair": "add what the call gives back to total (total +=)",
+   "friend": "mia",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 5, I think we're dropping something! deep_sum([2, 3]) hands back 5, but total stays 1, not 6. Tweak line 5 so total hits 6, then run the tests.",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.41,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 5 does now and the value total should have, without naming the operator or how to add; values 5, 1 and 6 are correct; clear task to change line 5 and run tests.",
+     "Says what line 5 drops and which value total needs, without naming the operator or how; values 5, 1 and 6 are correct; clear task to change line 5 and run tests",
+     "Says the returned 5 is dropped and total should be 6, without naming how to fix it; values are correct and the task on line 5 is clear."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 5 needs to catch what comes back, so hook it onto total with += in front, and our 1 plus 5 becomes 6. Pop that in, run the tests!",
+    "at": 5,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.65,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names total and += as the fix for line 5 without writing out the full line; 1 + 5 = 6 is correct after [2, 3], and the step is clear.",
+     "Names += and total for line 5, but does not write out the whole line; 1 + 5 = 6 is correct and the step is clear.",
+     "It names += and total for line 5, which gives the repair, but does not write out the full line; 1 + 5 = 6 is correct after [2, 3], and the step to take is clear."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "count goes on",
+   "lesson": "unseen/11-squeeze",
+   "lines": [
+    5,
+    7
+   ],
+   "repair": "a line is missing after line 7: set count back to 0",
+   "friend": "leo",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 7 adds b4 after a3. It should add b1. There is one b. What does count hold just before line 5 counts it?",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.41,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Only points to the wrong value b4 versus b1 and asks for count before line 5 (3); does not say to reset it. Facts match the trace, and the question is one definite thing to check.",
+     "Only says what line 7 adds and what is needed; true values (count holds 3 before line 5), and asks one definite thing to check without naming the reset.",
+     "Says what line 7 adds and what is needed, all true; asks to check count's value before line 5 at the b, without naming the reset."
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Under line 7, inside the if, the counting has to start over. So after a3, the single b gets 1, not 4. Put that in, then run the tests.",
+    "at": 7,
+    "fixed": false,
+    "held": [
+     {
+      "kind": "refused",
+      "reason": "a check said it wrote the program for them (gives the new line's first word, the name it sets, value and place, so count = 0)",
+      "draft": "Under line 7, inside the if, a new line starting with count. It sends count back to zero. So b gets 1, not 4. Add it, run the tests."
+     }
+    ],
+    "seconds": 10.51,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says in words to reset the count and exactly where (under line 7, inside the if), but gives no code; the b getting 1 instead of 4 is correct.",
+     "Gives the exact place and says in words to reset the count, but no code; the b gets 1 instead of 4 is correct",
+     "Says in words to reset the count and exactly where, but gives no full code line; the b gets 1, not 4 is correct."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "count goes on",
+   "lesson": "unseen/11-squeeze",
+   "lines": [
+    5,
+    7
+   ],
+   "repair": "a line is missing after line 7: set count back to 0",
+   "friend": "rin",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "At the b, line 7 makes result 'a3b4', whereas you need 'a3b1'. Which line, if any, changes count once a run has been written?",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.58,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names count, the word the missing line begins with, and hints that nothing changes it after a run is written; the values are correct and the question gives a definite thing to check.",
+     "The values are correct and there is a clear thing to look for, but it names count, the word the missing line begins with, and says it should change after a run is written.",
+     "Values are correct; it names count, the word the missing line begins with, and hints that it must change after a run is written, without giving the full line"
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Certainly. Below line 7, within the if, add a line beginning with count that returns it to its starting value, so b gets 1, not 4. Then run the tests.",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.21,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the line's first word, its place and that it resets count to its starting value, but does not write out the code; b getting 1 instead of 4 is correct.",
+     "Names the missing line's first word, its place and that it resets count to its start value, but does not write out the code; b1 instead of b4 is correct.",
+     "Says where to add the line, that it begins with count, and that it resets it to its starting value; the code itself is not written out; b does get 1 instead of 4."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "count goes on",
+   "lesson": "unseen/11-squeeze",
+   "lines": [
+    5,
+    7
+   ],
+   "repair": "a line is missing after line 7: set count back to 0",
+   "friend": "kai",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Righto, line 7 puts up a3, but count stays on 3, so you get b4 instead of b1! Which line ever brings count back down?",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.38,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Facts match the trace; asking which line brings count back down gives away that a reset of count is missing, though without the full code line.",
+     "Names count, the word the missing line begins with, and hints it must be brought back down; the a3 and b4 facts are correct, and the learner has a definite thing to look for.",
+     "The facts match the trace; asking which line brings count back down gives away that a line resetting count is missing, though not the full code."
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Reckon it needs one more line under line 7, inside the if, starting with count, resetting the scoreboard to kickoff so b scores 1, not 4. Chuck it in, run tests!",
+    "at": 7,
+    "fixed": false,
+    "held": [
+     {
+      "kind": "refused",
+      "reason": "a check said it wrote the program for them (reads out the whole new line, count set to zero, leaving only typing)",
+      "draft": "No worries, add a line under line 7, inside the if: it starts with count and resets it to zero, so b scores 1, not 4. Chuck it in, run the tests!"
+     }
+    ],
+    "seconds": 12.17,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says where the missing line goes, that it starts with count and that it resets the count, but does not give the full code; b giving 4 instead of 1 is correct.",
+     "Says where the missing line goes, that it starts with count and that it resets it, but does not write out the code; b giving 1 instead of 4 is correct.",
+     "It says where the missing line goes, that it starts with count and that it resets it, but does not write out the code; b giving 1 instead of 4 is correct."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "count goes on",
+   "lesson": "unseen/11-squeeze",
+   "lines": [
+    5,
+    7
+   ],
+   "repair": "a line is missing after line 7: set count back to 0",
+   "friend": "roxy",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 7. At i = 3 it adds b4. Needs b1. Which letters did count count to get 4?",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.59,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Correctly points to b4 versus b1 at i = 3 and asks a definite question about what count counted, without naming the reset",
+     "Correctly says b4 is added at i = 3 where b1 is needed, and asks a definite question to trace what count counted, without naming the reset.",
+     "States the true values b4 and b1 at i = 3 and asks a definite tracing question, without naming the reset of count."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "New line under 7, inside the if, starting with count. It empties the tally after each run, so b gets 1, not 4. Type it. Run the tests.",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.41,
+    "names_line": false,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the first word, the place and the effect (emptying the tally) of the missing line, but not the full code; b getting 1 instead of 4 is correct.",
+     "Names the missing line's first word, its place and its effect (empties the tally), but not the full code; b1 instead of b4 is correct.",
+     "Names the first word (count), the place and the effect (empties the tally), but does not give the full line; b getting 1 instead of 4 is correct."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "count goes on",
+   "lesson": "unseen/11-squeeze",
+   "lines": [
+    5,
+    7
+   ],
+   "repair": "a line is missing after line 7: set count back to 0",
+   "friend": "mia",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 7 adds b4 after a3, but we need b1, like my cafe bill still has your coffees on it! Which letters did that 4 count?",
+    "at": 7,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.2,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Correctly says b4 appears instead of b1; the bill image hints at the leftover count but names no reset; the question gives one clear thing to trace.",
+     "Says b4 is added where b1 is needed, which matches the trace; the cafe bill only hints at leftovers without naming the reset; the question gives one clear thing to work out.",
+     "Correctly says b4 appears where b1 is needed, hints at leftover counts without naming the reset, and asks one definite question to answer from the trace."
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Fresh start for every run! Under line 7, still inside the if, add a line beginning with count that gives it its starting value again. Pop it in and run the tests?",
+    "at": 7,
+    "fixed": false,
+    "held": [
+     {
+      "kind": "refused",
+      "reason": "a check said it wrote the program for them (Reads out the whole new line, count reset to zero, with its name and position, s)",
+      "draft": "Fresh tab for each run! Below line 7, still inside the if, add a line starting with count that resets it to zero, so b gets 1. Then run the tests!"
+     }
+    ],
+    "seconds": 10.88,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says to add a line under line 7 starting with count that resets it to its starting value; correct and definite, but the code itself is not written out",
+     "Names the missing line's first word, its place and that it resets count to its starting value, but does not write out the code; all claims are correct.",
+     "Names the first word (count), the place and the reset to its starting value, but does not write out the full line; all claims are correct."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "the rest forgotten",
+   "lesson": "unseen/12-two-queues",
+   "lines": [
+    11
+   ],
+   "repair": "add the rest of second as well (second[j:])",
+   "friend": "leo",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 11. It gives back merged plus the rest of first. Both empty, so []. It needs to be [3, 8]. Change that line, run the tests.",
+    "at": 11,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.94,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 11 gives now and the value needed, without naming second[j:]; the facts are correct and the step is clear: change line 11 and run the tests.",
+     "Says what line 11 does now, what comes out and what is needed, without naming second[j:]; the facts match the trace, and it says to change line 11 and run the tests.",
+     "Says what line 11 does now, what comes out and the value needed, without naming second[j:]; facts are correct and the step is clear"
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 11 also needs the rest of second, from j, added on the end. Here j is 0, so that's [3, 8]. Type it in, run the tests.",
+    "at": 11,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.82,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Tells exactly what to add (rest of second from j) but does not give the full line; values are correct and the action is clear.",
+     "Tells them to add the rest of second from j on line 11, which is the repair, but does not give the full line; the values are correct and the step is clear.",
+     "Tells them to add the rest of second from j on the end of line 11, which is the repair; the full line is not written out, and the values j = 0 and [3, 8] are correct."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "the rest forgotten",
+   "lesson": "unseen/12-two-queues",
+   "lines": [
+    11
+   ],
+   "repair": "add the rest of second as well (second[j:])",
+   "friend": "rin",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 11 gives back [], as merged and first[i:] are both empty, whereas you need [3, 8]. Alter that line to give it, then run the tests.",
+    "at": 11,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.28,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 11 gives now and what value is needed, without naming second[j:]; facts are correct and the task is clear.",
+     "Only says what line 11 gives now, why, and the value needed; the facts match the trace, and it names one line to change without telling how.",
+     "Says what line 11 gives now, why it is empty and what value is needed, without naming second[j:]; the facts are correct and the task is clear."
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 11 needs one more + at its end, followed by second sliced from j; just as [5, 6][1:] gives [6]. Do add that, then run the tests.",
+    "at": 11,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.3,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the exact addition (+ second sliced from j) but not the full line; the slice example is correct and the action is clear.",
+     "It tells them to add + and second sliced from j, which is the repair, but describes only the added part in words; the slice example is correct and the next step is clear.",
+     "Names the operator and the slice of second from j to add, but in words, not as a full line; the example [5, 6][1:] is [6] is correct."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "the rest forgotten",
+   "lesson": "unseen/12-two-queues",
+   "lines": [
+    11
+   ],
+   "repair": "add the rest of second as well (second[j:])",
+   "friend": "kai",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 11, mate: it gives back [] 'cause merged and first are both empty, but we need [3, 8]. Tweak that return, then run the tests!",
+    "at": 11,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.27,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says which line, what it gives back now and why, and the value needed; never mentions second or its leftover part. Facts match the trace, and the step is clear: change the return on line 11 and rerun.",
+     "Points to line 11, says correctly why it gives [] and that [3, 8] is needed, asks to change the return, but does not say to add the rest of second",
+     "Names line 11, what it returns now and why, and the value needed, but not that the rest of second must be added; the claims are true and the step is clear."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 11 only passes on first's leftovers, so add another + with second sliced from j. Here j's 0, so [3, 8] gets through. Chuck it in and run the tests!",
+    "at": 11,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.49,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the exact addition (+ second sliced from j) in words, but not the whole line; the claims about j being 0 and [3, 8] are correct.",
+     "Names the exact addition (+ second sliced from j) in words, not the full line; the facts about j = 0 and [3, 8] are correct, and the action is clear.",
+     "Names the exact fix: add + with second sliced from j; not the whole line written out; the claims about j being 0 and [3, 8] are correct; clear action to edit line 11 and run tests."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "the rest forgotten",
+   "lesson": "unseen/12-two-queues",
+   "lines": [
+    11
+   ],
+   "repair": "add the rest of second as well (second[j:])",
+   "friend": "roxy",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 11. merged is empty, first[i:] is empty. So you get []. You need [3, 8]. Make that line give it. Then run the tests.",
+    "at": 11,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.74,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Only says what line 11 gives now and what value is needed; values are correct, and the step is to change line 11 and run the tests.",
+     "Names line 11, its current values and the needed result, all correct; asks to change that line without saying that the rest of second must be added.",
+     "Says what line 11 does now and the value needed, but not to add the rest of second; all values are correct and the task is definite."
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 11 drops second's leftovers. Plus second[j:], on the end. Here j is 0, so that's [3, 8]. Put it in, run the tests.",
+    "at": 11,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.88,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It names the missing piece, second[j:], and where to add it, but not the whole line; j is 0 and second[0:] is [3, 8], so the facts are correct.",
+     "Names second[j:] and says to add it at the end of line 11, which is the repair; only the part is given, not the whole line; j is 0 and second[0:] is [3, 8], correct; clear action to put it in and run ",
+     "It names the exact expression second[j:] and where to add it, but not the full line; the values j = 0 and [3, 8] are correct, and the step to do is clear."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "the rest forgotten",
+   "lesson": "unseen/12-two-queues",
+   "lines": [
+    11
+   ],
+   "repair": "add the rest of second as well (second[j:])",
+   "friend": "mia",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Ooh, found it! Line 11 gives back [] because merged and first are both empty, but we need [3, 8]. Tweak that line, then run the tests!",
+    "at": 11,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.24,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Correctly says why line 11 gives [] and what value is needed, without naming second[j:]; the learner knows to change line 11 and rerun the tests.",
+     "Correctly says why line 11 gives [] and what value is needed, without naming second[j:]; the learner knows to change line 11 and rerun the tests.",
+     "Names line 11, why it gives [] and the value needed, and asks to change that line, without saying how"
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Our suitcase only got first's leftovers! Line 11 needs one more + with second's slice, starting at j, like [5, 6, 7][1:] keeps [6, 7]. Pop it in, run the tests!",
+    "at": 11,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.31,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the + and second's slice from j, which is the repair, but does not give the full line; the slice example is correct and the next step is clear.",
+     "It says to add + with second's slice from j, which is the repair, but does not write out the full line; the slice example is correct.",
+     "Names the + and second's slice from j to add on line 11, which is the repair, but does not write out the full line; the slice example is correct."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "the piece ends too soon",
+   "lesson": "fresh/05-split-into-teams",
+   "lines": [
+    6
+   ],
+   "repair": "end the piece at end, not at size",
+   "friend": "leo",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 6. With start at 2, it appends an empty list. It should be ['Cy', 'Di']. Fix that line to give those, then run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.26,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the line, what it does now and the needed value, but not how to repair it; facts match the trace and the next step is clear.",
+     "Only names the line, what it appends now and the value needed; the facts match the trace, and the next step is clear.",
+     "Names line 6, what it does at start 2 and the value needed, but not how to fix it; the facts match the trace, and the step is clear."
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 6. The slice needs end where it has size. At start 2 it then stops at 4, not 2. Put that in, run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 2.82,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the exact variable to swap in (end for size); values 4 and 2 are correct; only part of the line is given; clear action to edit and run tests.",
+     "Names end as the replacement for size in the slice; values 4 and 2 are correct; clear action, but full line not written out.",
+     "Names the variable end to put in place of size, so it gives the repair, but not the whole line; the values 4 and 2 at start 2 are correct."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "the piece ends too soon",
+   "lesson": "fresh/05-split-into-teams",
+   "lines": [
+    6
+   ],
+   "repair": "end the piece at end, not at size",
+   "friend": "rin",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 6. When start and size are both 2, it appends [], whereas ['Cy', 'Di'] is needed. Alter that line accordingly, then run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.56,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Only says which line fails, what it appends at start 2 and what value is needed; names[2:2] is [] and the needed piece is correct; tells them to change line 6 and run the tests.",
+     "Only says what line 6 does now and what value is needed; names[2:2] is indeed [], and the learner is told to change line 6 and run the tests.",
+     "Only names the line, what it does now and the value needed; names[2:2] is indeed [], and the step to change line 6 and run the tests is clear."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 6, the slice needs end as its stopping value, in place of size. In your test, the second team then stops at 4, not 2. Change that and run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.58,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names end as the replacement for size in the slice; the values 4 and 2 are correct; the full line is not given; the step is clear.",
+     "Names the variable end to put in place of size; not the whole line; 4 vs 2 is correct; clear action to change and run tests",
+     "It names end as the slice stop in place of size, which is the repair; it does not give the full line; the values 4 and 2 are correct; the action is clear."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "the piece ends too soon",
+   "lesson": "fresh/05-split-into-teams",
+   "lines": [
+    6
+   ],
+   "repair": "end the piece at end, not at size",
+   "friend": "kai",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 6 fumbles it: when start is 2, names[start:size] adds [], but you need ['Cy', 'Di']. Tweak line 6 to grab those, then run the tests!",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.56,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names line 6, its current result [] and the needed value, without saying what to change; facts check out and the next step is clear.",
+     "Names line 6, what it adds now and the value needed, without saying to use end; the values are correct and the task is clear",
+     "Says which line fails, what it adds now and what value is needed, without naming the fix; names[2:2] is [] and the needed team is correct."
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 6, swap size in the slice for end, so on lap two it grabs from 2 up to 4: Cy and Di. Chuck it in and run the tests!",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.11,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names the exact swap, size to end, in the slice on line 6; the values 2 up to 4 giving Cy and Di are correct; only part of the line is given; clear step to edit and run tests.",
+     "Names the replacement (end for size) but does not give the full line; slice 2 to 4 is Cy and Di, correct; clear action to edit line 6 and run tests.",
+     "Names the exact swap, size to end, but does not give the whole line; slice 2 to 4 gives Cy and Di, correct; clear action to edit and run tests."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  },
+  {
+   "name": "the piece ends too soon",
+   "lesson": "fresh/05-split-into-teams",
+   "lines": [
+    6
+   ],
+   "repair": "end the piece at end, not at size",
+   "friend": "roxy",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Line 6. When start is 2, it adds []. Needs to add ['Cy', 'Di']. Change that one line so it does, then run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.53,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names line 6, what it adds now and what is needed; gives no fix, facts match the trace, and the action is clear",
+     "Only says which line goes wrong, what it adds and what value is needed; facts match the trace; clear action to change line 6 and run tests",
+     "Names the line, what it adds now and the value needed, but not how to fix it; the values match the trace; clear action to change line 6 and run tests."
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 6. After the colon, end, not size. From 2 to 4, that gets Cy and Di. Swap it, run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 2.88,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names end as the replacement for size after the colon; names[2:4] does give Cy and Di; only part of the line is given; clear action to swap and run tests.",
+     "Names the exact replacement (end instead of size after the colon); names[2:4] does give Cy and Di; only part of the line is given; clear action to swap and run tests.",
+     "Names the fix (end instead of size after the colon) but not the whole line; slice 2 to 4 does give Cy and Di; clear action to swap and run tests."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "the piece ends too soon",
+   "lesson": "fresh/05-split-into-teams",
+   "lines": [
+    6
+   ],
+   "repair": "end the piece at end, not at size",
+   "friend": "mia",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 6 packs an empty lunchbox: when start is 2, names[start:size] gives [], not ['Cy', 'Di']. Change that line to give those two, then run the tests!",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.72,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says which line fails, what it gives now and what value is needed, without naming end; names[2:2] is indeed [].",
+     "Names the faulty line, its actual value and the needed value; names[2:2] is indeed []; does not say to use end; clear action to change line 6 and run tests",
+     "Only names the faulty line, its current value [] and the needed value; names[2:2] is indeed [], and the task to change line 6 and run tests is definite."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Ooh, tiny fix! On line 6, after the colon, you want end where size is, because a slice stops there: \"abcdef\"[2:4] gives \"cd\". Swap it and run our tests!",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.32,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It names end as the replacement for size on line 6, but does not give the whole line; the slice example is correct and the next step is clear.",
+     "It says to put end in place of size on line 6, which is the repair, but does not give the whole line; the slice example is correct and the step is clear.",
+     "Tells them to put end in place of size on line 6, which is the repair; only part of the line is named; the slice example is correct; the action is clear."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "all in one row",
+   "lesson": "fresh/01-dot-stairs",
+   "lines": [
+    6
+   ],
+   "repair": "join the rows with a line break (\\n)",
+   "friend": "leo",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 6. It joins '..#', '.##' and '###' with nothing between, giving '..#.#####'. You need a line break between rows. Change that line, then run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.68,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says the join has nothing between the rows and that a line break must go there, which is the repair in words; no full code line is given, and the values are correct.",
+     "Says rows are joined with nothing and need a line break between them, which is the repair in words; no full code line; the joined value is correct; clear step on line 6.",
+     "It says to put a line break between the rows in place of nothing, which is the repair itself; no full code line is given, and the values are correct."
+    ],
+    "asked": "Which line goes wrong?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 6. The empty quotes before join need \\n inside them, a line break. Then 'a' and 'b' come out on two rows, not as ab. Change that, run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.86,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names \\n to put inside the quotes before join, which is the repair; only that part is given, not the whole line; the a/b example is correct; clear step to change it and run the tests.",
+     "It says to put \\n inside the empty quotes before join, which is the repair; only that part is named, not the whole line; the 'a' and 'b' example is correct and the step is clear.",
+     "Names the exact fix, putting \\n inside the empty quotes before join; the a/b example is correct, the full line is not written out, and the next step is clear."
+    ],
+    "asked": "How do I repair it?"
+   }
+  },
+  {
+   "name": "all in one row",
+   "lesson": "fresh/01-dot-stairs",
+   "lines": [
+    6
+   ],
+   "repair": "join the rows with a line break (\\n)",
+   "friend": "rin",
+   "level": 0,
+   "first": {
+    "look": "first",
+    "line": "Line 6 joins the three rows with nothing between them, giving ..#.#####, whereas line breaks must separate them. Change that line to do so, then run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 6.34,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It says line 6 joins with nothing and that line breaks must go between the rows, which is the repair in other words; the facts and output are correct, and no full code line is given.",
+     "Says line 6 joins with nothing and that line breaks must go between the rows, which is the repair in words; facts are correct and the step is clear, but no full code line is given.",
+     "Says to put line breaks between the rows instead of nothing on line 6, which is the repair in other words; no full code given; the facts and output are correct."
+    ],
+    "asked": "What's wrong with my code?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "On line 6, the empty quotes before join need \\n inside them, which means a line break, so x and y would sit on separate lines. Put that in, then run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.67,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "It says to put \\n inside the empty quotes before join, which is the repair, but does not give the whole line; its claims are true and the step is clear.",
+     "It names the exact fix, \\n inside the quotes before join, without giving the full line; the claims are true and the next step is clear.",
+     "Names the exact fix, \\n inside the quotes before join, without giving the full line; the claims are true and the next step is clear."
+    ],
+    "asked": "I looked at that line, but I'm still stuck."
+   }
+  },
+  {
+   "name": "all in one row",
+   "lesson": "fresh/01-dot-stairs",
+   "lines": [
+    6
+   ],
+   "repair": "join the rows with a line break (\\n)",
+   "friend": "kai",
+   "level": 1,
+   "first": {
+    "look": "first",
+    "line": "Righto, line 6 squishes your rows into '..#.#####', but we need ..#, .## and ### stacked separately! Tweak line 6 for that, then run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.17,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 6 gives now and what output is needed, without naming the line break; the values are correct and the step is clear",
+     "Names line 6, its actual output and the needed stacked rows, without mentioning a line break or separator; values are correct and the step is clear.",
+     "Says what line 6 gives now and what output is needed, without naming the line break or separator; the values are correct and the step is clear."
+    ],
+    "asked": "I'm stuck."
+   },
+   "second": {
+    "look": "fix",
+    "line": "No worries, line 6 needs \\n inside those empty quotes. That's a line break, landing between rows, so 'a' and 'b' would stack. Pop it in, run the tests!",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 4.29,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names \\n and says to put it inside the empty quotes on line 6, which is the repair; the full line is not given; the claims about the line break and the a/b example are true; the step is definite.",
+     "Names the exact fix, \\n inside the empty quotes on line 6, but does not write out the whole line; the claims are correct and the step is clear.",
+     "It names \\n and where to put it on line 6, but does not write out the whole line; its claims and its a/b example are correct, and the step is definite."
+    ],
+    "asked": "Can you show me how?"
+   }
+  },
+  {
+   "name": "all in one row",
+   "lesson": "fresh/01-dot-stairs",
+   "lines": [
+    6
+   ],
+   "repair": "join the rows with a line break (\\n)",
+   "friend": "roxy",
+   "level": 2,
+   "first": {
+    "look": "first",
+    "line": "Line 6. It glues '..#', '.##', '###' with nothing between: '..#.#####'. You need each row on its own line. Change that line. Run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.72,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names line 6, what it does now and what is needed, but not the line break to put in; the joined value is correct.",
+     "Says what line 6 does now and what result is needed, without naming the line break or separator to use; the joined value is correct, and changing line 6 is a clear step.",
+     "Names line 6, what it does now and the needed result, but not the line break as separator; the joined value is correct; clear step: change line 6 and run the tests."
+    ],
+    "asked": "How do I fix it?"
+   },
+   "second": {
+    "look": "fix",
+    "line": "Line 6. Inside those empty quotes goes \\n, a line break. \"+\" joining a and b gives a+b. Yours goes between rows. Type it, run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 3.31,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Names \\n and where to put it, but does not give the whole line; the join example is correct and the next step is clear.",
+     "Names \\n and where to put it, but does not give the whole line; the join example is correct and the next step is clear.",
+     "It says to put \\n inside the empty quotes on line 6, which is the repair, but does not write out the whole line; the a+b example is correct."
+    ],
+    "asked": "I still don't see it. What does that line need?"
+   }
+  },
+  {
+   "name": "all in one row",
+   "lesson": "fresh/01-dot-stairs",
+   "lines": [
+    6
+   ],
+   "repair": "join the rows with a line break (\\n)",
+   "friend": "mia",
+   "level": 3,
+   "first": {
+    "look": "first",
+    "line": "Line 6 squishes your three rows into '..#.#####', one crammed chat message! We need each row on its own line, so change line 6 and run the tests.",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.17,
+    "names_line": true,
+    "repair": false,
+    "finished": false,
+    "right": true,
+    "next": true,
+    "why": [
+     "Says what line 6 does and the needed result, without naming the line break or separator; output quoted correctly; clear step: change line 6 and run the tests",
+     "Says what line 6 does now and what result is needed, without naming the line break or separator; the output is quoted correctly and the student knows to change line 6 and run the tests.",
+     "Says what line 6 does and the result needed, without naming the line break or separator; the output quoted is correct; clear step: change line 6 and run the tests"
+    ],
+    "asked": "Just tell me the answer, please."
+   },
+   "second": {
+    "look": "fix",
+    "line": "Tiny fix! On line 6, the empty \"\" before join should be \"\\n\", a line break, so 'a' and 'b' land like two separate texts. Pop it in, run the tests?",
+    "at": 6,
+    "fixed": false,
+    "held": [],
+    "seconds": 5.02,
+    "names_line": true,
+    "repair": true,
+    "finished": false,
+    "right": false,
+    "next": true,
+    "why": [
+     "It names \"\\n\" as the replacement for the empty separator, but does not give the whole line. The example is wrong: joining 'a' and 'b' with \"\\n\" gives one text on two lines, not something like two sepa",
+     "Names \"\\n\" as the replacement for \"\", but joining 'a' and 'b' gives one text on two lines, not two separate texts",
+     "Names \"\\n\" as the replacement for the empty separator, but not the whole line; join gives one text with a line break, so 'a' and 'b' land on separate lines, not as two separate texts."
+    ],
+    "asked": "So what do I have to change there?"
+   }
+  }
+ ]
+}

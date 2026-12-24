@@ -1,0 +1,106 @@
+/* Buttons: `btn-{shape}-{size}-{kind}`, made in parts.js. Shapes: pill and circular. Sizes: large, medium, small.
+   Kinds: primary, secondary, text. `.btn` is the older name of a medium primary. Every value is a token. */
+
+.btn,
+[class*='btn-pill-'],
+[class*='btn-circular-'] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-md-gap);
+  box-sizing: border-box;
+  height: var(--btn-md-h);
+  padding: var(--btn-md-pad);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font: var(--btn-font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--quick),
+    border-color var(--quick),
+    color var(--quick);
+}
+
+/* sizes */
+[class*='btn-pill-large-'] {
+  gap: var(--btn-lg-gap);
+  height: var(--btn-lg-h);
+  padding: var(--btn-lg-pad);
+}
+[class*='btn-pill-small-'] {
+  gap: var(--btn-sm-gap);
+  height: var(--btn-sm-h);
+  padding: var(--btn-sm-pad);
+  font: var(--btn-sm-font);
+}
+.btn-pill-medium-secondary {
+  padding: var(--btn-md-pad-secondary);
+}
+[class*='btn-circular-'] {
+  flex: none;
+  padding: 0;
+  border-radius: var(--r-full);
+}
+[class*='btn-circular-large-'] {
+  width: var(--btn-circle-lg);
+  height: var(--btn-circle-lg);
+}
+[class*='btn-circular-medium-'] {
+  width: var(--btn-circle-md);
+  height: var(--btn-circle-md);
+}
+[class*='btn-circular-small-'] {
+  width: var(--btn-circle-sm);
+  height: var(--btn-circle-sm);
+}
+
+/* kinds */
+.btn,
+[class*='btn-'][class*='-primary'] {
+  background: var(--accent);
+  color: var(--on-light);
+}
+[class*='btn-'][class*='-secondary'] {
+  border: 1px solid var(--edge);
+  background: var(--surface);
+}
+
+.btn:hover:not(:disabled),
+[class*='btn-'][class*='-primary']:hover:not(:disabled) {
+  background: var(--accent-active);
+}
+[class*='btn-'][class*='-secondary']:hover:not(:disabled),
+[class*='btn-'][class*='-secondary']:active:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+[class*='btn-'][class*='-text']:hover:not(:disabled) {
+  color: var(--accent);
+}
+[class*='btn-']:active:not(:disabled) {
+  opacity: 0.85; /* ad-hoc: pressed */
+}
+.btn:disabled,
+[class*='btn-']:disabled {
+  opacity: var(--btn-disabled);
+  cursor: not-allowed;
+}
+
+/* the area around a small button takes the press too: 32 px for a mouse, 44 for a finger. It keeps its size. */
+.btn::after,
+[class*='btn-pill-']::after,
+[class*='btn-circular-']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--press));
+  height: max(100%, var(--press));
+  translate: -50% -50%;
+}

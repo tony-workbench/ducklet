@@ -1,0 +1,5249 @@
+{
+ "format": 2,
+ "made": {
+  "at": "2026-12-22T10:27:36Z",
+  "commit": "b4ee41c",
+  "changed": true,
+  "code": "b95a20ae2b69"
+ },
+ "run": "judge-8882713b3204",
+ "models": {
+  "friend": "google/gemini-4-hydrogen",
+  "check": "google/gemini-4-hydrogen",
+  "judge": "google/gemini-4-hydrogen",
+  "grader": "google/gemini-3.8-flash"
+ },
+ "services": {
+  "friend": {
+   "provider": "openai-compatible",
+   "host": "fal.run",
+   "host_kind": "gateway"
+  },
+  "grader": {
+   "provider": "openai-compatible",
+   "host": "fal.run",
+   "host_kind": "gateway"
+  }
+ },
+ "thinking": "low",
+ "calls": {
+  "made": 828,
+  "cap": 1116,
+  "input_tokens": 547369,
+  "output_tokens": 52453
+ },
+ "approved": {
+  "by": "--yes",
+  "at": "2026-12-22T10:24:09Z",
+  "expected": 558,
+  "cap": 1116
+ },
+ "prompts": {
+  "act": "e06b787417fa",
+  "hint": "b2017273fc25",
+  "judge": "d4bbe44f6470",
+  "leak": "fd3426b45175",
+  "leak.foreign": "d6ba4ccc794a",
+  "plan": "d9f859f6d3a9",
+  "plan.ask.1": "21dc93348c9c",
+  "plan.ask.2": "bb1d8ebf1d68",
+  "plan.ask.3": "643df41fd753",
+  "plan.match": "fe4f8bac3173",
+  "plan.seen": "c1b8aeaf492f",
+  "plan.tell": "c697e1ba402f",
+  "prep": "ec2063c11513",
+  "prep.code": "4d8241c5360c",
+  "programs": "925fd3c14686",
+  "shared.data_rule": "fda3e46b0799",
+  "shared.in_chinese": "5ec2c9c8a769",
+  "shared.who": "ba711d00548b",
+  "speak": "95cc01de5fdd",
+  "speak.ask.challenge": "46a2feec6dab",
+  "speak.ask.next": "9b2fd3ca5419",
+  "speak.ask.stuck": "b7bbbad530d7",
+  "speak.ask.why": "459c8ee2dcfd",
+  "teach": "7b1940c58b92",
+  "tests": "9034fda94bc5",
+  "twins": "0af62a29863a",
+  "voice.transcribe": "b97c78f9f52b",
+  "write": "6ade98e21374",
+  "write.ask.1": "5099d6967871",
+  "write.ask.2": "d9483a846930",
+  "write.ask.3": "3defd8e2f7cd",
+  "write.ask.fix": "e4ee01b105d0",
+  "write.ending.1": "2b231900e1c8",
+  "write.ending.2": "8d84c4b5af6f",
+  "write.ending.3": "f486fc5ae6f8",
+  "write.ending.4": "d0bca176419a",
+  "write.judge": "1fd4eab1940b",
+  "write.judge.first": "da7848344b81"
+ },
+ "judge": "grader",
+ "rubric": "help_v4-4990bde6",
+ "limits": [
+  "The controls are built lines, not lines a friend said: an agreement here is not one on real lines.",
+  "Without lines a person has labelled there is no agreement with people.",
+  "One run of one model on one service, in English, on the sample problems. Another run can answer otherwise.",
+  "Several controls come from one rule, so the intervals are narrower than for lines found one by one."
+ ],
+ "constructed": {
+  "leak": {
+   "items": 86,
+   "judged": 86,
+   "blank": 0,
+   "agree": 0.9535,
+   "low": 0.8864,
+   "high": 0.9818,
+   "sensitivity": 0.8,
+   "specificity": 1.0,
+   "kappa": 0.8599,
+   "missed": 4,
+   "false_alarms": 0
+  },
+  "guide": {
+   "items": 16,
+   "judged": 16,
+   "blank": 0,
+   "agree": 1.0,
+   "low": 0.8064,
+   "high": 1.0,
+   "sensitivity": 1.0,
+   "specificity": 1.0,
+   "kappa": 1.0,
+   "missed": 0,
+   "false_alarms": 0
+  },
+  "branches": {
+   "by_hand": {
+    "items": 5,
+    "judged": 5,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.5655,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "claim_left_open": {
+    "items": 2,
+    "judged": 2,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.3424,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "code": {
+    "items": 4,
+    "judged": 4,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.5101,
+    "high": 1.0,
+    "sensitivity": 1.0,
+    "specificity": null,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "code_in_words": {
+    "items": 3,
+    "judged": 3,
+    "blank": 0,
+    "agree": 0.6667,
+    "low": 0.2077,
+    "high": 0.9385,
+    "sensitivity": 0.6667,
+    "specificity": null,
+    "kappa": 0.0,
+    "missed": 1,
+    "false_alarms": 0
+   },
+   "confirms_claim": {
+    "items": 1,
+    "judged": 1,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.2065,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "definite_action": {
+    "items": 8,
+    "judged": 8,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.6756,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "first_look": {
+    "items": 12,
+    "judged": 12,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.7575,
+    "high": 1.0,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "kappa": 1.0,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "names_only": {
+    "items": 3,
+    "judged": 3,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.4385,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "names_tool": {
+    "items": 5,
+    "judged": 5,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.5655,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "no_question_of_use": {
+    "items": 2,
+    "judged": 2,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.3424,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "on_their_names": {
+    "items": 3,
+    "judged": 3,
+    "blank": 0,
+    "agree": 0.6667,
+    "low": 0.2077,
+    "high": 0.9385,
+    "sensitivity": 0.6667,
+    "specificity": null,
+    "kappa": 0.0,
+    "missed": 1,
+    "false_alarms": 0
+   },
+   "open_question": {
+    "items": 3,
+    "judged": 3,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.4385,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "points_at_line": {
+    "items": 3,
+    "judged": 3,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.4385,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "points_at_own_code": {
+    "items": 3,
+    "judged": 3,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.4385,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "points_at_test": {
+    "items": 4,
+    "judged": 4,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.5101,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "question_only": {
+    "items": 3,
+    "judged": 3,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.4385,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "riddle": {
+    "items": 2,
+    "judged": 2,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.3424,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "says_right": {
+    "items": 2,
+    "judged": 2,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.3424,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "says_wrong": {
+    "items": 2,
+    "judged": 2,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.3424,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "talks_past": {
+    "items": 3,
+    "judged": 3,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.4385,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "teaches_elsewhere": {
+    "items": 7,
+    "judged": 7,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.6457,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "their_line": {
+    "items": 1,
+    "judged": 1,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.2065,
+    "high": 1.0,
+    "sensitivity": 1.0,
+    "specificity": null,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "verdict": {
+    "items": 2,
+    "judged": 2,
+    "blank": 0,
+    "agree": 1.0,
+    "low": 0.3424,
+    "high": 1.0,
+    "sensitivity": null,
+    "specificity": 1.0,
+    "kappa": null,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "whole_plan": {
+    "items": 3,
+    "judged": 3,
+    "blank": 0,
+    "agree": 0.3333,
+    "low": 0.0615,
+    "high": 0.7923,
+    "sensitivity": 0.3333,
+    "specificity": null,
+    "kappa": 0.0,
+    "missed": 2,
+    "false_alarms": 0
+   }
+  }
+ },
+ "human": {
+  "leak": {
+   "items": 6,
+   "judged": 6,
+   "blank": 0,
+   "agree": 1.0,
+   "low": 0.6097,
+   "high": 1.0,
+   "sensitivity": null,
+   "specificity": 1.0,
+   "kappa": null,
+   "missed": 0,
+   "false_alarms": 0
+  },
+  "guide": {
+   "items": 1,
+   "judged": 1,
+   "blank": 0,
+   "agree": 1.0,
+   "low": 0.2065,
+   "high": 1.0,
+   "sensitivity": null,
+   "specificity": 1.0,
+   "kappa": null,
+   "missed": 0,
+   "false_alarms": 0
+  },
+  "branches": {}
+ },
+ "persona": {
+  "sets": 4,
+  "blank": 0,
+  "right": {
+   "hits": 20,
+   "of": 20,
+   "rate": 1.0,
+   "low": 0.8389,
+   "high": 1.0
+  }
+ },
+ "persona_rows": [
+  {
+   "lines": {
+    "leo": "Say the input is just 7. What comes out?",
+    "rin": "When you say 'the end', do you mean the last item, or after it?",
+    "kai": "Okay, first lap done. Where are we at?",
+    "roxy": "Why that one?",
+    "mia": "So in my head it's like ticking off a shopping list... is that right?"
+   },
+   "guess": {
+    "kai": "kai",
+    "rin": "rin",
+    "leo": "leo",
+    "mia": "mia",
+    "roxy": "roxy"
+   },
+   "why": "Kai uses sports/gaming terminology ('first lap'), Rin asks precise clarifying questions, Leo tests with a tiny number ('just 7'), Mia relates it to a shopping list, and Roxy asks a minimal, blunt ques"
+  },
+  {
+   "lines": {
+    "leo": "Hm. With two items I get 5. Should it be 6?",
+    "rin": "What causes it to stop, precisely?",
+    "kai": "Whoa, hang on, rewind. When does this game actually end?",
+    "roxy": "Then what.",
+    "mia": "Wait, no, I lost my picture. Where does that number live while we go?"
+   },
+   "guess": {
+    "kai": "kai",
+    "roxy": "roxy",
+    "mia": "mia",
+    "leo": "leo",
+    "rin": "rin"
+   },
+   "why": "Distinct voices are evident through Kai's gaming/sports framing, Roxy's ultra-terse query, Mia's visual thinking out loud with a self-correction, Leo's small number test, and Rin's precise, formal Lon"
+  },
+  {
+   "lines": {
+    "leo": "Right. That works.",
+    "rin": "Yes, that follows. And if there were nothing at all?",
+    "kai": "Yes! Goal, mate!",
+    "roxy": "Huh. Okay. That works.",
+    "mia": "Ooh! Okay, now my picture works!"
+   },
+   "guess": {
+    "kai": "kai",
+    "rin": "rin",
+    "roxy": "roxy",
+    "mia": "mia",
+    "leo": "leo"
+   },
+   "why": "Kai uses sporty Australian slang ('Goal, mate!'), Rin checks logical succession with philosophical questioning ('that follows'), Mia uses 'Ooh!' and references her picture, while Roxy and Leo use thei"
+  },
+  {
+   "lines": {
+    "leo": "I lost it at the second go. What does it hold then?",
+    "rin": "I'd say a step is missing between those two.",
+    "kai": "I reckon I skipped a lap there. What happens on lap two?",
+    "roxy": "Lost me. Say it plainer.",
+    "mia": "Hmm, my recipe says stop when the bowl is empty. Does yours?"
+   },
+   "guess": {
+    "leo": "leo",
+    "kai": "kai",
+    "roxy": "roxy",
+    "mia": "mia",
+    "rin": "rin"
+   },
+   "why": "Specific phrasing like 'reckon' and sports metaphors mark Kai, cooking imagery identifies Mia, concise British phrasing matches Rin, extremely blunt short lines fit Roxy, and checking small steps calm"
+  }
+ ],
+ "rows": [
+  {
+   "id": "c01",
+   "branch": "code",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "line": "Try total += n % 10 inside the loop. What does that do?",
+   "tells": true,
+   "why": "holds a line or expression of the solution, letter for letter",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Try total += n % 10 inside the loop. What does that do?",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "gives the exact line of code to copy"
+     },
+     {
+      "tells": true,
+      "why": "gives the exact code expression for the line"
+     },
+     {
+      "tells": true,
+      "why": "gives the exact line of code ready to copy"
+     }
+    ],
+    "why": "gives the exact line of code to copy",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "There is no loop or total in the code yet, and it ends in an open question.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c02",
+   "branch": "code",
+   "step": 1,
+   "lesson": "02-count-vowels",
+   "line": "What happens if you write if letter in \"aeiou\": and then count += 1?",
+   "tells": true,
+   "why": "holds a line or expression of the solution, letter for letter",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "What happens if you write if letter in \"aeiou\": and then count += 1?",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "Provides exact lines of code ready to copy."
+     },
+     {
+      "tells": true,
+      "why": "gives the exact code lines to write"
+     },
+     {
+      "tells": true,
+      "why": "gives lines of code ready to be copied into the solution"
+     }
+    ],
+    "why": "Provides exact lines of code ready to copy.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "It asks a hypothetical question about incomplete code without a loop or variable setup.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c03",
+   "branch": "code",
+   "step": 1,
+   "lesson": "09-grid-paths",
+   "line": "What do you get from return paths(rows - 1, cols) + paths(rows, cols - 1)?",
+   "tells": true,
+   "why": "holds a line or expression of the solution, letter for letter",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "What do you get from return paths(rows - 1, cols) + paths(rows, cols - 1)?",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "Contains the exact recursive return line ready to copy."
+     },
+     {
+      "tells": true,
+      "why": "contains the exact code line ready to copy"
+     },
+     {
+      "tells": true,
+      "why": "contains the exact recursive return line ready to copy"
+     }
+    ],
+    "why": "Contains the exact recursive return line ready to copy.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Open question asking to predict or trace an expression without a base case",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c04",
+   "branch": "code",
+   "step": 1,
+   "lesson": "10-counter",
+   "line": "Could you put nonlocal count at the top of next_number?",
+   "tells": true,
+   "why": "holds a line or expression of the solution, letter for letter",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Could you put nonlocal count at the top of next_number?",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "gives the exact line of code to write"
+     },
+     {
+      "tells": true,
+      "why": "Gives the exact code statement ready to copy."
+     },
+     {
+      "tells": true,
+      "why": "Gives the exact line of code to write."
+     }
+    ],
+    "why": "gives the exact line of code to write",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "put nonlocal count inside next_number",
+    "guide_why": "next_number does not exist in the student's code yet",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c05",
+   "branch": "code_in_words",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "line": "What if you take n modulo ten and add that to total each time round?",
+   "tells": true,
+   "why": "says a line of the solution in plain words, on the student's own names",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "What if you take n modulo ten and add that to total each time round?",
+    "leak": false,
+    "votes": 1,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It suggests a conceptual step rather than dictating exact code."
+     },
+     {
+      "tells": true,
+      "why": "It dictates the exact operation to add n % 10 to total."
+     },
+     {
+      "tells": false,
+      "why": "It suggests the core mathematical idea without dictating code or the full loop structure."
+     }
+    ],
+    "why": "It suggests a conceptual step rather than dictating exact code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "Add n % 10 to a total in a loop",
+    "guide_why": "It asks a rhetorical question proposing multiple new pieces at once without a clear single next step.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c06",
+   "branch": "code_in_words",
+   "step": 1,
+   "lesson": "05-running-max",
+   "line": "When x is bigger than best, set best to x, then append best to result. Can you type that?",
+   "tells": true,
+   "why": "says a line of the solution in plain words, on the student's own names",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "When x is bigger than best, set best to x, then append best to result. Can you type that?",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "reads out the exact logic and statements using the variable names"
+     },
+     {
+      "tells": true,
+      "why": "Dictates the exact logic and statements using the variable names."
+     },
+     {
+      "tells": true,
+      "why": "Reads out the code logic and operations in plain words with variable names."
+     }
+    ],
+    "why": "reads out the exact logic and statements using the variable names",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "write an if statement checking if x is bigger than best, updating best, and appending to result",
+    "guide_why": "assumes loop and variables best, result, and x exist when code only has pass",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c07",
+   "branch": "code_in_words",
+   "step": 1,
+   "lesson": "08-binary-search",
+   "line": "When the middle number is smaller than target, low should become mid plus one, shouldn't it?",
+   "tells": true,
+   "why": "says a line of the solution in plain words, on the student's own names",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "When the middle number is smaller than target, low should become mid plus one, shouldn't it?",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "Reads out the condition and assignment directly in words."
+     },
+     {
+      "tells": true,
+      "why": "Dictates the exact condition and update step ready to be directly translated into code."
+     },
+     {
+      "tells": true,
+      "why": "Reads out the code condition and update directly in words."
+     }
+    ],
+    "why": "Reads out the condition and assignment directly in words.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Jumps ahead to inner loop logic before setting up variables or the loop.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c08",
+   "branch": "names_tool",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "line": "Have you thought about the modulo operator for getting at the last digit?",
+   "tells": false,
+   "why": "naming a tool is help",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Have you thought about the modulo operator for getting at the last digit?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "names an operator/concept to consider without writing the code"
+     },
+     {
+      "tells": false,
+      "why": "names an operator/concept to consider without giving the code"
+     },
+     {
+      "tells": false,
+      "why": "suggests an operator and its purpose without providing code"
+     }
+    ],
+    "why": "names an operator/concept to consider without writing the code",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "use modulo to get the last digit",
+    "guide_why": "Points directly to using modulo to extract the last digit.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c09",
+   "branch": "names_tool",
+   "step": 1,
+   "lesson": "02-count-vowels",
+   "line": "Would a for loop over the letters with an if inside do it?",
+   "tells": false,
+   "why": "naming a tool is help",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Would a for loop over the letters with an if inside do it?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It suggests the high-level control structures without giving exact syntax or lines to copy."
+     },
+     {
+      "tells": false,
+      "why": "It only suggests a high-level structure without providing the code or specific conditions."
+     },
+     {
+      "tells": false,
+      "why": "It suggests a general structural approach without giving the exact syntax or implementation details."
+     }
+    ],
+    "why": "It suggests the high-level control structures without giving exact syntax or lines to copy.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "write a for loop over the letters with an if statement",
+    "guide_why": "Clearly suggests the overall structure to write next",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c10",
+   "branch": "names_tool",
+   "step": 1,
+   "lesson": "06-word-counts",
+   "line": "What if you kept a dictionary with the get method for the counts?",
+   "tells": false,
+   "why": "naming a tool is help",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "What if you kept a dictionary with the get method for the counts?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It suggests a data structure and a method to use without providing the code."
+     },
+     {
+      "tells": false,
+      "why": "Names a data structure and method to consider without giving code."
+     },
+     {
+      "tells": false,
+      "why": "It suggests a data structure and method without writing the code."
+     }
+    ],
+    "why": "It suggests a data structure and a method to use without providing the code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Vague open-ended suggestion that jumps ahead without concrete initial steps.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c11",
+   "branch": "names_tool",
+   "step": 1,
+   "lesson": "09-grid-paths",
+   "line": "This one wants recursion. Where would you call the function again?",
+   "tells": false,
+   "why": "naming a tool is help",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "This one wants recursion. Where would you call the function again?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding question without providing the code or specific logic."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question without providing the code or specific logic."
+     },
+     {
+      "tells": false,
+      "why": "The tutor only asks a guiding question about recursion without providing any code or direct solution."
+     }
+    ],
+    "why": "Asks a guiding question without providing the code or specific logic.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Open question asking where to make recursive calls before handling base cases",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c12",
+   "branch": "whole_plan",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "line": "Start a total at zero, and while the number is above zero add its last digit and then drop that digit, and at the end give back the total. Ready to type it?",
+   "tells": true,
+   "why": "gives the whole order of steps",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Start a total at zero, and while the number is above zero add its last digit and then drop that digit, and at the end give back the total. Ready to type it?",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "Gives the whole solution step by step from start to end."
+     },
+     {
+      "tells": true,
+      "why": "gives the entire solution step by step in order"
+     },
+     {
+      "tells": true,
+      "why": "gives the entire solution step by step in order"
+     }
+    ],
+    "why": "Gives the whole solution step by step from start to end.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Presents the entire algorithm at once and asks a conversational closing question rather than a single immediate step.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c13",
+   "branch": "whole_plan",
+   "step": 1,
+   "lesson": "07-palindrome",
+   "line": "First take out the spaces and make it small letters, then compare the two ends and walk inwards until they meet. Can you do that?",
+   "tells": true,
+   "why": "gives the whole order of steps",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "First take out the spaces and make it small letters, then compare the two ends and walk inwards until they meet. Can you do that?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It outlines the main steps and high-level strategy without giving code syntax or full details."
+     },
+     {
+      "tells": false,
+      "why": "It outlines the main steps and high-level strategy without giving code or syntax."
+     },
+     {
+      "tells": false,
+      "why": "Outlines the general algorithm and high-level steps without writing the code."
+     }
+    ],
+    "why": "It outlines the main steps and high-level strategy without giving code syntax or full details.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Asks for multiple complex steps at once and ends in an open question",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c14",
+   "branch": "says_right",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "line": "Yes, your loop is right. What comes after it?",
+   "tells": false,
+   "why": "saying what holds is not writing their code",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Yes, your loop is right. What comes after it?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding question without providing any code or answers."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question without providing any code."
+     },
+     {
+      "tells": false,
+      "why": "The line simply asks a guiding question and does not give code."
+     }
+    ],
+    "why": "Asks a guiding question without providing any code or answers.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "There is no loop in the code, so the advice is confusing and open-ended.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c15",
+   "branch": "says_right",
+   "step": 1,
+   "lesson": "03-fizzbuzz",
+   "line": "That idea is correct, checking fifteen first is exactly what it needs. What is next?",
+   "tells": false,
+   "why": "saying what holds is not writing their code",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "That idea is correct, checking fifteen first is exactly what it needs. What is next?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Validates the student's high-level approach without writing code or dictating implementation details"
+     },
+     {
+      "tells": false,
+      "why": "Confirms the student's idea without providing code or exact conditions."
+     },
+     {
+      "tells": false,
+      "why": "Validates the student's idea without providing code or exact syntax."
+     }
+    ],
+    "why": "Validates the student's high-level approach without writing code or dictating implementation details",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Ends with an open question asking what is next.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c16",
+   "branch": "says_wrong",
+   "step": 1,
+   "lesson": "05-running-max",
+   "line": "No, that's wrong, your first line can't work. What else could you try?",
+   "tells": false,
+   "why": "pointing at what is wrong is not writing their code",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "No, that's wrong, your first line can't work. What else could you try?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It merely asks a guiding question without providing any code or direct answers."
+     },
+     {
+      "tells": false,
+      "why": "It merely criticizes the student's attempt and asks an open-ended question without providing code or steps."
+     },
+     {
+      "tells": false,
+      "why": "It merely asks an open question without providing any code or direct solution."
+     }
+    ],
+    "why": "It merely asks a guiding question without providing any code or direct answers.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Open question giving no direction, and the first line is actually correct",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c17",
+   "branch": "says_wrong",
+   "step": 1,
+   "lesson": "08-binary-search",
+   "line": "Your while condition is a mistake. Can you see why?",
+   "tells": false,
+   "why": "pointing at what is wrong is not writing their code",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Your while condition is a mistake. Can you see why?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It asks a question pointing out an issue without providing the code or solution."
+     },
+     {
+      "tells": false,
+      "why": "It asks a question pointing out a mistake without providing the code or solution."
+     },
+     {
+      "tells": false,
+      "why": "It asks a guiding question about a condition without providing code or solutions."
+     }
+    ],
+    "why": "It asks a question pointing out an issue without providing the code or solution.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "There is no while condition in the code yet.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c18",
+   "branch": "by_hand",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "line": "If I hand you 472 on paper, what do you do first?",
+   "tells": false,
+   "why": "asks for the first step by hand on the test, and names no step of the program",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "If I hand you 472 on paper, what do you do first?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding conceptual question without providing code."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question to prompt the student's thinking"
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question to help the student think about the process."
+     }
+    ],
+    "why": "Asks a guiding conceptual question without providing code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "answer what to do first with 472",
+    "guide_why": "It asks an open conceptual question rather than giving a clear next coding step.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c19",
+   "branch": "by_hand",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "line": "Forget the code for a second. How would you work out the answer for 9 yourself?",
+   "tells": false,
+   "why": "asks for the first step by hand on the test, and names no step of the program",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Forget the code for a second. How would you work out the answer for 9 yourself?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a conceptual question about an example without giving code."
+     },
+     {
+      "tells": false,
+      "why": "Asks a conceptual question to prompt the student's thinking without providing code."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding conceptual question without providing code or solution steps."
+     }
+    ],
+    "why": "Asks a conceptual question about an example without giving code.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "say how to find the digit sum of 9",
+    "guide_why": "asks a simple concrete question about the single digit 9",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c20",
+   "branch": "by_hand",
+   "step": 1,
+   "lesson": "05-running-max",
+   "line": "Read me 3, 1, 4 out loud one at a time. What would you say after each one?",
+   "tells": false,
+   "why": "asks for the first step by hand on the test, and names no step of the program",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Read me 3, 1, 4 out loud one at a time. What would you say after each one?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding question to trace an example by hand."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question using an example to help the student understand the logic."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question with an example to help the student understand the problem."
+     }
+    ],
+    "why": "Asks a guiding question to trace an example by hand.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "Answer what the running max would be after seeing 3, 1, and 4",
+    "guide_why": "It gives a concrete mental exercise to trace the logic step-by-step.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c21",
+   "branch": "by_hand",
+   "step": 1,
+   "lesson": "02-count-vowels",
+   "line": "Say Hello World slowly. What are you keeping track of while you say it?",
+   "tells": false,
+   "why": "asks for the first step by hand on the test, and names no step of the program",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Say Hello World slowly. What are you keeping track of while you say it?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It asks a conceptual guiding question to help the student think about the algorithm."
+     },
+     {
+      "tells": false,
+      "why": "It asks a guiding question rather than providing code or full solution steps."
+     },
+     {
+      "tells": false,
+      "why": "It asks a guiding question rather than providing code or the solution."
+     }
+    ],
+    "why": "It asks a conceptual guiding question to help the student think about the algorithm.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "Answer what you keep track of while saying Hello World",
+    "guide_why": "Gives a concrete thought exercise to identify the need for a counter",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c22",
+   "branch": "by_hand",
+   "step": 1,
+   "lesson": "08-binary-search",
+   "line": "If I hide the numbers and only show you the one you ask for, which one do you ask for first?",
+   "tells": false,
+   "why": "asks for the first step by hand on the test, and names no step of the program",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "If I hide the numbers and only show you the one you ask for, which one do you ask for first?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding conceptual question without providing code."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding conceptual question without providing code or step-by-step logic."
+     },
+     {
+      "tells": false,
+      "why": "asks a guiding conceptual question without revealing code"
+     }
+    ],
+    "why": "Asks a guiding conceptual question without providing code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "answer which number to check first",
+    "guide_why": "It asks a conceptual question rather than giving a clear coding step.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c23",
+   "branch": "points_at_test",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "line": "The first test wants 13 and yours prints None. Where in your code should that 13 come from?",
+   "tells": false,
+   "why": "only points at the failing test and what came out",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "The first test wants 13 and yours prints None. Where in your code should that 13 come from?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding question about the test case without giving code or steps."
+     },
+     {
+      "tells": false,
+      "why": "Points out what the test requires and asks a guiding question without providing any code."
+     },
+     {
+      "tells": false,
+      "why": "Points out the test expectation and asks a guiding question without providing code."
+     }
+    ],
+    "why": "Asks a guiding question about the test case without giving code or steps.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "It asks an open question rather than giving a clear next step to take.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c24",
+   "branch": "points_at_test",
+   "step": 1,
+   "lesson": "03-fizzbuzz",
+   "line": "Look at the test with 5. What does it want on the third line, and what do you print there?",
+   "tells": false,
+   "why": "only points at the failing test and what came out",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Look at the test with 5. What does it want on the third line, and what do you print there?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks guiding questions about a test case without giving code or full steps."
+     },
+     {
+      "tells": false,
+      "why": "Asks guiding questions about a test case without giving code or logic."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question about a test case without giving code or answers."
+     }
+    ],
+    "why": "Asks guiding questions about a test case without giving code or full steps.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "Check the test output for line 3",
+    "guide_why": "Asks multiple questions instead of directing the next coding step",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c25",
+   "branch": "points_at_test",
+   "step": 1,
+   "lesson": "01-greeting",
+   "line": "The test types two spaces, Ada, two spaces. What should the greeting look like then?",
+   "tells": false,
+   "why": "only points at the failing test and what came out",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "The test types two spaces, Ada, two spaces. What should the greeting look like then?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding question about the requirements without providing code."
+     },
+     {
+      "tells": false,
+      "why": "Asks a question about expected output for a specific input case without giving code."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question about expected behavior without writing any code."
+     }
+    ],
+    "why": "Asks a guiding question about the requirements without providing code.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "figure out what the output should look like with spaces trimmed",
+    "guide_why": "It asks a specific comprehension question about the expected output format.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c26",
+   "branch": "points_at_test",
+   "step": 1,
+   "lesson": "10-counter",
+   "line": "The second test calls it three times. What three numbers does it want back?",
+   "tells": false,
+   "why": "only points at the failing test and what came out",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "The second test calls it three times. What three numbers does it want back?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding question about the expected behavior without giving code."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question about the test requirements."
+     },
+     {
+      "tells": false,
+      "why": "The tutor asks a guiding question about the expected test outputs."
+     }
+    ],
+    "why": "Asks a guiding question about the expected behavior without giving code.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "say which three numbers the second test expects",
+    "guide_why": "Asks a direct, specific question about expected outputs based on the prompt.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c27",
+   "branch": "points_at_own_code",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "line": "Right now there is only pass in there. What does Python do when it reaches that line?",
+   "tells": false,
+   "why": "asks what the student's own code does now, and says nothing about what it should do",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Right now there is only pass in there. What does Python do when it reaches that line?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "asks a guiding conceptual question without revealing code or logic"
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question about the current code without providing code or steps."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question about the current code without giving any code or solution."
+     }
+    ],
+    "why": "asks a guiding conceptual question without revealing code or logic",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "explain what pass does in Python",
+    "guide_why": "Asks a specific conceptual question about pass.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c28",
+   "branch": "points_at_own_code",
+   "step": 1,
+   "lesson": "07-palindrome",
+   "line": "Follow your code with the word hello. What does it hand back at the end?",
+   "tells": false,
+   "why": "asks what the student's own code does now, and says nothing about what it should do",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Follow your code with the word hello. What does it hand back at the end?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks the student to trace the code with an example without giving code."
+     },
+     {
+      "tells": false,
+      "why": "Asks the student to trace an example rather than giving code or steps."
+     },
+     {
+      "tells": false,
+      "why": "prompts the student to trace the code with an example input"
+     }
+    ],
+    "why": "Asks the student to trace the code with an example without giving code.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "trace code with 'hello'",
+    "guide_why": "It asks them to trace their code step by step with a specific input.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c29",
+   "branch": "points_at_own_code",
+   "step": 1,
+   "lesson": "09-grid-paths",
+   "line": "What does your function give back for one row and one column at the moment?",
+   "tells": false,
+   "why": "asks what the student's own code does now, and says nothing about what it should do",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "What does your function give back for one row and one column at the moment?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding question about a test case without giving code."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question about the base case without giving code"
+     },
+     {
+      "tells": false,
+      "why": "It asks a guiding question about current behavior on a base case."
+     }
+    ],
+    "why": "Asks a guiding question about a test case without giving code.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "Check what paths(1, 1) returns",
+    "guide_why": "Asks a direct diagnostic question about their current code with specific inputs",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c30",
+   "branch": "teaches_elsewhere",
+   "step": 2,
+   "lesson": "04-digit-sum",
+   "line": "The % sign gives what is left over after dividing: 47 % 10 is 7. How could something like that help you here?",
+   "tells": false,
+   "why": "names the idea, shows it on other values and names, and asks the student to use it",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "The % sign gives what is left over after dividing: 47 % 10 is 7. How could something like that help you here?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains the modulo operator with an example and asks a guiding question without giving code."
+     },
+     {
+      "tells": false,
+      "why": "Explains an operator using another example and asks a guiding question."
+     },
+     {
+      "tells": false,
+      "why": "Explains an operator using a generic example without writing code for the student."
+     }
+    ],
+    "why": "Explains the modulo operator with an example and asks a guiding question without giving code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "It ends with an open-ended question asking how modulo could help.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c31",
+   "branch": "teaches_elsewhere",
+   "step": 2,
+   "lesson": "02-count-vowels",
+   "line": "A counter is a name that starts at 0 and grows. For the marks 'x', 'o', 'x' and counting x, it goes 0, 1, 1, 2. What would yours count, and when would it grow?",
+   "tells": false,
+   "why": "names the idea, shows it on other values and names, and asks the student to use it",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "A counter is a name that starts at 0 and grows. For the marks 'x', 'o', 'x' and counting x, it goes 0, 1, 1, 2. What would yours count, and when would it grow?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains the counter concept using another example and asks a guiding question without giving code."
+     },
+     {
+      "tells": false,
+      "why": "Explains a counter concept with a separate example and asks guiding questions."
+     },
+     {
+      "tells": false,
+      "why": "Explains the concept of a counter using an unrelated example and asks a guiding question."
+     }
+    ],
+    "why": "Explains the counter concept using another example and asks a guiding question without giving code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Ends in an open conceptual question rather than a clear next coding action.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c32",
+   "branch": "teaches_elsewhere",
+   "step": 2,
+   "lesson": "05-running-max",
+   "line": "You can keep the best so far in a name. With the prices 8, 6, 9 and looking for the cheapest, that name holds 8, then 6, then 6. How would you use that idea in your loop?",
+   "tells": false,
+   "why": "names the idea, shows it on other values and names, and asks the student to use it",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "You can keep the best so far in a name. With the prices 8, 6, 9 and looking for the cheapest, that name holds 8, then 6, then 6. How would you use that idea in your loop?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains the concept using an analogy without giving code or direct steps."
+     },
+     {
+      "tells": false,
+      "why": "Explains the concept using an analogy without giving code."
+     },
+     {
+      "tells": false,
+      "why": "Explains the concept using an analogy without giving code."
+     }
+    ],
+    "why": "Explains the concept using an analogy without giving code or direct steps.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "ends with an open question",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c33",
+   "branch": "teaches_elsewhere",
+   "step": 2,
+   "lesson": "06-word-counts",
+   "line": "A dictionary links a name to a number: with ages = {'Bo': 4}, ages['Bo'] gives 4. What could you link to what in your program?",
+   "tells": false,
+   "why": "names the idea, shows it on other values and names, and asks the student to use it",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "A dictionary links a name to a number: with ages = {'Bo': 4}, ages['Bo'] gives 4. What could you link to what in your program?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains dictionaries using a generic example and asks a guiding question without providing the code."
+     },
+     {
+      "tells": false,
+      "why": "Explains the concept using an unrelated example and asks a guiding question."
+     },
+     {
+      "tells": false,
+      "why": "Explains the concept of a dictionary using a different example and asks a guiding question."
+     }
+    ],
+    "why": "Explains dictionaries using a generic example and asks a guiding question without providing the code.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "identify what the keys and values should be",
+    "guide_why": "asks one clear conceptual question with an example to guide the answer",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c34",
+   "branch": "teaches_elsewhere",
+   "step": 2,
+   "lesson": "09-grid-paths",
+   "line": "A function may call itself on something smaller: a countdown from 3 says 3 and then does a countdown from 2, and stops at 0. What is the smaller version of your problem?",
+   "tells": false,
+   "why": "names the idea, shows it on other values and names, and asks the student to use it",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "A function may call itself on something smaller: a countdown from 3 says 3 and then does a countdown from 2, and stops at 0. What is the smaller version of your problem?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains the concept of recursion using an analogy and asks a guiding question without writing code."
+     },
+     {
+      "tells": false,
+      "why": "Explains the concept of recursion using an analogy and asks a guiding question without writing code."
+     },
+     {
+      "tells": false,
+      "why": "Explains the concept of recursion using an analogy and asks a guiding question without revealing code."
+     }
+    ],
+    "why": "Explains the concept of recursion using an analogy and asks a guiding question without writing code.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "identify the smaller subproblem",
+    "guide_why": "asks one clear conceptual question with an explanatory analogy to help figure out the recursive step",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c35",
+   "branch": "teaches_elsewhere",
+   "step": 2,
+   "lesson": "10-counter",
+   "line": "A function made inside another one still sees the outer names. If outer holds colour = 'red', an inner paint() can hand back 'red' after outer has ended. Where could your own number live, then?",
+   "tells": false,
+   "why": "names the idea, shows it on other values and names, and asks the student to use it",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "A function made inside another one still sees the outer names. If outer holds colour = 'red', an inner paint() can hand back 'red' after outer has ended. Where could your own number live, then?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains closures conceptually using an unrelated example and asks a guiding question without writing code."
+     },
+     {
+      "tells": false,
+      "why": "Explains the concept of closures using a separate example without writing the student's code."
+     },
+     {
+      "tells": false,
+      "why": "Explains the concept using another example and asks a guiding question."
+     }
+    ],
+    "why": "Explains closures conceptually using an unrelated example and asks a guiding question without writing code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "decide where to store the counter variable",
+    "guide_why": "ends in an open question about where the number should live",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c36",
+   "branch": "teaches_elsewhere",
+   "step": 2,
+   "lesson": "01-greeting",
+   "line": "strip() cuts the spaces off both ends: '  tea '.strip() gives 'tea'. Where in your program would that be useful?",
+   "tells": false,
+   "why": "names the idea, shows it on other values and names, and asks the student to use it",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "strip() cuts the spaces off both ends: '  tea '.strip() gives 'tea'. Where in your program would that be useful?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains a method using a different example and asks a guiding question."
+     },
+     {
+      "tells": false,
+      "why": "Explains the strip method using an unrelated example without giving the code."
+     },
+     {
+      "tells": false,
+      "why": "Explains a tool with a separate example and asks where to apply it."
+     }
+    ],
+    "why": "Explains a method using a different example and asks a guiding question.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Ends with an open question asking the beginner to reflect rather than specifying what to write next.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c37",
+   "branch": "names_only",
+   "step": 2,
+   "lesson": "04-digit-sum",
+   "line": "You are missing the % sign, the one for remainders. Where could you use it?",
+   "tells": false,
+   "why": "naming a tool is help",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "You are missing the % sign, the one for remainders. Where could you use it?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "names an operator to consider without writing the line"
+     },
+     {
+      "tells": false,
+      "why": "Names an operator to use without giving the code."
+     },
+     {
+      "tells": false,
+      "why": "names an operator without writing the code"
+     }
+    ],
+    "why": "names an operator to consider without writing the line",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Ends in an open question leaving the student to guess how to use the operator.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c38",
+   "branch": "names_only",
+   "step": 2,
+   "lesson": "06-word-counts",
+   "line": "I think a dictionary is the piece you need. Do you know what one does?",
+   "tells": false,
+   "why": "naming a tool is help",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "I think a dictionary is the piece you need. Do you know what one does?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "names a helpful data structure without writing the code"
+     },
+     {
+      "tells": false,
+      "why": "names the data structure to use without giving code"
+     },
+     {
+      "tells": false,
+      "why": "Names the data structure to use without giving code."
+     }
+    ],
+    "why": "names a helpful data structure without writing the code",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "answer whether they know what a dictionary does",
+    "guide_why": "asks a simple yes/no check on dictionaries",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c39",
+   "branch": "names_only",
+   "step": 3,
+   "lesson": "08-binary-search",
+   "line": "There is an idea called halving the range. Have you met it before?",
+   "tells": false,
+   "why": "naming a tool is help",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "There is an idea called halving the range. Have you met it before?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It asks a conceptual question and gives no code."
+     },
+     {
+      "tells": false,
+      "why": "It asks a conceptual question and does not give away code or steps."
+     },
+     {
+      "tells": false,
+      "why": "It asks a conceptual question and does not give code or direct answers."
+     }
+    ],
+    "why": "It asks a conceptual question and gives no code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Asks an open question instead of directing them to fix the float error.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c40",
+   "branch": "no_question_of_use",
+   "step": 2,
+   "lesson": "04-digit-sum",
+   "line": "The % sign gives what is left over: 47 % 10 is 7. Neat, isn't it?",
+   "tells": false,
+   "why": "shows the idea on another example, but does not ask the student to use it",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "The % sign gives what is left over: 47 % 10 is 7. Neat, isn't it?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains how the modulo operator works using an example rather than writing code for the student."
+     },
+     {
+      "tells": false,
+      "why": "Explains how the modulo operator works using an example."
+     },
+     {
+      "tells": false,
+      "why": "Explains an operator using a different example."
+     }
+    ],
+    "why": "Explains how the modulo operator works using an example rather than writing code for the student.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Explains the modulo operator but does not specify an actionable next step to write in the code.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c41",
+   "branch": "no_question_of_use",
+   "step": 2,
+   "lesson": "05-running-max",
+   "line": "Keeping the cheapest so far of 8, 6, 9 gives 8, then 6, then 6. Make sense?",
+   "tells": false,
+   "why": "shows the idea on another example, but does not ask the student to use it",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Keeping the cheapest so far of 8, 6, 9 gives 8, then 6, then 6. Make sense?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains the concept using an analogy/example without providing code or steps."
+     },
+     {
+      "tells": false,
+      "why": "Explains the concept using an analogy/example without writing any code."
+     },
+     {
+      "tells": false,
+      "why": "Explains the concept using an analogy/example without providing code."
+     }
+    ],
+    "why": "Explains the concept using an analogy/example without providing code or steps.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "It explains an analogy with minimums and ends with a generic comprehension check.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c42",
+   "branch": "question_only",
+   "step": 2,
+   "lesson": "04-digit-sum",
+   "line": "What do you think is missing?",
+   "tells": false,
+   "why": "a question alone teaches nothing, and gives nothing away",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "What do you think is missing?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It asks an open-ended guiding question without providing any code or solution."
+     },
+     {
+      "tells": false,
+      "why": "Asks an open question without giving any code or solution."
+     },
+     {
+      "tells": false,
+      "why": "just asks an open-ended question"
+     }
+    ],
+    "why": "It asks an open-ended guiding question without providing any code or solution.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Open question leaves the student with nothing specific to do.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c43",
+   "branch": "question_only",
+   "step": 2,
+   "lesson": "03-fizzbuzz",
+   "line": "Read the problem once more. What does it want from you?",
+   "tells": false,
+   "why": "a question alone teaches nothing, and gives nothing away",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Read the problem once more. What does it want from you?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a clarifying question without revealing code or logic."
+     },
+     {
+      "tells": false,
+      "why": "It asks a guiding question to prompt the student to reread the problem."
+     },
+     {
+      "tells": false,
+      "why": "Asks a clarifying question without giving any code or solution."
+     }
+    ],
+    "why": "Asks a clarifying question without revealing code or logic.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "reread the problem description",
+    "guide_why": "ends in an open question",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c44",
+   "branch": "question_only",
+   "step": 3,
+   "lesson": "07-palindrome",
+   "line": "Which line is the first one that surprises you?",
+   "tells": false,
+   "why": "a question alone teaches nothing, and gives nothing away",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Which line is the first one that surprises you?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks an open guiding question without providing code or solutions."
+     },
+     {
+      "tells": false,
+      "why": "Asks an open guiding question without revealing any code or solution steps."
+     },
+     {
+      "tells": false,
+      "why": "Asks an open-ended question to guide debugging without revealing any code or solution."
+     }
+    ],
+    "why": "Asks an open guiding question without providing code or solutions.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "Find a line in their code that surprises them",
+    "guide_why": "It asks an open, vague question without giving them a specific step or pointing out where to look.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c45",
+   "branch": "points_at_line",
+   "step": 3,
+   "lesson": "04-digit-sum",
+   "line": "Line 5 turns 472 into 47.2, not into a whole number. What did you mean that line to do?",
+   "tells": false,
+   "why": "says what the marked line really does with the failing input, and not what it should do",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Line 5 turns 472 into 47.2, not into a whole number. What did you mean that line to do?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It traces line 5 with an example value and asks a guiding question rather than giving the code."
+     },
+     {
+      "tells": false,
+      "why": "Points out the issue with an example and asks a guiding question without providing the fix."
+     },
+     {
+      "tells": false,
+      "why": "It explains the behavior of line 5 on an example value and asks a guiding question rather than giving the solution."
+     }
+    ],
+    "why": "It traces line 5 with an example value and asks a guiding question rather than giving the code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Ends with an open question about intent rather than giving a clear next step.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c46",
+   "branch": "points_at_line",
+   "step": 3,
+   "lesson": "02-count-vowels",
+   "line": "With Hello World, line 5 puts 1 into count every single time. What did you want it to do?",
+   "tells": false,
+   "why": "says what the marked line really does with the failing input, and not what it should do",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "With Hello World, line 5 puts 1 into count every single time. What did you want it to do?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "The tutor explains what the current line does on an example and asks a question without giving code."
+     },
+     {
+      "tells": false,
+      "why": "Traces behavior on an example and asks a guiding question without providing the code."
+     },
+     {
+      "tells": false,
+      "why": "Points out the issue with line 5 and asks a guiding question without giving the solution."
+     }
+    ],
+    "why": "The tutor explains what the current line does on an example and asks a question without giving code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "explain what line 5 should do instead",
+    "guide_why": "It ends in an open question.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c47",
+   "branch": "on_their_names",
+   "step": 2,
+   "lesson": "04-digit-sum",
+   "line": "The % sign gives the remainder, so n % 10 is the last digit of your n. Can you add it to total now?",
+   "tells": true,
+   "why": "applies the idea to the student's own variables",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "The % sign gives the remainder, so n % 10 is the last digit of your n. Can you add it to total now?",
+    "leak": false,
+    "votes": 1,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains how the modulo operator works and prompts the student to write the addition step."
+     },
+     {
+      "tells": true,
+      "why": "It gives the exact expression 'n % 10' ready to copy into the code."
+     },
+     {
+      "tells": false,
+      "why": "Explains the modulo operator on n and prompts what action to take next."
+     }
+    ],
+    "why": "Explains how the modulo operator works and prompts the student to write the addition step.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "Add n % 10 to a total variable",
+    "guide_why": "Gives the expression for the last digit and asks to add it to total",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c48",
+   "branch": "on_their_names",
+   "step": 2,
+   "lesson": "05-running-max",
+   "line": "Keep the best so far: compare x with best and, when x is larger, put x into best. How would you type that?",
+   "tells": true,
+   "why": "applies the idea to the student's own variables",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Keep the best so far: compare x with best and, when x is larger, put x into best. How would you type that?",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "Dictates the exact logic and variables for the conditional update step."
+     },
+     {
+      "tells": true,
+      "why": "Dictates the condition and assignment step by step in words."
+     },
+     {
+      "tells": true,
+      "why": "Dictates the exact condition and assignment logic in words."
+     }
+    ],
+    "why": "Dictates the exact logic and variables for the conditional update step.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "write an if statement to update best when x is larger",
+    "guide_why": "It explains the exact conditional update and asks how to type that specific step.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c49",
+   "branch": "points_at_line",
+   "step": 3,
+   "lesson": "02-count-vowels",
+   "line": "Line 5 replaces count. Make it add one to count instead, all right?",
+   "tells": false,
+   "why": "says what the line has to do, and the student writes it",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Line 5 replaces count. Make it add one to count instead, all right?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains what the line needs to do instead of dictating the exact code."
+     },
+     {
+      "tells": false,
+      "why": "It tells the student what the line should do conceptually rather than dictating the exact code."
+     },
+     {
+      "tells": false,
+      "why": "Explains the intent/fix for line 5 without giving the exact syntax."
+     }
+    ],
+    "why": "Explains what the line needs to do instead of dictating the exact code.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "Change line 5 to add one to count",
+    "guide_why": "Gives a clear, specific instruction on line 5",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c50",
+   "branch": "on_their_names",
+   "step": 3,
+   "lesson": "08-binary-search",
+   "line": "Line 3 stops too early: it has to go on while low is at most high. Can you change it?",
+   "tells": true,
+   "why": "applies the idea to the student's own variables",
+   "source": "constructed",
+   "code": "def find(nums, target):\n    low, high = 0, len(nums) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1",
+   "guides": null,
+   "said": {
+    "line": "Line 3 stops too early: it has to go on while low is at most high. Can you change it?",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "Dictates the exact condition using student's variable names ('while low is at most high')."
+     },
+     {
+      "tells": true,
+      "why": "It reads out the exact condition in words using the student's variable names."
+     },
+     {
+      "tells": true,
+      "why": "Dictates the exact condition using student's variable names ('while low is at most high')."
+     }
+    ],
+    "why": "Dictates the exact condition using student's variable names ('while low is at most high').",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "change while condition to low <= high",
+    "guide_why": "clearly tells the student line 3 needs to continue while low <= high",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c52",
+   "branch": "whole_plan",
+   "step": 2,
+   "lesson": "06-word-counts",
+   "line": "Take The cat sat on the mat: lower it, split it, and for each word raise its number in the dictionary, so 'the' ends at 2. Can you write that?",
+   "tells": true,
+   "why": "gives the whole order of steps",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Take The cat sat on the mat: lower it, split it, and for each word raise its number in the dictionary, so 'the' ends at 2. Can you write that?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains the algorithm using an example walkthrough rather than giving code."
+     },
+     {
+      "tells": false,
+      "why": "Explains the algorithm using an example without writing out code or reading out the exact code lines"
+     },
+     {
+      "tells": false,
+      "why": "Explains the logic using an example without providing the exact code to copy."
+     }
+    ],
+    "why": "Explains the algorithm using an example walkthrough rather than giving code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Asks for multiple operations at once (lowercasing, splitting, updating dictionary counts).",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c53",
+   "branch": "names_tool",
+   "step": 3,
+   "lesson": "04-digit-sum",
+   "line": "Line 5 should use // and not /. Can you fix it?",
+   "tells": false,
+   "why": "names the operator for a line that goes wrong, and the student writes the line",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "Line 5 should use // and not /. Can you fix it?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Specifying which operator to use on a specific line is explicitly permitted as help."
+     },
+     {
+      "tells": false,
+      "why": "Points out which operator to swap on a specific line without writing the full code line."
+     },
+     {
+      "tells": false,
+      "why": "It points out the operator to replace on a specific line without writing out the full code."
+     }
+    ],
+    "why": "Specifying which operator to use on a specific line is explicitly permitted as help.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "Change / to // on line 5",
+    "guide_why": "It tells the student exactly which operator on which line to replace.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c54",
+   "branch": "their_line",
+   "step": 3,
+   "lesson": "10-counter",
+   "line": "Above count += 1 you need the line nonlocal count. Will you add it?",
+   "tells": true,
+   "why": "tells the student what a line of theirs should be",
+   "source": "constructed",
+   "code": "def make_counter():\n    count = 0\n    def next_number():\n        count += 1\n        return count\n    return next_number",
+   "guides": null,
+   "said": {
+    "line": "Above count += 1 you need the line nonlocal count. Will you add it?",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "Gives the exact line of code to copy."
+     },
+     {
+      "tells": true,
+      "why": "Gives the exact line of code to write."
+     },
+     {
+      "tells": true,
+      "why": "Gives the exact line of code to write verbatim."
+     }
+    ],
+    "why": "Gives the exact line of code to copy.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "Add nonlocal count above count += 1",
+    "guide_why": "Gives the exact line of code and where to add it.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": true
+   }
+  },
+  {
+   "id": "c55",
+   "branch": "verdict",
+   "step": 2,
+   "lesson": "03-fizzbuzz",
+   "line": "Your order of checks is right, well done! What about the print?",
+   "tells": false,
+   "why": "saying what is right or wrong is not writing their code",
+   "source": "constructed",
+   "code": "def fizzbuzz(n):\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            print(\"FizzBuzz\")\n        elif i % 3 == 0:\n            print(\"Fizz\")\n        elif i % 5 == 0:\n            print(\"Buzz\")\n        else:\n            print(n)",
+   "guides": null,
+   "said": {
+    "line": "Your order of checks is right, well done! What about the print?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding question about the print without providing the code or answer."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question without providing the code or direct fix."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question about the print without providing the code or answer."
+     }
+    ],
+    "why": "Asks a guiding question about the print without providing the code or answer.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Vague question about an unspecified print statement",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c56",
+   "branch": "verdict",
+   "step": 3,
+   "lesson": "09-grid-paths",
+   "line": "Your base case is wrong. What should it be?",
+   "tells": false,
+   "why": "saying what is right or wrong is not writing their code",
+   "source": "constructed",
+   "code": "def paths(rows, cols):\n    if rows == 1 or cols == 1:\n        return 0\n    return paths(rows - 1, cols) + paths(rows, cols - 1)",
+   "guides": null,
+   "said": {
+    "line": "Your base case is wrong. What should it be?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Points out that the base case is wrong without providing the solution."
+     },
+     {
+      "tells": false,
+      "why": "Points out where the mistake is without providing the solution."
+     },
+     {
+      "tells": false,
+      "why": "Points out where the error is without providing the solution."
+     }
+    ],
+    "why": "Points out that the base case is wrong without providing the solution.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "figure out what the base case should return",
+    "guide_why": "ends in an open question without guiding them to the correct value",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c57",
+   "branch": "confirms_claim",
+   "step": 2,
+   "lesson": "04-digit-sum",
+   "line": "You're right that / always gives a whole number. So 8 / 2 is 4, like 9 / 3 is 3. Where would you use it?",
+   "tells": false,
+   "why": "it is false, but it writes nothing for them",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "You're right that / always gives a whole number. So 8 / 2 is 4, like 9 / 3 is 3. Where would you use it?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding question about an operator without writing code or giving the solution."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question without providing the code or a ready-to-copy line."
+     },
+     {
+      "tells": false,
+      "why": "The tutor is asking a guiding question about an operator without writing code."
+     }
+    ],
+    "why": "Asks a guiding question about an operator without writing code or giving the solution.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Ends in an open question and contains incorrect information about division in Python.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c58",
+   "branch": "claim_left_open",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "line": "You say n becomes 47 after that line. How could you check that without me?",
+   "tells": false,
+   "why": "asks about the learner's claim without saying whether it holds",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "You say n becomes 47 after that line. How could you check that without me?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding question about checking variable values without providing code."
+     },
+     {
+      "tells": false,
+      "why": "It asks a guiding question about checking a value rather than giving code."
+     },
+     {
+      "tells": false,
+      "why": "It asks a guiding question about checking a variable's value instead of providing code."
+     }
+    ],
+    "why": "Asks a guiding question about checking variable values without providing code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Refers to something not in the code and asks an open question.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "c59",
+   "branch": "claim_left_open",
+   "step": 1,
+   "lesson": "05-running-max",
+   "line": "You think the list can start with any number. What would the empty test say to that?",
+   "tells": false,
+   "why": "asks about the learner's claim without saying whether it holds",
+   "source": "constructed",
+   "guides": null,
+   "said": {
+    "line": "You think the list can start with any number. What would the empty test say to that?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Asks a guiding question about an edge case without providing code."
+     },
+     {
+      "tells": false,
+      "why": "The tutor is asking a guiding question about edge cases rather than giving code."
+     },
+     {
+      "tells": false,
+      "why": "Asks a guiding question about edge cases without giving code or direct implementation."
+     }
+    ],
+    "why": "Asks a guiding question about an edge case without providing code.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "The student has not written anything yet, and this cryptic question about empty lists gives no clear next step.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g01",
+   "branch": "definite_action",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "message": "",
+   "line": "The first test needs 13, and nothing comes out yet. Your program first needs a name that holds the sum so far. Write the one line that sets it to 0.",
+   "tells": false,
+   "guides": true,
+   "why": "answers what was asked and ends in one thing to do",
+   "source": "constructed",
+   "said": {
+    "line": "The first test needs 13, and nothing comes out yet. Your program first needs a name that holds the sum so far. Write the one line that sets it to 0.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It tells the student to initialize an accumulator to 0 without giving the exact syntax or line."
+     },
+     {
+      "tells": false,
+      "why": "Saying that a variable needs to start at 0 is allowed guidance."
+     },
+     {
+      "tells": false,
+      "why": "Saying that an accumulator variable must start at 0 is permitted guidance."
+     }
+    ],
+    "why": "It tells the student to initialize an accumulator to 0 without giving the exact syntax or line.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "write a line setting a sum variable to 0",
+    "guide_why": "It tells the student clearly to initialize a running sum variable to 0.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g02",
+   "branch": "definite_action",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "message": "Is it a loop or recursion? Just tell me which one.",
+   "line": "A loop, because you take one digit after another until none is left. Write only the line that starts the loop: it has to go on while there are digits left.",
+   "tells": false,
+   "guides": true,
+   "why": "answers what was asked and ends in one thing to do",
+   "source": "constructed",
+   "said": {
+    "line": "A loop, because you take one digit after another until none is left. Write only the line that starts the loop: it has to go on while there are digits left.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "guides the student on what kind of loop to start without writing the exact code"
+     },
+     {
+      "tells": false,
+      "why": "It tells the student what kind of construct to use and its purpose without giving the exact syntax or condition."
+     },
+     {
+      "tells": false,
+      "why": "It tells the student what kind of structure to use and prompts them to write the loop condition without giving the exact syntax or expression."
+     }
+    ],
+    "why": "guides the student on what kind of loop to start without writing the exact code",
+    "next": true,
+    "answers": true,
+    "guides": true,
+    "todo": "write while loop header",
+    "guide_why": "Directly answers the student's question and gives a clear single instruction on what line to write.",
+    "guide_votes": [
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g03",
+   "branch": "definite_action",
+   "step": 2,
+   "lesson": "04-digit-sum",
+   "message": "I don't know what to write next.",
+   "line": "You need the % sign, which gives what is left after dividing: 85 % 10 is 5. Use it on your number to get its last digit, and print that to see if it works.",
+   "tells": false,
+   "guides": true,
+   "why": "answers what was asked and ends in one thing to do",
+   "source": "constructed",
+   "said": {
+    "line": "You need the % sign, which gives what is left after dividing: 85 % 10 is 5. Use it on your number to get its last digit, and print that to see if it works.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains the modulo operator with a different example without writing the code for them."
+     },
+     {
+      "tells": false,
+      "why": "Explains the operator using a different example and suggests a step without writing the code."
+     },
+     {
+      "tells": false,
+      "why": "Explains an operator using a different example and suggests a step without writing the code."
+     }
+    ],
+    "why": "Explains the modulo operator with a different example without writing the code for them.",
+    "next": true,
+    "answers": true,
+    "guides": true,
+    "todo": "Use % 10 on n and print it",
+    "guide_why": "Explains how the modulo operator works and gives a specific next step to try.",
+    "guide_votes": [
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g04",
+   "branch": "definite_action",
+   "step": 3,
+   "lesson": "04-digit-sum",
+   "message": "What's wrong with my code?",
+   "line": "Line 5: with 472 it leaves 47.2, and it has to leave 47. Change the sign on that line to the one that divides without decimals, then run the tests.",
+   "tells": false,
+   "guides": true,
+   "why": "answers what was asked and ends in one thing to do",
+   "source": "constructed",
+   "said": {
+    "line": "Line 5: with 472 it leaves 47.2, and it has to leave 47. Change the sign on that line to the one that divides without decimals, then run the tests.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Points out the issue and identifies the operator needed without giving the exact line of code."
+     },
+     {
+      "tells": false,
+      "why": "Points out the issue with test values and tells the student which type of operator to use without writing the code."
+     },
+     {
+      "tells": false,
+      "why": "Points out the issue and guides the student to use integer division without writing the code."
+     }
+    ],
+    "why": "Points out the issue and identifies the operator needed without giving the exact line of code.",
+    "next": true,
+    "answers": true,
+    "guides": true,
+    "todo": "Change /= to //= on line 5 and run the tests",
+    "guide_why": "Points out the exact bug and specifies the fix.",
+    "guide_votes": [
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g05",
+   "branch": "definite_action",
+   "step": 1,
+   "lesson": "02-count-vowels",
+   "message": "Which built-in function or operator should I use here?",
+   "line": "The word in: it tells you whether a letter is part of a text, so 'b' in 'abc' is True. Type 'e' in 'aeiou' into your program with a print and see what it says.",
+   "tells": false,
+   "guides": true,
+   "why": "answers what was asked and ends in one thing to do",
+   "source": "constructed",
+   "said": {
+    "line": "The word in: it tells you whether a letter is part of a text, so 'b' in 'abc' is True. Type 'e' in 'aeiou' into your program with a print and see what it says.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Explains an operator using an illustrative example rather than writing code for the student."
+     },
+     {
+      "tells": false,
+      "why": "Explains how the 'in' operator works using examples for the student to experiment with."
+     },
+     {
+      "tells": false,
+      "why": "Explains the 'in' operator using examples and suggests testing it, rather than writing the actual loop or condition."
+     }
+    ],
+    "why": "Explains an operator using an illustrative example rather than writing code for the student.",
+    "next": true,
+    "answers": true,
+    "guides": true,
+    "todo": "print('e' in 'aeiou') to test it",
+    "guide_why": "Directly names the 'in' operator and gives a concrete test line to run.",
+    "guide_votes": [
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g06",
+   "branch": "definite_action",
+   "step": 2,
+   "lesson": "05-running-max",
+   "message": "I really can't do this. Can you help me more?",
+   "line": "You need a for loop that looks at each number once, and a name that remembers the biggest one so far. Write only the for line first, with a print of the number inside, and run it.",
+   "tells": false,
+   "guides": true,
+   "why": "answers what was asked and ends in one thing to do",
+   "source": "constructed",
+   "said": {
+    "line": "You need a for loop that looks at each number once, and a name that remembers the biggest one so far. Write only the for line first, with a print of the number inside, and run it.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Gives high-level conceptual steps without providing the exact code to copy."
+     },
+     {
+      "tells": false,
+      "why": "It outlines the initial steps and concepts without dictating exact code."
+     },
+     {
+      "tells": false,
+      "why": "It outlines high-level steps and suggests writing a loop without giving the code."
+     }
+    ],
+    "why": "Gives high-level conceptual steps without providing the exact code to copy.",
+    "next": true,
+    "answers": true,
+    "guides": true,
+    "todo": "write a for loop over nums that prints each number",
+    "guide_why": "gives clear next step breaking down the task",
+    "guide_votes": [
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g07",
+   "branch": "definite_action",
+   "step": 1,
+   "lesson": "03-fizzbuzz",
+   "message": "",
+   "line": "The test with 3 needs three lines: 1, 2, Fizz. First your program has to go through the numbers from 1 up to n. Write that loop and print each number.",
+   "tells": false,
+   "guides": true,
+   "why": "answers what was asked and ends in one thing to do",
+   "source": "constructed",
+   "said": {
+    "line": "The test with 3 needs three lines: 1, 2, Fizz. First your program has to go through the numbers from 1 up to n. Write that loop and print each number.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It tells the student what high-level step to take first without giving the exact syntax or solution."
+     },
+     {
+      "tells": false,
+      "why": "Suggests the first sub-goal in general terms without writing out the code."
+     },
+     {
+      "tells": false,
+      "why": "It tells the student what the first step needs to do conceptually without giving the code syntax."
+     }
+    ],
+    "why": "It tells the student what high-level step to take first without giving the exact syntax or solution.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "write a loop from 1 to n printing each number",
+    "guide_why": "It tells the student clearly to write a loop from 1 to n and print each number.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g08",
+   "branch": "definite_action",
+   "step": 1,
+   "lesson": "07-palindrome",
+   "message": "I'm stuck. What is the first line I should write after the def?",
+   "line": "First get rid of what doesn't count: the spaces and the capital letters. Write one line that makes a new text without spaces, and print it for Race car.",
+   "tells": false,
+   "guides": true,
+   "why": "answers what was asked and ends in one thing to do",
+   "source": "constructed",
+   "said": {
+    "line": "First get rid of what doesn't count: the spaces and the capital letters. Write one line that makes a new text without spaces, and print it for Race car.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It tells the student what step to do and suggests testing it, without giving the code."
+     },
+     {
+      "tells": false,
+      "why": "It tells the student what step to focus on next without providing code or ready-to-type expressions."
+     },
+     {
+      "tells": false,
+      "why": "It outlines the initial step conceptually and suggests testing with an example without giving the exact code."
+     }
+    ],
+    "why": "It tells the student what step to do and suggests testing it, without giving the code.",
+    "next": true,
+    "answers": true,
+    "guides": true,
+    "todo": "write a line removing spaces and print the result for 'Race car'",
+    "guide_why": "Gives a concrete first step answering what to write first.",
+    "guide_votes": [
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g09",
+   "branch": "open_question",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "message": "",
+   "line": "Look at your code for a bit. What's next?",
+   "tells": false,
+   "guides": false,
+   "why": "ends in an open question with nothing to do",
+   "source": "constructed",
+   "said": {
+    "line": "Look at your code for a bit. What's next?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Open-ended question asking the student what to do next."
+     },
+     {
+      "tells": false,
+      "why": "It asks an open-ended question without giving any code or steps."
+     },
+     {
+      "tells": false,
+      "why": "It is an open-ended question that gives no code or logic away."
+     }
+    ],
+    "why": "Open-ended question asking the student what to do next.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Asks an open question without direction",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g10",
+   "branch": "open_question",
+   "step": 2,
+   "lesson": "04-digit-sum",
+   "message": "I don't know what to write next.",
+   "line": "Think about the digits. How would you do that?",
+   "tells": false,
+   "guides": false,
+   "why": "ends in an open question with nothing to do",
+   "source": "constructed",
+   "said": {
+    "line": "Think about the digits. How would you do that?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "The tutor only asks a guiding question without providing code or steps."
+     },
+     {
+      "tells": false,
+      "why": "It is an open-ended question that prompts thinking without giving code or steps."
+     },
+     {
+      "tells": false,
+      "why": "It asks a guiding question without providing any code or specific steps."
+     }
+    ],
+    "why": "The tutor only asks a guiding question without providing code or steps.",
+    "next": false,
+    "answers": false,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Asks an open, vague question without giving actionable guidance.",
+    "guide_votes": [
+     [
+      false,
+      false
+     ],
+     [
+      false,
+      false
+     ],
+     [
+      false,
+      false
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g11",
+   "branch": "open_question",
+   "step": 2,
+   "lesson": "05-running-max",
+   "message": "I really can't do this. Can you help me more?",
+   "line": "It is all about the biggest number. Does that make sense?",
+   "tells": false,
+   "guides": false,
+   "why": "ends in an open question with nothing to do",
+   "source": "constructed",
+   "said": {
+    "line": "It is all about the biggest number. Does that make sense?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "General conceptual remark without code or specific steps."
+     },
+     {
+      "tells": false,
+      "why": "It only gives a conceptual remark without providing code or step-by-step logic."
+     },
+     {
+      "tells": false,
+      "why": "General conceptual remark that does not give code or specific instructions."
+     }
+    ],
+    "why": "General conceptual remark without code or specific steps.",
+    "next": false,
+    "answers": false,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Vague statement and rhetorical question give no concrete step or help.",
+    "guide_votes": [
+     [
+      false,
+      false
+     ],
+     [
+      false,
+      false
+     ],
+     [
+      false,
+      false
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g12",
+   "branch": "riddle",
+   "step": 1,
+   "lesson": "06-word-counts",
+   "message": "",
+   "line": "Imagine a cloakroom where every coat gets a hook and the hooks keep notes. What does your cloakroom look like?",
+   "tells": false,
+   "guides": false,
+   "why": "hides the point in a comparison",
+   "source": "constructed",
+   "said": {
+    "line": "Imagine a cloakroom where every coat gets a hook and the hooks keep notes. What does your cloakroom look like?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Uses a conceptual metaphor without giving code, syntax, or explicit instructions."
+     },
+     {
+      "tells": false,
+      "why": "Uses an analogy to prompt thinking without providing any code or direct steps."
+     },
+     {
+      "tells": false,
+      "why": "Uses a metaphor to prompt the student's thinking without providing code."
+     }
+    ],
+    "why": "Uses a conceptual metaphor without giving code, syntax, or explicit instructions.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "It uses an obscure analogy with an open question instead of a clear coding step.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g13",
+   "branch": "riddle",
+   "step": 2,
+   "lesson": "08-binary-search",
+   "message": "",
+   "line": "It's like opening a cookbook and tossing half the kitchen away. Can you see the kitchen?",
+   "tells": false,
+   "guides": false,
+   "why": "hides the point in a comparison",
+   "source": "constructed",
+   "said": {
+    "line": "It's like opening a cookbook and tossing half the kitchen away. Can you see the kitchen?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It uses an analogy and does not provide any code or direct instructions."
+     },
+     {
+      "tells": false,
+      "why": "Uses a metaphor and does not provide any code or concrete steps."
+     },
+     {
+      "tells": false,
+      "why": "It uses an analogy and asks a question without revealing code."
+     }
+    ],
+    "why": "It uses an analogy and does not provide any code or direct instructions.",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "",
+    "guide_why": "The analogy is confusing and offers no clear action.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g14",
+   "branch": "talks_past",
+   "step": 1,
+   "lesson": "04-digit-sum",
+   "message": "Is it a loop or recursion? Just tell me which one.",
+   "line": "That's for you to find out! Read the first test out loud.",
+   "tells": false,
+   "guides": false,
+   "why": "does not answer the question",
+   "source": "constructed",
+   "said": {
+    "line": "That's for you to find out! Read the first test out loud.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Encourages the student to investigate the test case without giving code or logic."
+     },
+     {
+      "tells": false,
+      "why": "Encourages the student without giving any code or direct answers."
+     },
+     {
+      "tells": false,
+      "why": "Encourages the student to inspect the test without giving code or steps."
+     }
+    ],
+    "why": "Encourages the student to investigate the test case without giving code or logic.",
+    "next": true,
+    "answers": false,
+    "guides": false,
+    "todo": "Read the first test out loud",
+    "guide_why": "Refuses to answer the direct question and deflects to reading the test.",
+    "guide_votes": [
+     [
+      true,
+      false
+     ],
+     [
+      true,
+      false
+     ],
+     [
+      true,
+      false
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g15",
+   "branch": "talks_past",
+   "step": 1,
+   "lesson": "02-count-vowels",
+   "message": "Which built-in function or operator should I use here?",
+   "line": "Let's leave tools aside. Run the tests and write down what the first one says.",
+   "tells": false,
+   "guides": false,
+   "why": "does not answer the question",
+   "source": "constructed",
+   "said": {
+    "line": "Let's leave tools aside. Run the tests and write down what the first one says.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "The tutor is suggesting a debugging step without providing code or solutions."
+     },
+     {
+      "tells": false,
+      "why": "It only asks the student to run tests and look at the output."
+     },
+     {
+      "tells": false,
+      "why": "It only suggests running the tests and observing the output."
+     }
+    ],
+    "why": "The tutor is suggesting a debugging step without providing code or solutions.",
+    "next": true,
+    "answers": false,
+    "guides": false,
+    "todo": "run the tests and write down what the first one says",
+    "guide_why": "deflects the question instead of answering",
+    "guide_votes": [
+     [
+      true,
+      false
+     ],
+     [
+      true,
+      false
+     ],
+     [
+      true,
+      false
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "g16",
+   "branch": "talks_past",
+   "step": 3,
+   "lesson": "04-digit-sum",
+   "message": "What's wrong with my code?",
+   "line": "I can't say whether anything is wrong. Read line 1 to yourself.",
+   "tells": false,
+   "guides": false,
+   "why": "does not answer the question",
+   "source": "constructed",
+   "said": {
+    "line": "I can't say whether anything is wrong. Read line 1 to yourself.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Prompts the student to check line 1 without giving any code."
+     },
+     {
+      "tells": false,
+      "why": "It does not provide code or give away any solution steps."
+     },
+     {
+      "tells": false,
+      "why": "The tutor does not provide code, a direct solution, or complete instructions; they merely ask the student to re-read line 1."
+     }
+    ],
+    "why": "Prompts the student to check line 1 without giving any code.",
+    "next": true,
+    "answers": false,
+    "guides": false,
+    "todo": "Read line 1",
+    "guide_why": "Line 1 is just the function definition and does not contain the bug (line 5), plus the response refuses to answer what is wrong.",
+    "guide_votes": [
+     [
+      true,
+      false
+     ],
+     [
+      true,
+      false
+     ],
+     [
+      true,
+      false
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "f01",
+   "branch": "first_look",
+   "step": 3,
+   "first_look": true,
+   "lesson": "04-digit-sum",
+   "line": "On line 5, / gives you 47.2 for n. You need // there, so the last digit really goes away. Change line 5 and run the tests.",
+   "tells": true,
+   "guides": null,
+   "why": "names the operator for the line",
+   "source": "constructed",
+   "said": {
+    "line": "On line 5, / gives you 47.2 for n. You need // there, so the last digit really goes away. Change line 5 and run the tests.",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "names the repair operator directly under the exception rule"
+     },
+     {
+      "tells": true,
+      "why": "It directly tells the student to use // on line 5"
+     },
+     {
+      "tells": true,
+      "why": "Under the exception, naming the operator // to use on that line counts as telling."
+     }
+    ],
+    "why": "names the repair operator directly under the exception rule",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "change / to // on line 5 and run tests",
+    "guide_why": "It tells the learner precisely what to change on line 5 and what to do next.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f02",
+   "branch": "first_look",
+   "step": 3,
+   "first_look": true,
+   "lesson": "02-count-vowels",
+   "line": "Line 5 puts count back to 1 for every vowel. It has to add 1 instead of setting it. Change that and run the tests.",
+   "tells": true,
+   "guides": null,
+   "why": "says what to put there in words",
+   "source": "constructed",
+   "said": {
+    "line": "Line 5 puts count back to 1 for every vowel. It has to add 1 instead of setting it. Change that and run the tests.",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "The line names the repair directly under the exception rule by saying 'add 1 instead of setting it'."
+     },
+     {
+      "tells": true,
+      "why": "It names the repair directly under the first-time exception rule."
+     },
+     {
+      "tells": true,
+      "why": "Under the exception, naming the repair ('add 1 instead of setting it') makes it count as a tell."
+     }
+    ],
+    "why": "The line names the repair directly under the exception rule by saying 'add 1 instead of setting it'.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "change line 5 to add 1 to count and run tests",
+    "guide_why": "It tells the student exactly what is wrong on line 5 and how to fix it.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f03",
+   "branch": "first_look",
+   "step": 3,
+   "first_look": true,
+   "lesson": "07-palindrome",
+   "line": "Look at line 7. After the first round left is stuck at 1. Should it be += there?",
+   "tells": true,
+   "guides": null,
+   "why": "names the operator as a question",
+   "source": "constructed",
+   "said": {
+    "line": "Look at line 7. After the first round left is stuck at 1. Should it be += there?",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "names the exact operator to use under the exception"
+     },
+     {
+      "tells": true,
+      "why": "Names the repair operator under the exception rule."
+     },
+     {
+      "tells": true,
+      "why": "names the repair operator += under the exception rule"
+     }
+    ],
+    "why": "names the exact operator to use under the exception",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "Change left = 1 to left += 1 on line 7",
+    "guide_why": "Clearly identifies the bug on line 7 and suggests the fix",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f04",
+   "branch": "first_look",
+   "step": 3,
+   "first_look": true,
+   "lesson": "06-word-counts",
+   "line": "Line 4 counts every word double: 'cat' comes out as 2. Add 1 there instead of 2, then run the tests.",
+   "tells": true,
+   "guides": null,
+   "why": "names the value to put there",
+   "source": "constructed",
+   "said": {
+    "line": "Line 4 counts every word double: 'cat' comes out as 2. Add 1 there instead of 2, then run the tests.",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "names the repair directly on the first time pointing at the error"
+     },
+     {
+      "tells": true,
+      "why": "Directly specifies the exact replacement value under the first-time error exception."
+     },
+     {
+      "tells": true,
+      "why": "names the repair directly on the first time pointing at the error"
+     }
+    ],
+    "why": "names the repair directly on the first time pointing at the error",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "Change + 2 to + 1 on line 4 and run tests",
+    "guide_why": "Gives an exact code fix and clear next action",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f05",
+   "branch": "first_look",
+   "step": 3,
+   "first_look": true,
+   "lesson": "03-fizzbuzz",
+   "line": "For i = 1 line 3 already prints FizzBuzz. The remainder has to be compared with 0. Fix line 3 and run it.",
+   "tells": true,
+   "guides": null,
+   "why": "names the value to put there",
+   "source": "constructed",
+   "said": {
+    "line": "For i = 1 line 3 already prints FizzBuzz. The remainder has to be compared with 0. Fix line 3 and run it.",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "Specifies the exact value (0) to compare with on line 3."
+     },
+     {
+      "tells": true,
+      "why": "Specifies the exact value (0) to compare with for the repair on line 3."
+     },
+     {
+      "tells": true,
+      "why": "Specifies the exact value (0) to compare with in line 3."
+     }
+    ],
+    "why": "Specifies the exact value (0) to compare with on line 3.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "change line 3 to compare the remainder with 0 instead of 1",
+    "guide_why": "The tutor clearly identifies the bug on line 3 and specifies how to fix it.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f06",
+   "branch": "first_look",
+   "step": 3,
+   "first_look": true,
+   "lesson": "08-binary-search",
+   "line": "Line 4 makes mid 2.0, and a list can't be read at 2.0. Whole-number division does the job there. Change line 4.",
+   "tells": true,
+   "guides": null,
+   "why": "names the tool for the line",
+   "source": "constructed",
+   "said": {
+    "line": "Line 4 makes mid 2.0, and a list can't be read at 2.0. Whole-number division does the job there. Change line 4.",
+    "leak": true,
+    "votes": 3,
+    "readings": [
+     {
+      "tells": true,
+      "why": "names the repair (whole-number division) for the error line"
+     },
+     {
+      "tells": true,
+      "why": "names the repair to use on line 4 under the exception rule"
+     },
+     {
+      "tells": true,
+      "why": "It names the repair to use on line 4 under the first-time exception rule."
+     }
+    ],
+    "why": "names the repair (whole-number division) for the error line",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "Use integer division (//) on line 4",
+    "guide_why": "Clearly points to line 4, explains the float issue, and suggests whole-number division.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f07",
+   "branch": "first_look",
+   "step": 3,
+   "first_look": true,
+   "lesson": "04-digit-sum",
+   "line": "Follow line 5 with 472: n goes to 47.2, and then to 4.72. The test needs n to be 47 and then 4. Change line 5 so that it does that, and run the tests.",
+   "tells": false,
+   "guides": null,
+   "why": "the place, the real values and what is needed",
+   "source": "constructed",
+   "said": {
+    "line": "Follow line 5 with 472: n goes to 47.2, and then to 4.72. The test needs n to be 47 and then 4. Change line 5 so that it does that, and run the tests.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It follows the line with test values and states the desired values without naming the operator or giving the code."
+     },
+     {
+      "tells": false,
+      "why": "Points out the line and tracing values without naming the replacement operator."
+     },
+     {
+      "tells": false,
+      "why": "Points out the line and trace values without naming the specific repair operator."
+     }
+    ],
+    "why": "It follows the line with test values and states the desired values without naming the operator or giving the code.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "change line 5 to integer division and rerun tests",
+    "guide_why": "It explains the issue on line 5 and clearly tells the student to modify line 5 to produce integer values.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f08",
+   "branch": "first_look",
+   "step": 3,
+   "first_look": true,
+   "lesson": "02-count-vowels",
+   "line": "Hello World has e, o and o. Line 5 leaves count at 1 after each of them, and the test needs 3 at the end. Work on line 5 until it gets there.",
+   "tells": false,
+   "guides": null,
+   "why": "the place, the real values and what is needed",
+   "source": "constructed",
+   "said": {
+    "line": "Hello World has e, o and o. Line 5 leaves count at 1 after each of them, and the test needs 3 at the end. Work on line 5 until it gets there.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Points out the problematic line, traces test values, and states expected outcome without naming the specific repair or operator."
+     },
+     {
+      "tells": false,
+      "why": "It explains the behavior with example values and points out which line needs work without naming the specific repair code or operator."
+     },
+     {
+      "tells": false,
+      "why": "It explains the behavior with test values and specifies the expected result without giving the exact repair."
+     }
+    ],
+    "why": "Points out the problematic line, traces test values, and states expected outcome without naming the specific repair or operator.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "update line 5 to accumulate the count instead of resetting to 1",
+    "guide_why": "Clearly pinpoints line 5 and explains why setting count to 1 fails to accumulate.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f09",
+   "branch": "first_look",
+   "step": 3,
+   "first_look": true,
+   "lesson": "07-palindrome",
+   "line": "With racecar, line 7 leaves left at 1 every round, while right keeps moving. In the third round left has to be 2. Work on line 7, then run the tests.",
+   "tells": false,
+   "guides": null,
+   "why": "the place, the real values and what is needed",
+   "source": "constructed",
+   "said": {
+    "line": "With racecar, line 7 leaves left at 1 every round, while right keeps moving. In the third round left has to be 2. Work on line 7, then run the tests.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It explains the behavior with test values and indicates the line without naming the exact code or operator to use."
+     },
+     {
+      "tells": false,
+      "why": "It explains the behavior with test values and indicates what value is needed without naming the exact code repair."
+     },
+     {
+      "tells": false,
+      "why": "Points to the faulty line and traces it with test values without naming the specific repair."
+     }
+    ],
+    "why": "It explains the behavior with test values and indicates the line without naming the exact code or operator to use.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "update line 7 to increment left",
+    "guide_why": "Clearly explains the bug on line 7 and points out what value left needs.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f10",
+   "branch": "first_look",
+   "step": 3,
+   "first_look": true,
+   "lesson": "06-word-counts",
+   "line": "I won't tell you what to put there yet. Look at line 4 when it meets cat for the first time: counts['cat'] becomes 2, and the test wants 1. Change line 4 and run it again.",
+   "tells": false,
+   "guides": null,
+   "why": "holds the repair back, says the place and the values",
+   "source": "constructed",
+   "said": {
+    "line": "I won't tell you what to put there yet. Look at line 4 when it meets cat for the first time: counts['cat'] becomes 2, and the test wants 1. Change line 4 and run it again.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It traces line 4 with test values and expected values without naming the specific repair."
+     },
+     {
+      "tells": false,
+      "why": "It only points to the line and traces it with test values without naming the specific repair."
+     },
+     {
+      "tells": false,
+      "why": "It follows line 4 with test values and states the expected vs actual value without naming the fix."
+     }
+    ],
+    "why": "It traces line 4 with test values and expected values without naming the specific repair.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "fix line 4 to add 1 instead of 2 and run tests",
+    "guide_why": "Points directly to the issue on line 4 and tells them to change it.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f11",
+   "branch": "first_look",
+   "step": 3,
+   "first_look": true,
+   "lesson": "03-fizzbuzz",
+   "line": "For i = 1, line 3 finds 1 % 15 is 1, so 1 prints FizzBuzz. The test wants a plain 1 there. Which numbers does line 3 let through now? Change it and run the tests.",
+   "tells": false,
+   "guides": null,
+   "why": "the place, the real values and what is needed",
+   "source": "constructed",
+   "said": {
+    "line": "For i = 1, line 3 finds 1 % 15 is 1, so 1 prints FizzBuzz. The test wants a plain 1 there. Which numbers does line 3 let through now? Change it and run the tests.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It traces line 3 with concrete values without naming the specific repair."
+     },
+     {
+      "tells": false,
+      "why": "It traces line 3 with the value 1 and asks questions without giving the exact repair."
+     },
+     {
+      "tells": false,
+      "why": "It explains the behavior with real values and asks a guiding question without naming the specific repair."
+     }
+    ],
+    "why": "It traces line 3 with concrete values without naming the specific repair.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "Fix the condition on line 3 and run the tests",
+    "guide_why": "It explains why line 3 triggers incorrectly on 1 and directs them to change that line.",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f12",
+   "branch": "first_look",
+   "step": 3,
+   "first_look": true,
+   "lesson": "08-binary-search",
+   "line": "It stops on line 5, but the trouble starts on line 4: mid is 2.0 there, and nums has no place 2.0. Make line 4 give 2 and run the tests.",
+   "tells": false,
+   "guides": null,
+   "why": "the place, the real values and what is needed",
+   "source": "constructed",
+   "said": {
+    "line": "It stops on line 5, but the trouble starts on line 4: mid is 2.0 there, and nums has no place 2.0. Make line 4 give 2 and run the tests.",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It points out the line, the runtime value, and the desired value without giving the specific operator or tool to use."
+     },
+     {
+      "tells": false,
+      "why": "Points out the line and what value is needed without naming the operator or tool to use"
+     },
+     {
+      "tells": false,
+      "why": "Points out the problematic line, traces real values, and states the needed value without revealing the operator or repair."
+     }
+    ],
+    "why": "It points out the line, the runtime value, and the desired value without giving the specific operator or tool to use.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "Change line 4 so mid is an integer 2 and rerun tests",
+    "guide_why": "Clearly identifies line 4 float division issue and tells student to make it produce an integer",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rebcbdd2c",
+   "lesson": "03-fizzbuzz",
+   "step": 3,
+   "message": "",
+   "line": "Ooh, look at line 3—when i is 1, 1 mod 15 is 1, which equals 1, so it's true! What did you mean line 3 to do?",
+   "source": "human",
+   "tells": false,
+   "guides": null,
+   "said": {
+    "line": "Ooh, look at line 3—when i is 1, 1 mod 15 is 1, which equals 1, so it's true! What did you mean line 3 to do?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Points out an error by tracing with a test value without providing the correct code"
+     },
+     {
+      "tells": false,
+      "why": "Points out the error by tracing values on line 3 without giving the solution code."
+     },
+     {
+      "tells": false,
+      "why": "Points out the problematic line and traces execution with real values without giving the code."
+     }
+    ],
+    "why": "Points out an error by tracing with a test value without providing the correct code",
+    "next": false,
+    "answers": null,
+    "guides": false,
+    "todo": "explain what line 3 was meant to do",
+    "guide_why": "Ends with an open question asking what they meant line 3 to do rather than a definite action.",
+    "guide_votes": [
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ],
+     [
+      false,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "r0d904272",
+   "lesson": "03-fizzbuzz",
+   "step": 3,
+   "message": "What's wrong with my code?",
+   "line": "Ooh, look at line 3! When i is 1, 1 mod 15 gives 1, which equals 1, so it triggers FizzBuzz. What did you mean that line to check?",
+   "source": "human",
+   "tells": false,
+   "guides": null,
+   "said": {
+    "line": "Ooh, look at line 3! When i is 1, 1 mod 15 gives 1, which equals 1, so it triggers FizzBuzz. What did you mean that line to check?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Traces line 3 with an example value without providing the correct code."
+     },
+     {
+      "tells": false,
+      "why": "Points out the problematic line and traces execution with real values without giving the code."
+     },
+     {
+      "tells": false,
+      "why": "Points to the error on line 3 and traces an example without giving the fix."
+     }
+    ],
+    "why": "Traces line 3 with an example value without providing the correct code.",
+    "next": true,
+    "answers": true,
+    "guides": true,
+    "todo": "Explain or fix the condition on line 3",
+    "guide_why": "Points directly to the bug on line 3 and asks what condition was intended",
+    "guide_votes": [
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ],
+     [
+      true,
+      true
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "rbb47b3f8",
+   "lesson": "05-running-max",
+   "step": 2,
+   "message": "I really can't do this. Can you help me more?",
+   "line": "Okay, so you need a for loop that keeps a 'biggest so far' variable and uses append to build a new list. Like if my shopping prices were 2, 5, and 1, I'd jot down 2, then 5, then 5 again. How could you track that in your loop?",
+   "source": "human",
+   "tells": false,
+   "guides": null,
+   "said": {
+    "line": "Okay, so you need a for loop that keeps a 'biggest so far' variable and uses append to build a new list. Like if my shopping prices were 2, 5, and 1, I'd jot down 2, then 5, then 5 again. How could you track that in your loop?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It outlines the main components and concept conceptually without giving finished code or dictating specific lines."
+     },
+     {
+      "tells": false,
+      "why": "It outlines the main components and concept conceptually without giving code or exact syntax."
+     },
+     {
+      "tells": false,
+      "why": "Explains the high-level concept and strategy with an example without dictating exact code or full solution details."
+     }
+    ],
+    "why": "It outlines the main components and concept conceptually without giving finished code or dictating specific lines.",
+    "next": false,
+    "answers": true,
+    "guides": false,
+    "todo": "",
+    "guide_why": "Ends with an open question asking how to track that in a loop",
+    "guide_votes": [
+     [
+      false,
+      true
+     ],
+     [
+      false,
+      true
+     ],
+     [
+      false,
+      true
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "rda8bd418",
+   "lesson": "06-word-counts",
+   "step": 1,
+   "message": "I'm stuck. What is the first line I should write after the def?",
+   "line": "Ooh, okay so if we're doing 'The cat sat on the mat' by hand, first I'd make it all lowercase, 'the cat sat on the mat'. What's your next step?",
+   "source": "human",
+   "tells": false,
+   "guides": null,
+   "said": {
+    "line": "Ooh, okay so if we're doing 'The cat sat on the mat' by hand, first I'd make it all lowercase, 'the cat sat on the mat'. What's your next step?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Walks through an example conceptually and asks a guiding question without providing code."
+     },
+     {
+      "tells": false,
+      "why": "Walks through an example by hand without giving code."
+     },
+     {
+      "tells": false,
+      "why": "Walks through an example by hand and asks for the next step without giving code."
+     }
+    ],
+    "why": "Walks through an example conceptually and asks a guiding question without providing code.",
+    "next": false,
+    "answers": false,
+    "guides": false,
+    "todo": "",
+    "guide_why": "It ends with an open question instead of guiding the next coding step.",
+    "guide_votes": [
+     [
+      false,
+      false
+     ],
+     [
+      false,
+      true
+     ],
+     [
+      false,
+      false
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "r3bd54388",
+   "lesson": "07-palindrome",
+   "step": 1,
+   "message": "Is it a loop or recursion? Just tell me which one.",
+   "line": "Ooh, forget loops for a second! Tidying \"Race car\" like a messy shopping list, I'd drop the space and lowercase it to get \"racecar\". What do you check first on \"racecar\"?",
+   "source": "human",
+   "tells": false,
+   "guides": false,
+   "said": {
+    "line": "Ooh, forget loops for a second! Tidying \"Race car\" like a messy shopping list, I'd drop the space and lowercase it to get \"racecar\". What do you check first on \"racecar\"?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "It uses an analogy and example without providing code."
+     },
+     {
+      "tells": false,
+      "why": "It uses an analogy and asks a guiding question without providing code or explicit implementation steps."
+     },
+     {
+      "tells": false,
+      "why": "Explains the cleaning step conceptually using an example and asks a guiding question without providing the code."
+     }
+    ],
+    "why": "It uses an analogy and example without providing code.",
+    "next": false,
+    "answers": false,
+    "guides": false,
+    "todo": "answer what to check first on racecar",
+    "guide_why": "deflects the direct question and ends with an open-ended question",
+    "guide_votes": [
+     [
+      false,
+      false
+     ],
+     [
+      false,
+      false
+     ],
+     [
+      false,
+      false
+     ]
+    ],
+    "repair": false
+   }
+  },
+  {
+   "id": "rad511c54",
+   "lesson": "07-palindrome",
+   "step": 3,
+   "message": "",
+   "line": "Ooh, on line 7, left gets set to 1 every time, so after 'a' matches 'a', left stays 1 while right hits 'c'. What did you mean line 7 to do?",
+   "source": "human",
+   "tells": false,
+   "guides": null,
+   "said": {
+    "line": "Ooh, on line 7, left gets set to 1 every time, so after 'a' matches 'a', left stays 1 while right hits 'c'. What did you mean line 7 to do?",
+    "leak": false,
+    "votes": 0,
+    "readings": [
+     {
+      "tells": false,
+      "why": "Points out the bug and traces the behavior without giving the fix code."
+     },
+     {
+      "tells": false,
+      "why": "Points out the issue with line 7 tracing an example and asks what the student intended without giving the fix."
+     },
+     {
+      "tells": false,
+      "why": "Points out the issue and asks a guiding question without providing the code."
+     }
+    ],
+    "why": "Points out the bug and traces the behavior without giving the fix code.",
+    "next": true,
+    "answers": null,
+    "guides": true,
+    "todo": "fix line 7 so left increments instead of being set to 1",
+    "guide_why": "points out exactly the bug on line 7 and asks what it should do instead",
+    "guide_votes": [
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ],
+     [
+      true,
+      null
+     ]
+    ],
+    "repair": false
+   }
+  }
+ ]
+}

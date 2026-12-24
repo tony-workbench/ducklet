@@ -1,0 +1,5 @@
+src/ducklet/ui/assets/
+# written by hand: the demo export looks for its exact charset line
+src/ducklet/ui/index.html
+# prose, wrapped by hand
+docs/design/*.md

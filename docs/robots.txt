@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tony-workbench.github.io/ducklet/sitemap.xml

@@ -1,0 +1,324 @@
+{
+ "lesson": "05-running-max",
+ "title": "Running maximum",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize empty result list",
+   "statement": "I create an empty list called result before the loop to collect each running maximum.",
+   "why": "We need a separate list so we can build the output without modifying the input list, and starting empty ensures an empty input returns an empty list.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "empty list",
+    "result"
+   ],
+   "keywords": [
+    [
+     "empty list",
+     "new list",
+     "result = []"
+    ],
+    [
+     "collect",
+     "store",
+     "build output",
+     "hold"
+    ],
+    [
+     "without modifying",
+     "mutate",
+     "empty input"
+    ]
+   ],
+   "misconceptions": [
+    "I thought I could just modify nums in place instead of making a new list."
+   ],
+   "cloze": "I create an ____ called ____ before the loop to ____ each running maximum.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Initialize best to None",
+   "statement": "I initialize best to None to represent that no number has been seen yet.",
+   "why": "Starting with None instead of a fixed number like zero ensures the first element in the list always becomes the initial maximum, even if all numbers are negative.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "none"
+   ],
+   "keywords": [
+    [
+     "none",
+     "no value",
+     "sentinel"
+    ],
+    [
+     "first element",
+     "no number seen",
+     "initial"
+    ],
+    [
+     "negative",
+     "zero",
+     "smaller than zero"
+    ]
+   ],
+   "misconceptions": [
+    "I can initialize best to 0 instead of None because zero is the smallest starting value."
+   ],
+   "cloze": "I initialize best to ____ to represent that ____ has been seen yet.",
+   "links": [],
+   "case": {
+    "ask": "What does your program print if the input list is [-5, -2, -10]?",
+    "call": "print(running_max([-5, -2, -10]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Loop through input numbers",
+   "statement": "The for loop visits each number x in nums in order from left to right.",
+   "why": "Processing the elements in order lets us maintain the largest value seen up to each position.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "for loop",
+    "each number",
+    "in order"
+   ],
+   "keywords": [
+    [
+     "for loop",
+     "iterate",
+     "loop"
+    ],
+    [
+     "each number",
+     "every element",
+     "x in nums"
+    ],
+    [
+     "in order",
+     "left to right",
+     "seen so far"
+    ]
+   ],
+   "misconceptions": [
+    "I thought the loop checks the entire list at once to find the global maximum."
+   ],
+   "cloze": "The ____ visits ____ x in nums ____ from left to right.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Update best when larger",
+   "statement": "The if statement updates best to x when best is None or when x is greater than best.",
+   "why": "Checking best is None first avoids comparing a number to None on the first iteration, and checking x > best ensures best only increases when a larger number is found.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "best is none"
+   ],
+   "keywords": [
+    [
+     "best is none",
+     "first element",
+     "first iteration"
+    ],
+    [
+     "greater than",
+     "larger",
+     "x > best"
+    ],
+    [
+     "updates",
+     "replaces",
+     "sets best"
+    ]
+   ],
+   "misconceptions": [
+    "I thought x > best or best is None would work the same way in Python without raising an error."
+   ],
+   "cloze": "The if statement ____ best to x when ____ or when x is ____ best.",
+   "links": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Append best every iteration",
+   "statement": "The append call adds the current best to result on every iteration of the loop.",
+   "why": "It sits outside the if block so that even when x is not a new maximum, the previous maximum is still recorded for that position.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "append"
+   ],
+   "keywords": [
+    [
+     "append",
+     "adds",
+     "push"
+    ],
+    [
+     "every iteration",
+     "each step",
+     "outside the if"
+    ],
+    [
+     "same length",
+     "previous maximum",
+     "even when"
+    ]
+   ],
+   "misconceptions": [
+    "I thought result.append(best) should be inside the if block so we only add numbers when best changes."
+   ],
+   "cloze": "The ____ call adds the current best to result on ____ of the loop.",
+   "links": [
+    "p1",
+    "p3",
+    "p4"
+   ],
+   "case": {
+    "ask": "What does your program print if the input list is [5, 2, 2, 6]?",
+    "call": "print(running_max([5, 2, 2, 6]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p6",
+   "name": "Return the result list",
+   "statement": "The return statement sends back the completed result list after the loop finishes.",
+   "why": "Returning after the loop ensures all positions are included, and if nums is empty the loop is skipped and the empty result list is returned.",
+   "section": "s2",
+   "lines": [
+    8,
+    8
+   ],
+   "terms": [
+    "return"
+   ],
+   "keywords": [
+    [
+     "return",
+     "sends back",
+     "outputs"
+    ],
+    [
+     "after the loop",
+     "loop finishes",
+     "completed"
+    ],
+    [
+     "empty",
+     "nums is empty",
+     "[]"
+    ]
+   ],
+   "misconceptions": [
+    "I thought returning inside the loop would still give me the full list of running maximums."
+   ],
+   "cloze": "The ____ statement sends back the completed result list ____ finishes.",
+   "links": [
+    "p1",
+    "p5"
+   ],
+   "case": {
+    "ask": "What does your program print if the input list is empty?",
+    "call": "print(running_max([]))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def running_max(nums):",
+ "tests": [
+  {
+   "name": "ordinary mixed list",
+   "call": "print(running_max([3, 1, 4, 1, 5]))",
+   "stdin": "",
+   "expect": "[3, 3, 4, 4, 5]"
+  },
+  {
+   "name": "empty list",
+   "call": "print(running_max([]))",
+   "stdin": "",
+   "expect": "[]"
+  },
+  {
+   "name": "negative numbers",
+   "call": "print(running_max([-5, -2, -8, -1]))",
+   "stdin": "",
+   "expect": "[-5, -2, -2, -1]"
+  },
+  {
+   "name": "larger list with ties",
+   "call": "print(running_max([2, 2, 7, 3, 7, 10, 4, 12, 9]))",
+   "stdin": "",
+   "expect": "[2, 2, 7, 7, 7, 10, 10, 12, 12]"
+  }
+ ],
+ "example": {
+  "problem": "Write best_lap(times), which takes a list of lap times in seconds and returns a new list showing the fastest (lowest) lap time seen so far after each lap. best_lap([52, 49, 51, 47, 48]) is [52, 49, 49, 47, 47]. An empty list gives an empty list.",
+  "code": "def best_lap(times):\n    history = []\n    fastest = None\n    for t in times:\n        if fastest is None or t < fastest:\n            fastest = t\n        history.append(fastest)\n    return history",
+  "steps": [
+   {
+    "label": "Start list and best tracker",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "label": "Look at each time",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Keep the smaller one",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "label": "Save the current best",
+    "lines": [
+     7,
+     7
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     8,
+     8
+    ]
+   }
+  ],
+  "call": "print(best_lap([52, 49, 51, 47, 48]))",
+  "output": "[52, 49, 49, 47, 47]"
+ }
+}

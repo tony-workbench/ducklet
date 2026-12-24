@@ -1,0 +1,79 @@
+/* Settings and "Add your own code": forms. */
+
+.settings section {
+  margin-top: var(--lg);
+  padding-top: var(--md);
+  border-top: 1px solid var(--line);
+}
+.settings h2 {
+  margin-bottom: var(--sm);
+}
+.settings h3 {
+  margin: var(--md) 0 var(--xs);
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--xs);
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--xs);
+  min-height: var(--touch);
+  padding: var(--xxs) var(--md) var(--xxs) var(--xxs);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font: var(--h5);
+}
+.choice:hover {
+  border-color: var(--ink);
+}
+.choice[aria-pressed='true'] {
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
+}
+.choice:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.settings-card,
+.form {
+  display: grid;
+  gap: var(--md);
+}
+.settings-card {
+  margin-top: var(--md);
+}
+.settings .seg + .check {
+  margin-top: var(--sm);
+}
+.check-why {
+  margin-left: 30px; /* ad-hoc: under the words of the tick above it */
+  color: var(--ink-2);
+  font: var(--body-sm-medium);
+}
+.check-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--xs) var(--sm);
+}
+.check-result {
+  color: var(--ink-2);
+  font: var(--body-sm-medium);
+  overflow-wrap: anywhere;
+}
+.add-code {
+  display: grid;
+  gap: var(--md);
+  margin-top: var(--md);
+}
+.add-code .actions {
+  margin-top: 0;
+}
+.add-code textarea.editor {
+  /* ad-hoc: ten lines of code */
+  min-height: 240px;
+}

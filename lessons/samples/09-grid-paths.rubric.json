@@ -1,0 +1,276 @@
+{
+ "lesson": "09-grid-paths",
+ "title": "Grid paths",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Grid dimension parameters",
+   "statement": "The function takes rows and cols as parameters to represent the size of the remaining grid.",
+   "why": "Using the remaining dimensions lets each recursive call treat the next square as the top-left corner of a smaller subgrid. Without these parameters, the function could not track how far it is from the bottom-right corner.",
+   "section": "s2",
+   "lines": [
+    1,
+    1
+   ],
+   "terms": [
+    "parameters",
+    "remaining grid"
+   ],
+   "keywords": [
+    [
+     "rows",
+     "cols",
+     "parameters",
+     "arguments"
+    ],
+    [
+     "size",
+     "dimensions",
+     "remaining grid",
+     "subgrid"
+    ]
+   ],
+   "misconceptions": [
+    "I thought rows and cols were the current coordinates starting from (0, 0) instead of the remaining grid size."
+   ],
+   "cloze": "The function takes rows and cols as ____ to represent the size of the ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Single-line base case",
+   "statement": "When rows or cols equals 1, the function returns 1 because there is only one straight path left.",
+   "why": "In a 1-by-N or N-by-1 grid, you can only move right or only move down to reach the corner. Without this base case, the recursion would never stop and would shrink past 1 into negative numbers.",
+   "section": "s2",
+   "lines": [
+    2,
+    3
+   ],
+   "terms": [
+    "equals 1",
+    "straight path"
+   ],
+   "keywords": [
+    [
+     "rows == 1",
+     "cols == 1",
+     "one row",
+     "one column",
+     "equals 1"
+    ],
+    [
+     "one path",
+     "one way",
+     "straight",
+     "returns 1"
+    ],
+    [
+     "stop",
+     "terminate",
+     "base case",
+     "infinite recursion"
+    ]
+   ],
+   "misconceptions": [
+    "I thought we needed rows == 1 and cols == 1 with 'and' instead of 'or' to stop at the final square."
+   ],
+   "cloze": "When rows or cols ____, the function returns 1 because there is only one ____ left.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does paths(1, 4) return, and why does it stop immediately?",
+    "call": "print(paths(1, 4))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Down and right moves",
+   "statement": "The two recursive calls model moving down by reducing rows by 1 and moving right by reducing cols by 1.",
+   "why": "Each step from the top-left corner must go either down or right, leaving a smaller grid to finish. Without decrementing rows or cols, the subproblems would not shrink toward the base case.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "recursive calls",
+    "moving down",
+    "moving right"
+   ],
+   "keywords": [
+    [
+     "recursive",
+     "paths(rows - 1, cols)",
+     "paths(rows, cols - 1)"
+    ],
+    [
+     "down",
+     "rows - 1",
+     "reduce rows"
+    ],
+    [
+     "right",
+     "cols - 1",
+     "reduce cols"
+    ]
+   ],
+   "misconceptions": [
+    "I thought paths(rows - 1, cols - 1) was needed to move diagonally toward the corner."
+   ],
+   "cloze": "The two ____ model ____ by reducing rows by 1 and ____ by reducing cols by 1.",
+   "links": [
+    "p1",
+    "p2"
+   ],
+   "case": {
+    "ask": "What does paths(2, 2) return when it combines the recursive calls?",
+    "call": "print(paths(2, 2))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Summing both choices",
+   "statement": "Adding the two recursive calls counts all valid paths by combining the downward-first and rightward-first routes.",
+   "why": "Since every path starts with either a move down or a move right, the two sets of paths are completely separate and their counts must be added. Multiplying or taking the maximum would not give the total number of paths.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "combining",
+    "downward-first",
+    "rightward-first"
+   ],
+   "keywords": [
+    [
+     "add",
+     "sum",
+     "plus",
+     "combine",
+     "combining"
+    ],
+    [
+     "both",
+     "two choices",
+     "down",
+     "right"
+    ],
+    [
+     "total",
+     "all paths",
+     "separate",
+     "disjoint"
+    ]
+   ],
+   "misconceptions": [
+    "I thought we should add 1 to the sum of the recursive calls for the current square."
+   ],
+   "cloze": "Adding the two recursive calls counts all valid paths by ____ the ____ and ____ routes.",
+   "links": [
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Missing zero guard",
+   "statement": "The base case only checks for equality to 1, so passing 0 or a negative dimension causes infinite recursion.",
+   "why": "Subtracting 1 from 0 or a negative number moves further away from 1, so the base case is never reached and Python raises a RecursionError. Handling non-positive inputs would prevent the crash and return 0.",
+   "section": "s2",
+   "lines": [
+    2,
+    4
+   ],
+   "terms": [
+    "equality",
+    "negative dimension",
+    "infinite recursion"
+   ],
+   "keywords": [
+    [
+     "0",
+     "zero",
+     "negative",
+     "less than 1"
+    ],
+    [
+     "== 1",
+     "equality",
+     "misses",
+     "skips"
+    ],
+    [
+     "infinite recursion",
+     "RecursionError",
+     "never stops",
+     "crash"
+    ]
+   ],
+   "misconceptions": [
+    "I thought paths(0, 3) would just return 0 automatically because there are no squares."
+   ],
+   "cloze": "The base case only checks for ____ to 1, so passing 0 or a ____ causes ____.",
+   "links": [
+    "p2"
+   ]
+  }
+ ],
+ "starter": "def paths(rows, cols):",
+ "tests": [
+  {
+   "name": "single square grid",
+   "call": "print(paths(1, 1))",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "single row grid",
+   "call": "print(paths(1, 5))",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "small rectangular grid",
+   "call": "print(paths(2, 3))",
+   "stdin": "",
+   "expect": "3"
+  },
+  {
+   "name": "square grid",
+   "call": "print(paths(3, 3))",
+   "stdin": "",
+   "expect": "6"
+  },
+  {
+   "name": "larger rectangular grid",
+   "call": "print(paths(5, 6))",
+   "stdin": "",
+   "expect": "126"
+  }
+ ],
+ "example": {
+  "problem": "Write orders(rock, jazz), which returns how many different orders you can play rock rock songs and jazz jazz songs, where songs of the same style count as the same. Use recursion. For example, orders(2, 1) returns 3.",
+  "code": "def orders(rock, jazz):\n    if rock == 0 or jazz == 0:\n        return 1\n    return orders(rock - 1, jazz) + orders(rock, jazz - 1)",
+  "steps": [
+   {
+    "label": "Return one when either ends",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "label": "Add both recursive choices",
+    "lines": [
+     4,
+     4
+    ]
+   }
+  ],
+  "call": "print(orders(2, 2))",
+  "output": "6"
+ }
+}

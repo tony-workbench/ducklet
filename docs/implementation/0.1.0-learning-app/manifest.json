@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "version": "0.1.0",
+  "topic": "learning-app",
+  "updated": "2026-12-21",
+  "baseline": {"branch": "main", "commit": "b4ee41c"},
+  "requirements": "docs/product.md",
+  "design": "docs/design.md",
+  "look": "docs/design/README.md",
+  "plan": "docs/plans/2026-12-21-quality-round.md",
+  "implementation": "IMPLEMENTATION.md",
+  "conflicts": "conflicts.md",
+  "parity": "parity.md",
+  "flows": [
+    {"file": "flows/plan.md", "accepts": ["A1", "A2"], "tests": ["tests/test_code_steps.py", "tests/test_blame_and_hand.py"]},
+    {"file": "flows/write.md", "accepts": ["A3", "A6"], "tests": ["tests/test_help_states.py", "tests/test_safeguards.py", "tests/test_coderun.py"]},
+    {"file": "flows/explain.md", "accepts": ["A4", "A5", "A15"], "tests": ["tests/test_session.py", "tests/test_http.py", "tests/test_web.py"]},
+    {"file": "flows/practice.md", "accepts": ["A12"], "tests": ["tests/test_practice.py"]}
+  ]
+}

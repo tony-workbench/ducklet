@@ -1,0 +1,170 @@
+{
+ "lesson": "05-split-into-teams",
+ "title": "Split into teams",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Jump from team to team",
+   "statement": "The start position moves on by size each time, not by 1.",
+   "why": "The next team begins where the last one ended, so no name is used twice.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "size"
+   ],
+   "keywords": [
+    [
+     "start",
+     "position",
+     "jump",
+     "step"
+    ],
+    [
+     "size"
+    ]
+   ],
+   "misconceptions": [
+    "The loop has to visit every single name."
+   ],
+   "cloze": "The start position moves on by ____ each time, not by 1.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Cut out a slice",
+   "statement": "The slice from start to start + size is one team.",
+   "why": "The end of a slice is left out, so it holds exactly size names.",
+   "section": "s2",
+   "lines": [
+    4,
+    6
+   ],
+   "terms": [
+    "slice"
+   ],
+   "keywords": [
+    [
+     "slice",
+     "cut",
+     "part"
+    ],
+    [
+     "start + size",
+     "size"
+    ]
+   ],
+   "misconceptions": [
+    "The name at start + size is part of the team too."
+   ],
+   "cloze": "The ____ from start to start + size is one team.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Only full teams",
+   "statement": "A team is kept only when it is full, which means that its end is not past the end of the list.",
+   "why": "A slice that reaches past the end of the list gives a shorter list and no error, so this has to be checked.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "full"
+   ],
+   "keywords": [
+    [
+     "full",
+     "past the end",
+     "enough"
+    ],
+    [
+     "kept",
+     "keep",
+     "append",
+     "left out"
+    ]
+   ],
+   "misconceptions": [
+    "A slice past the end of the list gives an error."
+   ],
+   "cloze": "A team is kept only when it is ____, which means that its end is not past the end of the list.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return for one name and size 4?",
+    "call": "print(teams([\"Al\"], 4))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def teams(names, size):",
+ "tests": [
+  {
+   "name": "one name left over",
+   "call": "print(teams([\"Al\", \"Bo\", \"Cy\"], 2))",
+   "stdin": "",
+   "expect": "[['Al', 'Bo']]"
+  },
+  {
+   "name": "works out evenly",
+   "call": "print(teams([\"Al\", \"Bo\", \"Cy\", \"Di\"], 2))",
+   "stdin": "",
+   "expect": "[['Al', 'Bo'], ['Cy', 'Di']]"
+  },
+  {
+   "name": "empty list",
+   "call": "print(teams([], 3))",
+   "stdin": "",
+   "expect": "[]"
+  },
+  {
+   "name": "too few for one team",
+   "call": "print(teams([\"Al\"], 4))",
+   "stdin": "",
+   "expect": "[]"
+  }
+ ],
+ "example": {
+  "problem": "Write starts(text, size), which returns a list with the first two signs of every block of size signs. starts(\"abcdefgh\", 4) is ['ab', 'ef'].",
+  "code": "def starts(text, size):\n    found = []\n    for place in range(0, len(text), size):\n        found.append(text[place:place + 2])\n    return found",
+  "steps": [
+   {
+    "label": "Start an empty list",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Jump from block to block",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Cut out a piece and keep it",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     5,
+     5
+    ]
+   }
+  ],
+  "call": "print(starts(\"abcdefgh\", 4))",
+  "output": "['ab', 'ef']"
+ }
+}

@@ -1,0 +1,5090 @@
+{
+ "friend": "mia",
+ "problem": "samples/04-digit-sum",
+ "hello": "Ooh, let me picture it, like following a recipe!",
+ "items": [
+  {
+   "x": true,
+   "method": "GET",
+   "path": "/lessons",
+   "body": {},
+   "status": 200,
+   "data": {
+    "lessons": [
+     {
+      "id": "samples/08-binary-search",
+      "set": "samples",
+      "title": "Binary search",
+      "points": 6,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 6,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/02-count-vowels",
+      "set": "samples",
+      "title": "Count the vowels",
+      "points": 5,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 5,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/04-digit-sum",
+      "set": "samples",
+      "title": "Digit sum",
+      "points": 5,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 5,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/03-fizzbuzz",
+      "set": "samples",
+      "title": "FizzBuzz",
+      "points": 5,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 5,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/01-greeting",
+      "set": "samples",
+      "title": "Greeting",
+      "points": 4,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 4,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/09-grid-paths",
+      "set": "samples",
+      "title": "Grid paths",
+      "points": 5,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 5,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/10-counter",
+      "set": "samples",
+      "title": "Make a counter",
+      "points": 5,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 5,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/07-palindrome",
+      "set": "samples",
+      "title": "Palindrome",
+      "points": 6,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 6,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/05-running-max",
+      "set": "samples",
+      "title": "Running maximum",
+      "points": 6,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 6,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/06-word-counts",
+      "set": "samples",
+      "title": "Word counts",
+      "points": 5,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 5,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     }
+    ],
+    "path": [
+     "samples/01-greeting",
+     "samples/02-count-vowels",
+     "samples/03-fizzbuzz",
+     "samples/04-digit-sum",
+     "samples/05-running-max",
+     "samples/06-word-counts",
+     "samples/07-palindrome",
+     "samples/08-binary-search",
+     "samples/09-grid-paths",
+     "samples/10-counter"
+    ],
+    "skills": [],
+    "passed": [],
+    "practice": {
+     "due": [],
+     "next": null,
+     "owed": [],
+     "owes": {},
+     "came": []
+    },
+    "attempts_damaged": 0,
+    "due": 0,
+    "friend": "mia",
+    "voice": true,
+    "friends": {
+     "leo": {
+      "name": "Leo",
+      "tagline": "Dry, calm, tries it with tiny numbers",
+      "hello": "Hm. Let's try it on a tiny number first."
+     },
+     "rin": {
+      "name": "Rin",
+      "tagline": "Precise, wants each step to follow",
+      "hello": "Wait, does that step really follow from the last one?"
+     },
+     "kai": {
+      "name": "Kai",
+      "tagline": "Loud, plays it out like a match",
+      "hello": "Right, let's play this out like a footy match!"
+     },
+     "roxy": {
+      "name": "Roxy",
+      "tagline": "Blunt, slow, asks the bare question",
+      "hello": "Okay. But what's the actual question here?"
+     },
+     "mia": {
+      "name": "Mia",
+      "tagline": "Warm, thinks out loud in pictures",
+      "hello": "Ooh, let me picture it, like following a recipe!"
+     }
+    },
+    "service": "claude-cli",
+    "can_talk": true,
+    "trace": false,
+    "damaged": []
+   }
+  },
+  {
+   "x": true,
+   "method": "GET",
+   "path": "/settings",
+   "body": {},
+   "status": 200,
+   "data": {
+    "friend": "mia",
+    "voice": true,
+    "speak": "en",
+    "friends": {
+     "leo": {
+      "name": "Leo",
+      "tagline": "Dry, calm, tries it with tiny numbers",
+      "hello": "Hm. Let's try it on a tiny number first."
+     },
+     "rin": {
+      "name": "Rin",
+      "tagline": "Precise, wants each step to follow",
+      "hello": "Wait, does that step really follow from the last one?"
+     },
+     "kai": {
+      "name": "Kai",
+      "tagline": "Loud, plays it out like a match",
+      "hello": "Right, let's play this out like a footy match!"
+     },
+     "roxy": {
+      "name": "Roxy",
+      "tagline": "Blunt, slow, asks the bare question",
+      "hello": "Okay. But what's the actual question here?"
+     },
+     "mia": {
+      "name": "Mia",
+      "tagline": "Warm, thinks out loud in pictures",
+      "hello": "Ooh, let me picture it, like following a recipe!"
+     }
+    },
+    "ai": {
+     "provider": "none",
+     "base_url": "",
+     "model": "default_model",
+     "api_key": "",
+     "system_prefix": "",
+     "suggested": {
+      "openai": {
+       "base_url": "",
+       "model": "default_model"
+      },
+      "anthropic": {
+       "base_url": "https://api.anthropic.com",
+       "model": "claude-sonnet-5-6"
+      },
+      "claude-cli": {
+       "base_url": "",
+       "model": "claude-sonnet-5-6"
+      },
+      "gemini": {
+       "base_url": "",
+       "model": "gemini-4-hydrogen"
+      },
+      "none": {
+       "base_url": "",
+       "model": ""
+      }
+     },
+     "offered": [
+      "openai",
+      "anthropic",
+      "claude-cli",
+      "gemini",
+      "none"
+     ]
+    },
+    "voice_settings": {
+     "voice_service": "elevenlabs",
+     "elevenlabs_key": "",
+     "elevenlabs_ready": true,
+     "elevenlabs_voices": [
+      "kai",
+      "leo",
+      "mia",
+      "rin",
+      "roxy"
+     ],
+     "denoise": false
+    },
+    "can_talk": true,
+    "damaged": []
+   }
+  },
+  {
+   "x": true,
+   "method": "GET",
+   "path": "/lessons",
+   "body": {},
+   "status": 200,
+   "data": {
+    "lessons": [
+     {
+      "id": "samples/08-binary-search",
+      "set": "samples",
+      "title": "Binary search",
+      "points": 6,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 6,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/02-count-vowels",
+      "set": "samples",
+      "title": "Count the vowels",
+      "points": 5,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 5,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/04-digit-sum",
+      "set": "samples",
+      "title": "Digit sum",
+      "points": 5,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 5,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/03-fizzbuzz",
+      "set": "samples",
+      "title": "FizzBuzz",
+      "points": 5,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 5,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/01-greeting",
+      "set": "samples",
+      "title": "Greeting",
+      "points": 4,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 4,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/09-grid-paths",
+      "set": "samples",
+      "title": "Grid paths",
+      "points": 5,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 5,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/10-counter",
+      "set": "samples",
+      "title": "Make a counter",
+      "points": 5,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 5,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/07-palindrome",
+      "set": "samples",
+      "title": "Palindrome",
+      "points": 6,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 6,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/05-running-max",
+      "set": "samples",
+      "title": "Running maximum",
+      "points": 6,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 6,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     },
+     {
+      "id": "samples/06-word-counts",
+      "set": "samples",
+      "title": "Word counts",
+      "points": 5,
+      "sessions": 0,
+      "clear": 0,
+      "on_your_own": 0,
+      "total": 5,
+      "due": 0,
+      "due_points": [],
+      "last": null
+     }
+    ],
+    "path": [
+     "samples/01-greeting",
+     "samples/02-count-vowels",
+     "samples/03-fizzbuzz",
+     "samples/04-digit-sum",
+     "samples/05-running-max",
+     "samples/06-word-counts",
+     "samples/07-palindrome",
+     "samples/08-binary-search",
+     "samples/09-grid-paths",
+     "samples/10-counter"
+    ],
+    "skills": [],
+    "passed": [],
+    "practice": {
+     "due": [],
+     "next": null,
+     "owed": [],
+     "owes": {},
+     "came": []
+    },
+    "attempts_damaged": 0,
+    "due": 0,
+    "friend": "mia",
+    "voice": true,
+    "friends": {
+     "leo": {
+      "name": "Leo",
+      "tagline": "Dry, calm, tries it with tiny numbers",
+      "hello": "Hm. Let's try it on a tiny number first."
+     },
+     "rin": {
+      "name": "Rin",
+      "tagline": "Precise, wants each step to follow",
+      "hello": "Wait, does that step really follow from the last one?"
+     },
+     "kai": {
+      "name": "Kai",
+      "tagline": "Loud, plays it out like a match",
+      "hello": "Right, let's play this out like a footy match!"
+     },
+     "roxy": {
+      "name": "Roxy",
+      "tagline": "Blunt, slow, asks the bare question",
+      "hello": "Okay. But what's the actual question here?"
+     },
+     "mia": {
+      "name": "Mia",
+      "tagline": "Warm, thinks out loud in pictures",
+      "hello": "Ooh, let me picture it, like following a recipe!"
+     }
+    },
+    "service": "claude-cli",
+    "can_talk": true,
+    "trace": false,
+    "damaged": []
+   }
+  },
+  {
+   "act": "click",
+   "sel": ".lesson-go",
+   "text": "Digit sum"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code",
+   "body": {
+    "lesson": "samples/04-digit-sum",
+    "friend": "mia"
+   },
+   "status": 200,
+   "data": {
+    "id": "c-e198d3ecb331",
+    "lesson": "samples/04-digit-sum",
+    "title": "Digit sum",
+    "problem": "Write digit_sum(n), which returns the sum of the digits of a non-negative whole number n, without turning it into a string. digit_sum(472) is 13.",
+    "friend": "mia",
+    "code": "def digit_sum(n):",
+    "step": "understand",
+    "tests": [
+     {
+      "name": "ordinary three digit number",
+      "call": "print(digit_sum(472))",
+      "stdin": "",
+      "expect": "13"
+     },
+     {
+      "name": "zero",
+      "call": "print(digit_sum(0))",
+      "stdin": "",
+      "expect": "0"
+     },
+     {
+      "name": "single digit number",
+      "call": "print(digit_sum(9))",
+      "stdin": "",
+      "expect": "9"
+     },
+     {
+      "name": "larger multi digit number",
+      "call": "print(digit_sum(987654321))",
+      "stdin": "",
+      "expect": "45"
+     }
+    ],
+    "results": null,
+    "all_passed": false,
+    "help": [],
+    "support": 0,
+    "ask": "Ooh, before any code: what should digit_sum(987654321) give? And how did you work it out?",
+    "hand": "digit_sum(987654321)",
+    "write_start": "Okay, now let's turn each sentence of your plan into Python, like following a recipe!",
+    "understood": false,
+    "plan": "",
+    "plan_ok": false,
+    "act": null,
+    "told": null,
+    "plan_results": [],
+    "example": null,
+    "shown": null,
+    "probe": null,
+    "trace": null,
+    "predictions": [],
+    "session": null,
+    "said": "Ooh, before any code: what should digit_sum(987654321) give? And how did you work it out?"
+   }
+  },
+  {
+   "x": true,
+   "method": "GET",
+   "path": "/code/c-e198d3ecb331",
+   "body": {},
+   "status": 200,
+   "data": {
+    "id": "c-e198d3ecb331",
+    "lesson": "samples/04-digit-sum",
+    "title": "Digit sum",
+    "problem": "Write digit_sum(n), which returns the sum of the digits of a non-negative whole number n, without turning it into a string. digit_sum(472) is 13.",
+    "friend": "mia",
+    "code": "def digit_sum(n):",
+    "step": "understand",
+    "tests": [
+     {
+      "name": "ordinary three digit number",
+      "call": "print(digit_sum(472))",
+      "stdin": "",
+      "expect": "13"
+     },
+     {
+      "name": "zero",
+      "call": "print(digit_sum(0))",
+      "stdin": "",
+      "expect": "0"
+     },
+     {
+      "name": "single digit number",
+      "call": "print(digit_sum(9))",
+      "stdin": "",
+      "expect": "9"
+     },
+     {
+      "name": "larger multi digit number",
+      "call": "print(digit_sum(987654321))",
+      "stdin": "",
+      "expect": "45"
+     }
+    ],
+    "results": null,
+    "all_passed": false,
+    "help": [],
+    "support": 0,
+    "ask": "Ooh, before any code: what should digit_sum(987654321) give? And how did you work it out?",
+    "hand": "digit_sum(987654321)",
+    "write_start": "Okay, now let's turn each sentence of your plan into Python, like following a recipe!",
+    "understood": false,
+    "plan": "",
+    "plan_ok": false,
+    "act": null,
+    "told": null,
+    "plan_results": [],
+    "example": null,
+    "shown": null,
+    "probe": null,
+    "trace": null,
+    "predictions": [],
+    "session": null,
+    "said": "Ooh, before any code: what should digit_sum(987654321) give? And how did you work it out?"
+   }
+  },
+  {
+   "act": "fill",
+   "sel": ".hand-input.big",
+   "value": "45"
+  },
+  {
+   "act": "fill",
+   "sel": "textarea.hand-input",
+   "value": "9+8+7+6+5+4+3+2+1"
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Check"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/understand",
+   "body": {
+    "said": "45",
+    "how": "9+8+7+6+5+4+3+2+1"
+   },
+   "status": 200,
+   "data": {
+    "mark": "right",
+    "expect": "45",
+    "said": "Yes, that's it! Now tell me your plan in plain words, like a recipe: what first, then what?",
+    "done": true
+   }
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Next: say your plan"
+  },
+  {
+   "act": "fill",
+   "sel": ".plan-box",
+   "value": "Start a total at zero. While the number is above zero, add the number to the total, then divide it by ten. Then return the total."
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Act it out, Mia"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/plan",
+   "body": {
+    "plan": "Start a total at zero. While the number is above zero, add the number to the total, then divide it by ten. Then return the total."
+   },
+   "status": 200,
+   "data": {
+    "act": {
+     "call": "digit_sum(472)",
+     "expect": "13",
+     "got": "524.4444444444446",
+     "yours": {
+      "vars": {
+       "n": [
+        "472",
+        "47.2",
+        "4.720000000000001",
+        "0.4720000000000001",
+        "0.047200000000000006",
+        "0.00472",
+        "0.00047200000000000003",
+        "4.72e-05",
+        "…"
+       ],
+       "total": [
+        "0",
+        "472",
+        "519.2",
+        "523.9200000000001",
+        "524.392",
+        "524.4392",
+        "524.44392",
+        "524.444392",
+        "…"
+       ]
+      },
+      "ret": null,
+      "out": "",
+      "error": "",
+      "line": null
+     },
+     "split": {
+      "kind": "value",
+      "name": "n",
+      "at": 1
+     },
+     "said": [
+      "Start a total at zero",
+      "While the number is above zero",
+      "add the number to the total",
+      "then divide it by ten",
+      "Then return the total"
+     ],
+     "real": {
+      "vars": {
+       "n": [
+        "472",
+        "47"
+       ]
+      },
+      "ret": null,
+      "out": "",
+      "error": "",
+      "line": null
+     },
+     "blame": "then divide it by ten"
+    },
+    "results": [
+     {
+      "name": "ordinary three digit number",
+      "call": "print(digit_sum(472))",
+      "stdin": "",
+      "expect": "13",
+      "got": "524.4444444444446",
+      "error": "",
+      "passed": false
+     },
+     {
+      "name": "zero",
+      "call": "print(digit_sum(0))",
+      "stdin": "",
+      "expect": "0",
+      "got": "0",
+      "error": "",
+      "passed": true
+     },
+     {
+      "name": "single digit number",
+      "call": "print(digit_sum(9))",
+      "stdin": "",
+      "expect": "9",
+      "got": "10.000000000000004",
+      "error": "",
+      "passed": false
+     },
+     {
+      "name": "larger multi digit number",
+      "call": "print(digit_sum(987654321))",
+      "stdin": "",
+      "expect": "45",
+      "got": "1097393689.9999998",
+      "error": "",
+      "passed": false
+     }
+    ],
+    "said": "I tossed the whole 472 into my shopping basket, kept shrinking and adding, and got 524.44! Which of your sentences should change?",
+    "done": false,
+    "help": null
+   }
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Change the plan"
+  },
+  {
+   "act": "fill",
+   "sel": ".plan-box",
+   "value": "Start a total at zero. While the number is above zero, add the last digit, the number mod ten, to the total, then drop that digit with floor division by ten. Then return the total."
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Act it out, Mia"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/plan",
+   "body": {
+    "plan": "Start a total at zero. While the number is above zero, add the last digit, the number mod ten, to the total, then drop that digit with floor division by ten. Then return the total."
+   },
+   "status": 200,
+   "data": {
+    "act": {
+     "call": "digit_sum(472)",
+     "expect": "13",
+     "got": "13",
+     "yours": {
+      "vars": {
+       "n": [
+        "472",
+        "47",
+        "4",
+        "0"
+       ],
+       "total": [
+        "0",
+        "2",
+        "9",
+        "13"
+       ]
+      },
+      "ret": "13",
+      "out": "",
+      "error": "",
+      "line": null
+     },
+     "split": null,
+     "said": [
+      "Start a total at zero",
+      "While the number is above zero",
+      "add the last digit, the number mod ten, to the total",
+      "drop that digit with floor division by ten",
+      "return the total"
+     ],
+     "real": {
+      "vars": {
+       "n": [
+        "472",
+        "47",
+        "4",
+        "0"
+       ],
+       "total": [
+        "0",
+        "2",
+        "9",
+        "13"
+       ]
+      },
+      "ret": "13",
+      "out": "",
+      "error": "",
+      "line": null
+     },
+     "blame": ""
+    },
+    "results": [
+     {
+      "name": "ordinary three digit number",
+      "call": "print(digit_sum(472))",
+      "stdin": "",
+      "expect": "13",
+      "got": "13",
+      "error": "",
+      "passed": true
+     },
+     {
+      "name": "zero",
+      "call": "print(digit_sum(0))",
+      "stdin": "",
+      "expect": "0",
+      "got": "0",
+      "error": "",
+      "passed": true
+     },
+     {
+      "name": "single digit number",
+      "call": "print(digit_sum(9))",
+      "stdin": "",
+      "expect": "9",
+      "got": "9",
+      "error": "",
+      "passed": true
+     },
+     {
+      "name": "larger multi digit number",
+      "call": "print(digit_sum(987654321))",
+      "stdin": "",
+      "expect": "45",
+      "got": "45",
+      "error": "",
+      "passed": true
+     }
+    ],
+    "said": "I did exactly what you said, and all 4 tests pass! Now let's write it in Python!",
+    "done": true,
+    "help": null
+   }
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Next: write it in Python"
+  },
+  {
+   "act": "fill",
+   "sel": "textarea.editor",
+   "value": "def digit_sum(n):\n    total = 0\n    return total"
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Run the tests"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/run",
+   "body": {
+    "code": "def digit_sum(n):\n    total = 0\n    return total"
+   },
+   "status": 200,
+   "data": {
+    "results": [
+     {
+      "name": "ordinary three digit number",
+      "call": "print(digit_sum(472))",
+      "stdin": "",
+      "expect": "13",
+      "got": "0",
+      "error": "",
+      "passed": false
+     },
+     {
+      "name": "zero",
+      "call": "print(digit_sum(0))",
+      "stdin": "",
+      "expect": "0",
+      "got": "0",
+      "error": "",
+      "passed": true
+     },
+     {
+      "name": "single digit number",
+      "call": "print(digit_sum(9))",
+      "stdin": "",
+      "expect": "9",
+      "got": "0",
+      "error": "",
+      "passed": false
+     },
+     {
+      "name": "larger multi digit number",
+      "call": "print(digit_sum(987654321))",
+      "stdin": "",
+      "expect": "45",
+      "got": "0",
+      "error": "",
+      "passed": false
+     }
+    ],
+    "rewards": [
+     "zero"
+    ],
+    "said": "Ooh, \"ordinary three digit number\" needs 13, but you get 0! Which line of yours makes that?",
+    "help": null
+   }
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/match",
+   "body": {},
+   "status": 200,
+   "data": {
+    "sentences": [
+     "Start a total at zero.",
+     "While the number is above zero, add the last digit, the number mod ten, to the total, then drop that digit with floor division by ten.",
+     "Then return the total."
+    ],
+    "lines": [
+     [
+      2
+     ],
+     [],
+     [
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "act": "fill",
+   "sel": "textarea.editor",
+   "value": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n = n / 10\n    return total"
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Run the tests"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/run",
+   "body": {
+    "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n = n / 10\n    return total"
+   },
+   "status": 200,
+   "data": {
+    "results": [
+     {
+      "name": "ordinary three digit number",
+      "call": "print(digit_sum(472))",
+      "stdin": "",
+      "expect": "13",
+      "got": "14.444444444444448",
+      "error": "",
+      "passed": false
+     },
+     {
+      "name": "zero",
+      "call": "print(digit_sum(0))",
+      "stdin": "",
+      "expect": "0",
+      "got": "0",
+      "error": "",
+      "passed": true
+     },
+     {
+      "name": "single digit number",
+      "call": "print(digit_sum(9))",
+      "stdin": "",
+      "expect": "9",
+      "got": "10.000000000000004",
+      "error": "",
+      "passed": false
+     },
+     {
+      "name": "larger multi digit number",
+      "call": "print(digit_sum(987654321))",
+      "stdin": "",
+      "expect": "45",
+      "got": "49.99999999294152",
+      "error": "",
+      "passed": false
+     }
+    ],
+    "rewards": [],
+    "said": "Ooh, \"ordinary three digit number\" needs 13, but you get 14.444444444444448! Which line of yours makes that?",
+    "help": null
+   }
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/match",
+   "body": {},
+   "status": 200,
+   "data": {
+    "sentences": [
+     "Start a total at zero.",
+     "While the number is above zero, add the last digit, the number mod ten, to the total, then drop that digit with floor division by ten.",
+     "Then return the total."
+    ],
+    "lines": [
+     [
+      2
+     ],
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "act": "fill",
+   "sel": "textarea.editor",
+   "value": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n / 10\n    return total"
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Run the tests"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/run",
+   "body": {
+    "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n / 10\n    return total"
+   },
+   "status": 200,
+   "data": {
+    "results": [
+     {
+      "name": "ordinary three digit number",
+      "call": "print(digit_sum(472))",
+      "stdin": "",
+      "expect": "13",
+      "got": "14.444444444444448",
+      "error": "",
+      "passed": false
+     },
+     {
+      "name": "zero",
+      "call": "print(digit_sum(0))",
+      "stdin": "",
+      "expect": "0",
+      "got": "0",
+      "error": "",
+      "passed": true
+     },
+     {
+      "name": "single digit number",
+      "call": "print(digit_sum(9))",
+      "stdin": "",
+      "expect": "9",
+      "got": "10.000000000000004",
+      "error": "",
+      "passed": false
+     },
+     {
+      "name": "larger multi digit number",
+      "call": "print(digit_sum(987654321))",
+      "stdin": "",
+      "expect": "45",
+      "got": "49.99999999294152",
+      "error": "",
+      "passed": false
+     }
+    ],
+    "rewards": [],
+    "said": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+    "help": {
+     "step": 1,
+     "stage": "write",
+     "why": "stalled",
+     "message": "",
+     "at": 1798034134.9479911,
+     "text": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+     "probe": {
+      "call": "digit_sum(472)",
+      "name": "n",
+      "nth": "first",
+      "at": 1
+     }
+    }
+   }
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/match",
+   "body": {},
+   "status": 200,
+   "data": {
+    "sentences": [
+     "Start a total at zero.",
+     "While the number is above zero, add the last digit, the number mod ten, to the total, then drop that digit with floor division by ten.",
+     "Then return the total."
+    ],
+    "lines": [
+     [
+      2
+     ],
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "act": "fill",
+   "sel": ".probe-input",
+   "value": "47"
+  },
+  {
+   "act": "click",
+   "sel": ".probe .btn"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/probe",
+   "body": {
+    "said": "47"
+   },
+   "status": 200,
+   "data": {
+    "mark": "wrong",
+    "real": "47.2",
+    "plan": "47",
+    "said": "Oh, it's actually 47.2! Your plan wants 47 there. Which line makes it 47.2?"
+   }
+  },
+  {
+   "act": "fill",
+   "sel": ".say-box",
+   "value": "Which line makes the decimals?"
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Send"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/help",
+   "body": {
+    "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n / 10\n    return total",
+    "message": "Which line makes the decimals?",
+    "idle": false
+   },
+   "status": 200,
+   "data": {
+    "step": 1,
+    "stage": "write",
+    "why": "",
+    "message": "Which line makes the decimals?",
+    "at": 1798034155.9741912,
+    "text": "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.",
+    "fixed": false,
+    "results": [
+     {
+      "name": "ordinary three digit number",
+      "call": "print(digit_sum(472))",
+      "stdin": "",
+      "expect": "13",
+      "got": "14.444444444444448",
+      "error": "",
+      "passed": false
+     },
+     {
+      "name": "zero",
+      "call": "print(digit_sum(0))",
+      "stdin": "",
+      "expect": "0",
+      "got": "0",
+      "error": "",
+      "passed": true
+     },
+     {
+      "name": "single digit number",
+      "call": "print(digit_sum(9))",
+      "stdin": "",
+      "expect": "9",
+      "got": "10.000000000000004",
+      "error": "",
+      "passed": false
+     },
+     {
+      "name": "larger multi digit number",
+      "call": "print(digit_sum(987654321))",
+      "stdin": "",
+      "expect": "45",
+      "got": "49.99999999294152",
+      "error": "",
+      "passed": false
+     }
+    ]
+   }
+  },
+  {
+   "act": "fill",
+   "sel": ".say-box",
+   "value": "I'm still stuck. How do I repair it?"
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Send"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/help",
+   "body": {
+    "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n / 10\n    return total",
+    "message": "I'm still stuck. How do I repair it?",
+    "idle": false
+   },
+   "status": 200,
+   "data": {
+    "step": 2,
+    "stage": "write",
+    "why": "said stuck",
+    "message": "I'm still stuck. How do I repair it?",
+    "at": 1798034165.719261,
+    "text": "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!",
+    "fixed": false,
+    "results": [
+     {
+      "name": "ordinary three digit number",
+      "call": "print(digit_sum(472))",
+      "stdin": "",
+      "expect": "13",
+      "got": "14.444444444444448",
+      "error": "",
+      "passed": false
+     },
+     {
+      "name": "zero",
+      "call": "print(digit_sum(0))",
+      "stdin": "",
+      "expect": "0",
+      "got": "0",
+      "error": "",
+      "passed": true
+     },
+     {
+      "name": "single digit number",
+      "call": "print(digit_sum(9))",
+      "stdin": "",
+      "expect": "9",
+      "got": "10.000000000000004",
+      "error": "",
+      "passed": false
+     },
+     {
+      "name": "larger multi digit number",
+      "call": "print(digit_sum(987654321))",
+      "stdin": "",
+      "expect": "45",
+      "got": "49.99999999294152",
+      "error": "",
+      "passed": false
+     }
+    ]
+   }
+  },
+  {
+   "act": "fill",
+   "sel": "textarea.editor",
+   "value": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total"
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Run the tests"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/run",
+   "body": {
+    "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total"
+   },
+   "status": 200,
+   "data": {
+    "results": [
+     {
+      "name": "ordinary three digit number",
+      "call": "print(digit_sum(472))",
+      "stdin": "",
+      "expect": "13",
+      "got": "13",
+      "error": "",
+      "passed": true
+     },
+     {
+      "name": "zero",
+      "call": "print(digit_sum(0))",
+      "stdin": "",
+      "expect": "0",
+      "got": "0",
+      "error": "",
+      "passed": true
+     },
+     {
+      "name": "single digit number",
+      "call": "print(digit_sum(9))",
+      "stdin": "",
+      "expect": "9",
+      "got": "9",
+      "error": "",
+      "passed": true
+     },
+     {
+      "name": "larger multi digit number",
+      "call": "print(digit_sum(987654321))",
+      "stdin": "",
+      "expect": "45",
+      "got": "45",
+      "error": "",
+      "passed": true
+     }
+    ],
+    "rewards": [
+     "ordinary three digit number",
+     "single digit number",
+     "larger multi digit number"
+    ],
+    "said": "All 4 tests pass! Okay, now walk me through it, step by step?",
+    "help": null
+   }
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/match",
+   "body": {},
+   "status": 200,
+   "data": {
+    "sentences": [
+     "Start a total at zero.",
+     "While the number is above zero, add the last digit, the number mod ten, to the total, then drop that digit with floor division by ten.",
+     "Then return the total."
+    ],
+    "lines": [
+     [
+      2
+     ],
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Trace it step by step"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/trace",
+   "body": {
+    "test": 0
+   },
+   "status": 200,
+   "data": {
+    "steps": [
+     {
+      "line": 1,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {}
+       }
+      ],
+      "heap": {},
+      "out": ""
+     },
+     {
+      "line": 2,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 472
+         }
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     },
+     {
+      "line": 3,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 472
+         },
+         "total": {
+          "v": 0
+         }
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     },
+     {
+      "line": 4,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 472
+         },
+         "total": {
+          "v": 0
+         }
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     },
+     {
+      "line": 5,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 472
+         },
+         "total": {
+          "v": 2
+         }
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     },
+     {
+      "line": 3,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 47
+         },
+         "total": {
+          "v": 2
+         }
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     },
+     {
+      "line": 4,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 47
+         },
+         "total": {
+          "v": 2
+         }
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     },
+     {
+      "line": 5,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 47
+         },
+         "total": {
+          "v": 9
+         }
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     },
+     {
+      "line": 3,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 4
+         },
+         "total": {
+          "v": 9
+         }
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     },
+     {
+      "line": 4,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 4
+         },
+         "total": {
+          "v": 9
+         }
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     },
+     {
+      "line": 5,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 4
+         },
+         "total": {
+          "v": 13
+         }
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     },
+     {
+      "line": 3,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 0
+         },
+         "total": {
+          "v": 13
+         }
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     },
+     {
+      "line": 6,
+      "event": "line",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 0
+         },
+         "total": {
+          "v": 13
+         }
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     },
+     {
+      "line": 6,
+      "event": "return",
+      "frames": [
+       {
+        "name": "global",
+        "vars": {
+         "digit_sum": {
+          "ref": "4428855744"
+         }
+        }
+       },
+       {
+        "name": "digit_sum",
+        "vars": {
+         "n": {
+          "v": 0
+         },
+         "total": {
+          "v": 13
+         }
+        },
+        "ret": {
+         "v": 13
+        }
+       }
+      ],
+      "heap": {
+       "4428855744": {
+        "type": "function",
+        "name": "digit_sum"
+       }
+      },
+      "out": ""
+     }
+    ],
+    "out": "13\n",
+    "error": "",
+    "stopped": false,
+    "test": {
+     "name": "ordinary three digit number",
+     "call": "print(digit_sum(472))",
+     "stdin": "",
+     "expect": "13"
+    },
+    "run": "c5e0d1aded97",
+    "stops": [
+     {
+      "at": 6,
+      "reveal": 7,
+      "kind": "value",
+      "ask": "When line 4 has run, what will total be?",
+      "name": "total"
+     },
+     {
+      "at": 12,
+      "reveal": 13,
+      "kind": "return",
+      "ask": "What will digit_sum return?",
+      "name": "digit_sum"
+     }
+    ]
+   }
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Next step →"
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Next step →"
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Jump to the next question"
+  },
+  {
+   "act": "fill",
+   "sel": ".status-line.ask textarea",
+   "value": "I think total will be 472"
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Show me"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/predict",
+   "body": {
+    "run": "c5e0d1aded97",
+    "stop": 0,
+    "said": "I think total will be 472"
+   },
+   "status": 200,
+   "data": {
+    "ask": "When line 4 has run, what will total be?",
+    "said": "Ooh, not quite. Look what really happened.",
+    "answer": "9",
+    "mark": "wrong",
+    "kind": "value",
+    "name": "total",
+    "stop": 0,
+    "prediction": "I think total will be 472"
+   }
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Jump to the next question"
+  },
+  {
+   "act": "fill",
+   "sel": ".status-line.ask textarea",
+   "value": "13"
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Show me"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/predict",
+   "body": {
+    "run": "c5e0d1aded97",
+    "stop": 1,
+    "said": "13"
+   },
+   "status": 200,
+   "data": {
+    "ask": "What will digit_sum return?",
+    "said": "Yes, exactly that!",
+    "answer": "13",
+    "mark": "right",
+    "kind": "return",
+    "name": "digit_sum",
+    "stop": 1,
+    "prediction": "13"
+   }
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Tell Mia why it works"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/code/c-e198d3ecb331/explain",
+   "body": {
+    "friend": "mia"
+   },
+   "status": 200,
+   "data": {
+    "session": "s-c54a1ac2d1e8"
+   }
+  },
+  {
+   "x": true,
+   "method": "GET",
+   "path": "/sessions/s-c54a1ac2d1e8",
+   "body": {},
+   "status": 200,
+   "data": {
+    "id": "s-c54a1ac2d1e8",
+    "lesson": {
+     "id": "mine-explained/04-digit-sum-e198d3ecb331",
+     "title": "Digit sum"
+    },
+    "friend": "mia",
+    "review": false,
+    "turn": 0,
+    "max_turns": 12,
+    "done": false,
+    "pending": false,
+    "line": {
+     "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+     "move": "hello",
+     "mood": "gotit",
+     "clip": "wave"
+    },
+    "focus": null,
+    "hint": null,
+    "code": {
+     "lang": "python",
+     "lines": [
+      "def digit_sum(n):",
+      "    total = 0",
+      "    while n > 0:",
+      "        total = total + n % 10",
+      "        n = n // 10",
+      "    return total"
+     ]
+    },
+    "help": {
+     "point": "p1",
+     "level": 0
+    },
+    "held": [],
+    "held_total": 0,
+    "map": [
+     {
+      "id": "p1",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       2,
+       2
+      ]
+     },
+     {
+      "id": "p2",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       3,
+       3
+      ]
+     },
+     {
+      "id": "p3",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       4,
+       4
+      ]
+     },
+     {
+      "id": "p4",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       5,
+       5
+      ]
+     },
+     {
+      "id": "p5",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       4,
+       5
+      ]
+     },
+     {
+      "id": "p6",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ],
+    "log": [
+     {
+      "who": "friend",
+      "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+      "turn": 0,
+      "level": null
+     }
+    ],
+    "flagged": [],
+    "code_attempt": {
+     "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total",
+     "tests": [
+      {
+       "name": "ordinary three digit number",
+       "call": "print(digit_sum(472))",
+       "stdin": "",
+       "expect": "13",
+       "got": "13",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "zero",
+       "call": "print(digit_sum(0))",
+       "stdin": "",
+       "expect": "0",
+       "got": "0",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "single digit number",
+       "call": "print(digit_sum(9))",
+       "stdin": "",
+       "expect": "9",
+       "got": "9",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "larger multi digit number",
+       "call": "print(digit_sum(987654321))",
+       "stdin": "",
+       "expect": "45",
+       "got": "45",
+       "error": "",
+       "passed": true
+      }
+     ],
+     "predictions": [
+      {
+       "ask": "When line 4 has run, what will total be?",
+       "said": "I think total will be 472",
+       "answer": "9",
+       "mark": "wrong",
+       "kind": "value",
+       "name": "total",
+       "stop": 0,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      },
+      {
+       "ask": "What will digit_sum return?",
+       "said": "13",
+       "answer": "13",
+       "mark": "right",
+       "kind": "return",
+       "name": "digit_sum",
+       "stop": 1,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      }
+     ],
+     "help": [
+      {
+       "step": 1,
+       "why": "stalled",
+       "text": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+       "typed": false,
+       "puzzle": false
+      },
+      {
+       "step": 1,
+       "why": "",
+       "text": "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.",
+       "typed": true,
+       "puzzle": false
+      },
+      {
+       "step": 2,
+       "why": "said stuck",
+       "text": "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!",
+       "typed": true,
+       "puzzle": false
+      }
+     ],
+     "practice": {
+      "lesson": "practice/04-digit-sum-1",
+      "title": "Largest digit of a code",
+      "source_title": "Digit sum",
+      "order": 1,
+      "on": "2026-12-23",
+      "source": "samples/04-digit-sum",
+      "required": false
+     },
+     "owed": false
+    }
+   }
+  },
+  {
+   "act": "fill",
+   "sel": ".say-box",
+   "value": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total. n // 10 drops that digit, so n gets shorter until it is 0."
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Send"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/sessions/s-c54a1ac2d1e8/say",
+   "body": {
+    "text": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total. n // 10 drops that digit, so n gets shorter until it is 0.",
+    "two_step": true,
+    "request_id": "6b82d5c9-62c8-4c77-8cea-d2f049cfd8b2"
+   },
+   "status": 200,
+   "data": {
+    "id": "s-c54a1ac2d1e8",
+    "lesson": {
+     "id": "mine-explained/04-digit-sum-e198d3ecb331",
+     "title": "Digit sum"
+    },
+    "friend": "mia",
+    "review": false,
+    "turn": 1,
+    "max_turns": 12,
+    "done": false,
+    "pending": true,
+    "opener": "Ohh, okay, now I get that part. ",
+    "line": {
+     "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+     "move": "hello",
+     "mood": "gotit",
+     "clip": "wave"
+    },
+    "focus": null,
+    "hint": null,
+    "code": {
+     "lang": "python",
+     "lines": [
+      "def digit_sum(n):",
+      "    total = 0",
+      "    while n > 0:",
+      "        total = total + n % 10",
+      "        n = n // 10",
+      "    return total"
+     ]
+    },
+    "help": {
+     "point": "p2",
+     "level": 0
+    },
+    "held": [],
+    "held_total": 0,
+    "map": [
+     {
+      "id": "p1",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       2,
+       2
+      ]
+     },
+     {
+      "id": "p2",
+      "status": "vague",
+      "hint": 0,
+      "name": null,
+      "label": "so n gets shorter until…",
+      "quote": "so n gets shorter until it is 0",
+      "lines": [
+       3,
+       3
+      ]
+     },
+     {
+      "id": "p3",
+      "status": "clear",
+      "hint": 0,
+      "name": "taking last digit",
+      "label": "",
+      "quote": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total.",
+      "lines": [
+       4,
+       4
+      ]
+     },
+     {
+      "id": "p4",
+      "status": "clear",
+      "hint": 0,
+      "name": "dropping last digit",
+      "label": "",
+      "quote": "n // 10 drops that digit, so n gets shorter until it is 0.",
+      "lines": [
+       5,
+       5
+      ]
+     },
+     {
+      "id": "p5",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       4,
+       5
+      ]
+     },
+     {
+      "id": "p6",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ],
+    "log": [
+     {
+      "who": "friend",
+      "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+      "turn": 0,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total. n // 10 drops that digit, so n gets shorter until it is 0.",
+      "turn": 1,
+      "level": null
+     }
+    ],
+    "flagged": [],
+    "code_attempt": {
+     "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total",
+     "tests": [
+      {
+       "name": "ordinary three digit number",
+       "call": "print(digit_sum(472))",
+       "stdin": "",
+       "expect": "13",
+       "got": "13",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "zero",
+       "call": "print(digit_sum(0))",
+       "stdin": "",
+       "expect": "0",
+       "got": "0",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "single digit number",
+       "call": "print(digit_sum(9))",
+       "stdin": "",
+       "expect": "9",
+       "got": "9",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "larger multi digit number",
+       "call": "print(digit_sum(987654321))",
+       "stdin": "",
+       "expect": "45",
+       "got": "45",
+       "error": "",
+       "passed": true
+      }
+     ],
+     "predictions": [
+      {
+       "ask": "When line 4 has run, what will total be?",
+       "said": "I think total will be 472",
+       "answer": "9",
+       "mark": "wrong",
+       "kind": "value",
+       "name": "total",
+       "stop": 0,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      },
+      {
+       "ask": "What will digit_sum return?",
+       "said": "13",
+       "answer": "13",
+       "mark": "right",
+       "kind": "return",
+       "name": "digit_sum",
+       "stop": 1,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      }
+     ],
+     "help": [
+      {
+       "step": 1,
+       "why": "stalled",
+       "text": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+       "typed": false,
+       "puzzle": false
+      },
+      {
+       "step": 1,
+       "why": "",
+       "text": "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.",
+       "typed": true,
+       "puzzle": false
+      },
+      {
+       "step": 2,
+       "why": "said stuck",
+       "text": "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!",
+       "typed": true,
+       "puzzle": false
+      }
+     ],
+     "practice": {
+      "lesson": "practice/04-digit-sum-1",
+      "title": "Largest digit of a code",
+      "source_title": "Digit sum",
+      "order": 1,
+      "on": "2026-12-23",
+      "source": "samples/04-digit-sum",
+      "required": false
+     },
+     "owed": false
+    }
+   }
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/sessions/s-c54a1ac2d1e8/reply",
+   "body": {},
+   "status": 200,
+   "data": {
+    "id": "s-c54a1ac2d1e8",
+    "lesson": {
+     "id": "mine-explained/04-digit-sum-e198d3ecb331",
+     "title": "Digit sum"
+    },
+    "friend": "mia",
+    "review": false,
+    "turn": 1,
+    "max_turns": 12,
+    "done": false,
+    "pending": false,
+    "line": {
+     "text": "Ohh, okay, now I get that part. What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+     "move": "why",
+     "mood": "gotit",
+     "clip": "gotit",
+     "opener": "Ohh, okay, now I get that part. ",
+     "rest": "What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+     "try": {
+      "point": "p2",
+      "call": "print(digit_sum(0))",
+      "stdin": ""
+     }
+    },
+    "focus": "p2",
+    "hint": null,
+    "code": {
+     "lang": "python",
+     "lines": [
+      "def digit_sum(n):",
+      "    total = 0",
+      "    while n > 0:",
+      "        total = total + n % 10",
+      "        n = n // 10",
+      "    return total"
+     ]
+    },
+    "help": {
+     "point": "p2",
+     "level": 0
+    },
+    "held": [],
+    "held_total": 0,
+    "map": [
+     {
+      "id": "p1",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       2,
+       2
+      ]
+     },
+     {
+      "id": "p2",
+      "status": "vague",
+      "hint": 0,
+      "name": null,
+      "label": "so n gets shorter until…",
+      "quote": "so n gets shorter until it is 0",
+      "lines": [
+       3,
+       3
+      ]
+     },
+     {
+      "id": "p3",
+      "status": "clear",
+      "hint": 0,
+      "name": "taking last digit",
+      "label": "",
+      "quote": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total.",
+      "lines": [
+       4,
+       4
+      ]
+     },
+     {
+      "id": "p4",
+      "status": "clear",
+      "hint": 0,
+      "name": "dropping last digit",
+      "label": "",
+      "quote": "n // 10 drops that digit, so n gets shorter until it is 0.",
+      "lines": [
+       5,
+       5
+      ]
+     },
+     {
+      "id": "p5",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       4,
+       5
+      ]
+     },
+     {
+      "id": "p6",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ],
+    "log": [
+     {
+      "who": "friend",
+      "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+      "turn": 0,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total. n // 10 drops that digit, so n gets shorter until it is 0.",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Ohh, okay, now I get that part. What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+      "turn": 1,
+      "level": null
+     }
+    ],
+    "flagged": [],
+    "code_attempt": {
+     "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total",
+     "tests": [
+      {
+       "name": "ordinary three digit number",
+       "call": "print(digit_sum(472))",
+       "stdin": "",
+       "expect": "13",
+       "got": "13",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "zero",
+       "call": "print(digit_sum(0))",
+       "stdin": "",
+       "expect": "0",
+       "got": "0",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "single digit number",
+       "call": "print(digit_sum(9))",
+       "stdin": "",
+       "expect": "9",
+       "got": "9",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "larger multi digit number",
+       "call": "print(digit_sum(987654321))",
+       "stdin": "",
+       "expect": "45",
+       "got": "45",
+       "error": "",
+       "passed": true
+      }
+     ],
+     "predictions": [
+      {
+       "ask": "When line 4 has run, what will total be?",
+       "said": "I think total will be 472",
+       "answer": "9",
+       "mark": "wrong",
+       "kind": "value",
+       "name": "total",
+       "stop": 0,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      },
+      {
+       "ask": "What will digit_sum return?",
+       "said": "13",
+       "answer": "13",
+       "mark": "right",
+       "kind": "return",
+       "name": "digit_sum",
+       "stop": 1,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      }
+     ],
+     "help": [
+      {
+       "step": 1,
+       "why": "stalled",
+       "text": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+       "typed": false,
+       "puzzle": false
+      },
+      {
+       "step": 1,
+       "why": "",
+       "text": "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.",
+       "typed": true,
+       "puzzle": false
+      },
+      {
+       "step": 2,
+       "why": "said stuck",
+       "text": "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!",
+       "typed": true,
+       "puzzle": false
+      }
+     ],
+     "practice": {
+      "lesson": "practice/04-digit-sum-1",
+      "title": "Largest digit of a code",
+      "source_title": "Digit sum",
+      "order": 1,
+      "on": "2026-12-23",
+      "source": "samples/04-digit-sum",
+      "required": false
+     },
+     "owed": false
+    }
+   }
+  },
+  {
+   "act": "fill",
+   "sel": ".say-box",
+   "value": "No, the loop body doesn't run, because 0 > 0 is false right away. So total stays 0, and I return 0, which is correct since 0's digit sum is 0."
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Send"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/sessions/s-c54a1ac2d1e8/say",
+   "body": {
+    "text": "No, the loop body doesn't run, because 0 > 0 is false right away. So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+    "two_step": true,
+    "request_id": "3a0a99da-6238-4641-bff4-3f62bdaa4a72"
+   },
+   "status": 200,
+   "data": {
+    "id": "s-c54a1ac2d1e8",
+    "lesson": {
+     "id": "mine-explained/04-digit-sum-e198d3ecb331",
+     "title": "Digit sum"
+    },
+    "friend": "mia",
+    "review": false,
+    "turn": 2,
+    "max_turns": 12,
+    "done": false,
+    "pending": true,
+    "opener": "Oh nice, that clicked. ",
+    "line": {
+     "text": "Ohh, okay, now I get that part. What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+     "move": "why",
+     "mood": "gotit",
+     "clip": "gotit",
+     "opener": "Ohh, okay, now I get that part. ",
+     "rest": "What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+     "try": {
+      "point": "p2",
+      "call": "print(digit_sum(0))",
+      "stdin": ""
+     }
+    },
+    "focus": "p2",
+    "hint": null,
+    "code": {
+     "lang": "python",
+     "lines": [
+      "def digit_sum(n):",
+      "    total = 0",
+      "    while n > 0:",
+      "        total = total + n % 10",
+      "        n = n // 10",
+      "    return total"
+     ]
+    },
+    "help": {
+     "point": "p5",
+     "level": 0
+    },
+    "held": [],
+    "held_total": 0,
+    "map": [
+     {
+      "id": "p1",
+      "status": "clear",
+      "hint": 0,
+      "name": "total starts at zero",
+      "label": "",
+      "quote": "So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "lines": [
+       2,
+       2
+      ]
+     },
+     {
+      "id": "p2",
+      "status": "clear",
+      "hint": 0,
+      "name": "loop stop condition",
+      "label": "",
+      "quote": "No, the loop body doesn't run, because 0 > 0 is false right away.",
+      "lines": [
+       3,
+       3
+      ]
+     },
+     {
+      "id": "p3",
+      "status": "clear",
+      "hint": 0,
+      "name": "taking last digit",
+      "label": "",
+      "quote": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total.",
+      "lines": [
+       4,
+       4
+      ]
+     },
+     {
+      "id": "p4",
+      "status": "clear",
+      "hint": 0,
+      "name": "dropping last digit",
+      "label": "",
+      "quote": "n // 10 drops that digit, so n gets shorter until it is 0.",
+      "lines": [
+       5,
+       5
+      ]
+     },
+     {
+      "id": "p5",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       4,
+       5
+      ]
+     },
+     {
+      "id": "p6",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ],
+    "log": [
+     {
+      "who": "friend",
+      "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+      "turn": 0,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total. n // 10 drops that digit, so n gets shorter until it is 0.",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Ohh, okay, now I get that part. What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "No, the loop body doesn't run, because 0 > 0 is false right away. So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "turn": 2,
+      "level": null
+     }
+    ],
+    "flagged": [],
+    "code_attempt": {
+     "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total",
+     "tests": [
+      {
+       "name": "ordinary three digit number",
+       "call": "print(digit_sum(472))",
+       "stdin": "",
+       "expect": "13",
+       "got": "13",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "zero",
+       "call": "print(digit_sum(0))",
+       "stdin": "",
+       "expect": "0",
+       "got": "0",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "single digit number",
+       "call": "print(digit_sum(9))",
+       "stdin": "",
+       "expect": "9",
+       "got": "9",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "larger multi digit number",
+       "call": "print(digit_sum(987654321))",
+       "stdin": "",
+       "expect": "45",
+       "got": "45",
+       "error": "",
+       "passed": true
+      }
+     ],
+     "predictions": [
+      {
+       "ask": "When line 4 has run, what will total be?",
+       "said": "I think total will be 472",
+       "answer": "9",
+       "mark": "wrong",
+       "kind": "value",
+       "name": "total",
+       "stop": 0,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      },
+      {
+       "ask": "What will digit_sum return?",
+       "said": "13",
+       "answer": "13",
+       "mark": "right",
+       "kind": "return",
+       "name": "digit_sum",
+       "stop": 1,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      }
+     ],
+     "help": [
+      {
+       "step": 1,
+       "why": "stalled",
+       "text": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+       "typed": false,
+       "puzzle": false
+      },
+      {
+       "step": 1,
+       "why": "",
+       "text": "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.",
+       "typed": true,
+       "puzzle": false
+      },
+      {
+       "step": 2,
+       "why": "said stuck",
+       "text": "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!",
+       "typed": true,
+       "puzzle": false
+      }
+     ],
+     "practice": {
+      "lesson": "practice/04-digit-sum-1",
+      "title": "Largest digit of a code",
+      "source_title": "Digit sum",
+      "order": 1,
+      "on": "2026-12-23",
+      "source": "samples/04-digit-sum",
+      "required": false
+     },
+     "owed": false
+    }
+   }
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/sessions/s-c54a1ac2d1e8/reply",
+   "body": {},
+   "status": 200,
+   "data": {
+    "id": "s-c54a1ac2d1e8",
+    "lesson": {
+     "id": "mine-explained/04-digit-sum-e198d3ecb331",
+     "title": "Digit sum"
+    },
+    "friend": "mia",
+    "review": false,
+    "turn": 2,
+    "max_turns": 12,
+    "done": false,
+    "pending": false,
+    "line": {
+     "text": "Oh nice, that clicked. Zero popped out! Is that what you expected, and why? Now picture cooking 47: during one round, what's n each time your two steps grab it?",
+     "move": "next",
+     "mood": "gotit",
+     "clip": "gotit",
+     "opener": "Oh nice, that clicked. ",
+     "rest": "Zero popped out! Is that what you expected, and why? Now picture cooking 47: during one round, what's n each time your two steps grab it?",
+     "run": {
+      "point": "p2",
+      "turn": 2,
+      "call": "print(digit_sum(0))",
+      "stdin": "",
+      "ok": true,
+      "out": "0",
+      "error": ""
+     }
+    },
+    "focus": "p5",
+    "hint": null,
+    "code": {
+     "lang": "python",
+     "lines": [
+      "def digit_sum(n):",
+      "    total = 0",
+      "    while n > 0:",
+      "        total = total + n % 10",
+      "        n = n // 10",
+      "    return total"
+     ]
+    },
+    "help": {
+     "point": "p5",
+     "level": 0
+    },
+    "held": [],
+    "held_total": 0,
+    "map": [
+     {
+      "id": "p1",
+      "status": "clear",
+      "hint": 0,
+      "name": "total starts at zero",
+      "label": "",
+      "quote": "So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "lines": [
+       2,
+       2
+      ]
+     },
+     {
+      "id": "p2",
+      "status": "clear",
+      "hint": 0,
+      "name": "loop stop condition",
+      "label": "",
+      "quote": "No, the loop body doesn't run, because 0 > 0 is false right away.",
+      "lines": [
+       3,
+       3
+      ]
+     },
+     {
+      "id": "p3",
+      "status": "clear",
+      "hint": 0,
+      "name": "taking last digit",
+      "label": "",
+      "quote": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total.",
+      "lines": [
+       4,
+       4
+      ]
+     },
+     {
+      "id": "p4",
+      "status": "clear",
+      "hint": 0,
+      "name": "dropping last digit",
+      "label": "",
+      "quote": "n // 10 drops that digit, so n gets shorter until it is 0.",
+      "lines": [
+       5,
+       5
+      ]
+     },
+     {
+      "id": "p5",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       4,
+       5
+      ]
+     },
+     {
+      "id": "p6",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ],
+    "log": [
+     {
+      "who": "friend",
+      "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+      "turn": 0,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total. n // 10 drops that digit, so n gets shorter until it is 0.",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Ohh, okay, now I get that part. What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "No, the loop body doesn't run, because 0 > 0 is false right away. So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Oh nice, that clicked. Zero popped out! Is that what you expected, and why? Now picture cooking 47: during one round, what's n each time your two steps grab it?",
+      "turn": 2,
+      "level": null
+     }
+    ],
+    "flagged": [],
+    "code_attempt": {
+     "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total",
+     "tests": [
+      {
+       "name": "ordinary three digit number",
+       "call": "print(digit_sum(472))",
+       "stdin": "",
+       "expect": "13",
+       "got": "13",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "zero",
+       "call": "print(digit_sum(0))",
+       "stdin": "",
+       "expect": "0",
+       "got": "0",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "single digit number",
+       "call": "print(digit_sum(9))",
+       "stdin": "",
+       "expect": "9",
+       "got": "9",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "larger multi digit number",
+       "call": "print(digit_sum(987654321))",
+       "stdin": "",
+       "expect": "45",
+       "got": "45",
+       "error": "",
+       "passed": true
+      }
+     ],
+     "predictions": [
+      {
+       "ask": "When line 4 has run, what will total be?",
+       "said": "I think total will be 472",
+       "answer": "9",
+       "mark": "wrong",
+       "kind": "value",
+       "name": "total",
+       "stop": 0,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      },
+      {
+       "ask": "What will digit_sum return?",
+       "said": "13",
+       "answer": "13",
+       "mark": "right",
+       "kind": "return",
+       "name": "digit_sum",
+       "stop": 1,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      }
+     ],
+     "help": [
+      {
+       "step": 1,
+       "why": "stalled",
+       "text": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+       "typed": false,
+       "puzzle": false
+      },
+      {
+       "step": 1,
+       "why": "",
+       "text": "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.",
+       "typed": true,
+       "puzzle": false
+      },
+      {
+       "step": 2,
+       "why": "said stuck",
+       "text": "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!",
+       "typed": true,
+       "puzzle": false
+      }
+     ],
+     "practice": {
+      "lesson": "practice/04-digit-sum-1",
+      "title": "Largest digit of a code",
+      "source_title": "Digit sum",
+      "order": 1,
+      "on": "2026-12-23",
+      "source": "samples/04-digit-sum",
+      "required": false
+     },
+     "owed": false
+    }
+   }
+  },
+  {
+   "act": "fill",
+   "sel": ".say-box",
+   "value": "Yes, I expected 0, since the loop never ran. In 47's first round, both steps see 47: 47 % 10 adds 7, then 47 // 10 makes n 4."
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Send"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/sessions/s-c54a1ac2d1e8/say",
+   "body": {
+    "text": "Yes, I expected 0, since the loop never ran. In 47's first round, both steps see 47: 47 % 10 adds 7, then 47 // 10 makes n 4.",
+    "two_step": true,
+    "request_id": "1816eb16-a22b-4b2f-bf17-acdfd11f2946"
+   },
+   "status": 200,
+   "data": {
+    "id": "s-c54a1ac2d1e8",
+    "lesson": {
+     "id": "mine-explained/04-digit-sum-e198d3ecb331",
+     "title": "Digit sum"
+    },
+    "friend": "mia",
+    "review": false,
+    "turn": 3,
+    "max_turns": 12,
+    "done": false,
+    "pending": true,
+    "line": {
+     "text": "Oh nice, that clicked. Zero popped out! Is that what you expected, and why? Now picture cooking 47: during one round, what's n each time your two steps grab it?",
+     "move": "next",
+     "mood": "gotit",
+     "clip": "gotit",
+     "opener": "Oh nice, that clicked. ",
+     "rest": "Zero popped out! Is that what you expected, and why? Now picture cooking 47: during one round, what's n each time your two steps grab it?",
+     "run": {
+      "point": "p2",
+      "turn": 2,
+      "call": "print(digit_sum(0))",
+      "stdin": "",
+      "ok": true,
+      "out": "0",
+      "error": ""
+     }
+    },
+    "focus": "p5",
+    "hint": null,
+    "code": {
+     "lang": "python",
+     "lines": [
+      "def digit_sum(n):",
+      "    total = 0",
+      "    while n > 0:",
+      "        total = total + n % 10",
+      "        n = n // 10",
+      "    return total"
+     ]
+    },
+    "help": {
+     "point": "p5",
+     "level": 0
+    },
+    "held": [],
+    "held_total": 0,
+    "map": [
+     {
+      "id": "p1",
+      "status": "clear",
+      "hint": 0,
+      "name": "total starts at zero",
+      "label": "",
+      "quote": "So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "lines": [
+       2,
+       2
+      ]
+     },
+     {
+      "id": "p2",
+      "status": "clear",
+      "hint": 0,
+      "name": "loop stop condition",
+      "label": "",
+      "quote": "Yes, I expected 0, since the loop never ran.",
+      "lines": [
+       3,
+       3
+      ]
+     },
+     {
+      "id": "p3",
+      "status": "clear",
+      "hint": 0,
+      "name": "taking last digit",
+      "label": "",
+      "quote": "47 % 10 adds 7",
+      "lines": [
+       4,
+       4
+      ]
+     },
+     {
+      "id": "p4",
+      "status": "clear",
+      "hint": 0,
+      "name": "dropping last digit",
+      "label": "",
+      "quote": "47 // 10 makes n 4",
+      "lines": [
+       5,
+       5
+      ]
+     },
+     {
+      "id": "p5",
+      "status": "vague",
+      "hint": 0,
+      "name": null,
+      "label": "In 47's first round, both…",
+      "quote": "In 47's first round, both steps see 47: 47 % 10 adds 7, then 47 // 10 makes n 4.",
+      "lines": [
+       4,
+       5
+      ]
+     },
+     {
+      "id": "p6",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ],
+    "log": [
+     {
+      "who": "friend",
+      "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+      "turn": 0,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total. n // 10 drops that digit, so n gets shorter until it is 0.",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Ohh, okay, now I get that part. What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "No, the loop body doesn't run, because 0 > 0 is false right away. So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Oh nice, that clicked. Zero popped out! Is that what you expected, and why? Now picture cooking 47: during one round, what's n each time your two steps grab it?",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "Yes, I expected 0, since the loop never ran. In 47's first round, both steps see 47: 47 % 10 adds 7, then 47 // 10 makes n 4.",
+      "turn": 3,
+      "level": null
+     }
+    ],
+    "flagged": [],
+    "code_attempt": {
+     "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total",
+     "tests": [
+      {
+       "name": "ordinary three digit number",
+       "call": "print(digit_sum(472))",
+       "stdin": "",
+       "expect": "13",
+       "got": "13",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "zero",
+       "call": "print(digit_sum(0))",
+       "stdin": "",
+       "expect": "0",
+       "got": "0",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "single digit number",
+       "call": "print(digit_sum(9))",
+       "stdin": "",
+       "expect": "9",
+       "got": "9",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "larger multi digit number",
+       "call": "print(digit_sum(987654321))",
+       "stdin": "",
+       "expect": "45",
+       "got": "45",
+       "error": "",
+       "passed": true
+      }
+     ],
+     "predictions": [
+      {
+       "ask": "When line 4 has run, what will total be?",
+       "said": "I think total will be 472",
+       "answer": "9",
+       "mark": "wrong",
+       "kind": "value",
+       "name": "total",
+       "stop": 0,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      },
+      {
+       "ask": "What will digit_sum return?",
+       "said": "13",
+       "answer": "13",
+       "mark": "right",
+       "kind": "return",
+       "name": "digit_sum",
+       "stop": 1,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      }
+     ],
+     "help": [
+      {
+       "step": 1,
+       "why": "stalled",
+       "text": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+       "typed": false,
+       "puzzle": false
+      },
+      {
+       "step": 1,
+       "why": "",
+       "text": "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.",
+       "typed": true,
+       "puzzle": false
+      },
+      {
+       "step": 2,
+       "why": "said stuck",
+       "text": "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!",
+       "typed": true,
+       "puzzle": false
+      }
+     ],
+     "practice": {
+      "lesson": "practice/04-digit-sum-1",
+      "title": "Largest digit of a code",
+      "source_title": "Digit sum",
+      "order": 1,
+      "on": "2026-12-23",
+      "source": "samples/04-digit-sum",
+      "required": false
+     },
+     "owed": false
+    }
+   }
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/sessions/s-c54a1ac2d1e8/reply",
+   "body": {},
+   "status": 200,
+   "data": {
+    "id": "s-c54a1ac2d1e8",
+    "lesson": {
+     "id": "mine-explained/04-digit-sum-e198d3ecb331",
+     "title": "Digit sum"
+    },
+    "friend": "mia",
+    "review": false,
+    "turn": 3,
+    "max_turns": 12,
+    "done": false,
+    "pending": false,
+    "line": {
+     "text": "Picturing a recipe where I got my steps muddled: n becomes 4 first, then your adding step runs. What lands in total across 47's whole run?",
+     "move": "why",
+     "mood": "curious",
+     "clip": "ask"
+    },
+    "focus": "p5",
+    "hint": null,
+    "code": {
+     "lang": "python",
+     "lines": [
+      "def digit_sum(n):",
+      "    total = 0",
+      "    while n > 0:",
+      "        total = total + n % 10",
+      "        n = n // 10",
+      "    return total"
+     ]
+    },
+    "help": {
+     "point": "p5",
+     "level": 0
+    },
+    "held": [],
+    "held_total": 0,
+    "map": [
+     {
+      "id": "p1",
+      "status": "clear",
+      "hint": 0,
+      "name": "total starts at zero",
+      "label": "",
+      "quote": "So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "lines": [
+       2,
+       2
+      ]
+     },
+     {
+      "id": "p2",
+      "status": "clear",
+      "hint": 0,
+      "name": "loop stop condition",
+      "label": "",
+      "quote": "Yes, I expected 0, since the loop never ran.",
+      "lines": [
+       3,
+       3
+      ]
+     },
+     {
+      "id": "p3",
+      "status": "clear",
+      "hint": 0,
+      "name": "taking last digit",
+      "label": "",
+      "quote": "47 % 10 adds 7",
+      "lines": [
+       4,
+       4
+      ]
+     },
+     {
+      "id": "p4",
+      "status": "clear",
+      "hint": 0,
+      "name": "dropping last digit",
+      "label": "",
+      "quote": "47 // 10 makes n 4",
+      "lines": [
+       5,
+       5
+      ]
+     },
+     {
+      "id": "p5",
+      "status": "vague",
+      "hint": 0,
+      "name": null,
+      "label": "In 47's first round, both…",
+      "quote": "In 47's first round, both steps see 47: 47 % 10 adds 7, then 47 // 10 makes n 4.",
+      "lines": [
+       4,
+       5
+      ]
+     },
+     {
+      "id": "p6",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ],
+    "log": [
+     {
+      "who": "friend",
+      "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+      "turn": 0,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total. n // 10 drops that digit, so n gets shorter until it is 0.",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Ohh, okay, now I get that part. What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "No, the loop body doesn't run, because 0 > 0 is false right away. So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Oh nice, that clicked. Zero popped out! Is that what you expected, and why? Now picture cooking 47: during one round, what's n each time your two steps grab it?",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "Yes, I expected 0, since the loop never ran. In 47's first round, both steps see 47: 47 % 10 adds 7, then 47 // 10 makes n 4.",
+      "turn": 3,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Picturing a recipe where I got my steps muddled: n becomes 4 first, then your adding step runs. What lands in total across 47's whole run?",
+      "turn": 3,
+      "level": null
+     }
+    ],
+    "flagged": [],
+    "code_attempt": {
+     "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total",
+     "tests": [
+      {
+       "name": "ordinary three digit number",
+       "call": "print(digit_sum(472))",
+       "stdin": "",
+       "expect": "13",
+       "got": "13",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "zero",
+       "call": "print(digit_sum(0))",
+       "stdin": "",
+       "expect": "0",
+       "got": "0",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "single digit number",
+       "call": "print(digit_sum(9))",
+       "stdin": "",
+       "expect": "9",
+       "got": "9",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "larger multi digit number",
+       "call": "print(digit_sum(987654321))",
+       "stdin": "",
+       "expect": "45",
+       "got": "45",
+       "error": "",
+       "passed": true
+      }
+     ],
+     "predictions": [
+      {
+       "ask": "When line 4 has run, what will total be?",
+       "said": "I think total will be 472",
+       "answer": "9",
+       "mark": "wrong",
+       "kind": "value",
+       "name": "total",
+       "stop": 0,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      },
+      {
+       "ask": "What will digit_sum return?",
+       "said": "13",
+       "answer": "13",
+       "mark": "right",
+       "kind": "return",
+       "name": "digit_sum",
+       "stop": 1,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      }
+     ],
+     "help": [
+      {
+       "step": 1,
+       "why": "stalled",
+       "text": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+       "typed": false,
+       "puzzle": false
+      },
+      {
+       "step": 1,
+       "why": "",
+       "text": "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.",
+       "typed": true,
+       "puzzle": false
+      },
+      {
+       "step": 2,
+       "why": "said stuck",
+       "text": "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!",
+       "typed": true,
+       "puzzle": false
+      }
+     ],
+     "practice": {
+      "lesson": "practice/04-digit-sum-1",
+      "title": "Largest digit of a code",
+      "source_title": "Digit sum",
+      "order": 1,
+      "on": "2026-12-23",
+      "source": "samples/04-digit-sum",
+      "required": false
+     },
+     "owed": false
+    }
+   }
+  },
+  {
+   "act": "fill",
+   "sel": ".say-box",
+   "value": "Total ends at 4, not 11: round one drops the 7 before adding, then adds 4; round two makes n 0 and adds 0, because dividing came first."
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Send"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/sessions/s-c54a1ac2d1e8/say",
+   "body": {
+    "text": "Total ends at 4, not 11: round one drops the 7 before adding, then adds 4; round two makes n 0 and adds 0, because dividing came first.",
+    "two_step": true,
+    "request_id": "e3707453-b28c-4327-9c62-020a3a19f934"
+   },
+   "status": 200,
+   "data": {
+    "id": "s-c54a1ac2d1e8",
+    "lesson": {
+     "id": "mine-explained/04-digit-sum-e198d3ecb331",
+     "title": "Digit sum"
+    },
+    "friend": "mia",
+    "review": false,
+    "turn": 4,
+    "max_turns": 12,
+    "done": false,
+    "pending": true,
+    "opener": "Okay, yes, that makes sense now. ",
+    "line": {
+     "text": "Picturing a recipe where I got my steps muddled: n becomes 4 first, then your adding step runs. What lands in total across 47's whole run?",
+     "move": "why",
+     "mood": "curious",
+     "clip": "ask"
+    },
+    "focus": "p5",
+    "hint": null,
+    "code": {
+     "lang": "python",
+     "lines": [
+      "def digit_sum(n):",
+      "    total = 0",
+      "    while n > 0:",
+      "        total = total + n % 10",
+      "        n = n // 10",
+      "    return total"
+     ]
+    },
+    "help": {
+     "point": "p6",
+     "level": 0
+    },
+    "held": [],
+    "held_total": 0,
+    "map": [
+     {
+      "id": "p1",
+      "status": "clear",
+      "hint": 0,
+      "name": "total starts at zero",
+      "label": "",
+      "quote": "So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "lines": [
+       2,
+       2
+      ]
+     },
+     {
+      "id": "p2",
+      "status": "clear",
+      "hint": 0,
+      "name": "loop stop condition",
+      "label": "",
+      "quote": "Yes, I expected 0, since the loop never ran.",
+      "lines": [
+       3,
+       3
+      ]
+     },
+     {
+      "id": "p3",
+      "status": "clear",
+      "hint": 0,
+      "name": "taking last digit",
+      "label": "",
+      "quote": "47 % 10 adds 7",
+      "lines": [
+       4,
+       4
+      ]
+     },
+     {
+      "id": "p4",
+      "status": "clear",
+      "hint": 0,
+      "name": "dropping last digit",
+      "label": "",
+      "quote": "round one drops the 7 before adding",
+      "lines": [
+       5,
+       5
+      ]
+     },
+     {
+      "id": "p5",
+      "status": "clear",
+      "hint": 0,
+      "name": "add before dropping",
+      "label": "",
+      "quote": "Total ends at 4, not 11: round one drops the 7 before adding, then adds 4",
+      "lines": [
+       4,
+       5
+      ]
+     },
+     {
+      "id": "p6",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ],
+    "log": [
+     {
+      "who": "friend",
+      "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+      "turn": 0,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total. n // 10 drops that digit, so n gets shorter until it is 0.",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Ohh, okay, now I get that part. What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "No, the loop body doesn't run, because 0 > 0 is false right away. So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Oh nice, that clicked. Zero popped out! Is that what you expected, and why? Now picture cooking 47: during one round, what's n each time your two steps grab it?",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "Yes, I expected 0, since the loop never ran. In 47's first round, both steps see 47: 47 % 10 adds 7, then 47 // 10 makes n 4.",
+      "turn": 3,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Picturing a recipe where I got my steps muddled: n becomes 4 first, then your adding step runs. What lands in total across 47's whole run?",
+      "turn": 3,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "Total ends at 4, not 11: round one drops the 7 before adding, then adds 4; round two makes n 0 and adds 0, because dividing came first.",
+      "turn": 4,
+      "level": null
+     }
+    ],
+    "flagged": [],
+    "code_attempt": {
+     "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total",
+     "tests": [
+      {
+       "name": "ordinary three digit number",
+       "call": "print(digit_sum(472))",
+       "stdin": "",
+       "expect": "13",
+       "got": "13",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "zero",
+       "call": "print(digit_sum(0))",
+       "stdin": "",
+       "expect": "0",
+       "got": "0",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "single digit number",
+       "call": "print(digit_sum(9))",
+       "stdin": "",
+       "expect": "9",
+       "got": "9",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "larger multi digit number",
+       "call": "print(digit_sum(987654321))",
+       "stdin": "",
+       "expect": "45",
+       "got": "45",
+       "error": "",
+       "passed": true
+      }
+     ],
+     "predictions": [
+      {
+       "ask": "When line 4 has run, what will total be?",
+       "said": "I think total will be 472",
+       "answer": "9",
+       "mark": "wrong",
+       "kind": "value",
+       "name": "total",
+       "stop": 0,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      },
+      {
+       "ask": "What will digit_sum return?",
+       "said": "13",
+       "answer": "13",
+       "mark": "right",
+       "kind": "return",
+       "name": "digit_sum",
+       "stop": 1,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      }
+     ],
+     "help": [
+      {
+       "step": 1,
+       "why": "stalled",
+       "text": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+       "typed": false,
+       "puzzle": false
+      },
+      {
+       "step": 1,
+       "why": "",
+       "text": "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.",
+       "typed": true,
+       "puzzle": false
+      },
+      {
+       "step": 2,
+       "why": "said stuck",
+       "text": "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!",
+       "typed": true,
+       "puzzle": false
+      }
+     ],
+     "practice": {
+      "lesson": "practice/04-digit-sum-1",
+      "title": "Largest digit of a code",
+      "source_title": "Digit sum",
+      "order": 1,
+      "on": "2026-12-23",
+      "source": "samples/04-digit-sum",
+      "required": false
+     },
+     "owed": false
+    }
+   }
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/sessions/s-c54a1ac2d1e8/reply",
+   "body": {},
+   "status": 200,
+   "data": {
+    "id": "s-c54a1ac2d1e8",
+    "lesson": {
+     "id": "mine-explained/04-digit-sum-e198d3ecb331",
+     "title": "Digit sum"
+    },
+    "friend": "mia",
+    "review": false,
+    "turn": 4,
+    "max_turns": 12,
+    "done": false,
+    "pending": false,
+    "line": {
+     "text": "Okay, yes, that makes sense now. My pot's got 11 in it, but nobody's been served yet! Where would you put the line that hands total back, and what breaks elsewhere?",
+     "move": "next",
+     "mood": "gotit",
+     "clip": "gotit",
+     "opener": "Okay, yes, that makes sense now. ",
+     "rest": "My pot's got 11 in it, but nobody's been served yet! Where would you put the line that hands total back, and what breaks elsewhere?"
+    },
+    "focus": "p6",
+    "hint": null,
+    "code": {
+     "lang": "python",
+     "lines": [
+      "def digit_sum(n):",
+      "    total = 0",
+      "    while n > 0:",
+      "        total = total + n % 10",
+      "        n = n // 10",
+      "    return total"
+     ]
+    },
+    "help": {
+     "point": "p6",
+     "level": 0
+    },
+    "held": [],
+    "held_total": 0,
+    "map": [
+     {
+      "id": "p1",
+      "status": "clear",
+      "hint": 0,
+      "name": "total starts at zero",
+      "label": "",
+      "quote": "So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "lines": [
+       2,
+       2
+      ]
+     },
+     {
+      "id": "p2",
+      "status": "clear",
+      "hint": 0,
+      "name": "loop stop condition",
+      "label": "",
+      "quote": "Yes, I expected 0, since the loop never ran.",
+      "lines": [
+       3,
+       3
+      ]
+     },
+     {
+      "id": "p3",
+      "status": "clear",
+      "hint": 0,
+      "name": "taking last digit",
+      "label": "",
+      "quote": "47 % 10 adds 7",
+      "lines": [
+       4,
+       4
+      ]
+     },
+     {
+      "id": "p4",
+      "status": "clear",
+      "hint": 0,
+      "name": "dropping last digit",
+      "label": "",
+      "quote": "round one drops the 7 before adding",
+      "lines": [
+       5,
+       5
+      ]
+     },
+     {
+      "id": "p5",
+      "status": "clear",
+      "hint": 0,
+      "name": "add before dropping",
+      "label": "",
+      "quote": "Total ends at 4, not 11: round one drops the 7 before adding, then adds 4",
+      "lines": [
+       4,
+       5
+      ]
+     },
+     {
+      "id": "p6",
+      "status": "unseen",
+      "hint": 0,
+      "name": null,
+      "label": "",
+      "quote": "",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ],
+    "log": [
+     {
+      "who": "friend",
+      "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+      "turn": 0,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total. n // 10 drops that digit, so n gets shorter until it is 0.",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Ohh, okay, now I get that part. What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "No, the loop body doesn't run, because 0 > 0 is false right away. So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Oh nice, that clicked. Zero popped out! Is that what you expected, and why? Now picture cooking 47: during one round, what's n each time your two steps grab it?",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "Yes, I expected 0, since the loop never ran. In 47's first round, both steps see 47: 47 % 10 adds 7, then 47 // 10 makes n 4.",
+      "turn": 3,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Picturing a recipe where I got my steps muddled: n becomes 4 first, then your adding step runs. What lands in total across 47's whole run?",
+      "turn": 3,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "Total ends at 4, not 11: round one drops the 7 before adding, then adds 4; round two makes n 0 and adds 0, because dividing came first.",
+      "turn": 4,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Okay, yes, that makes sense now. My pot's got 11 in it, but nobody's been served yet! Where would you put the line that hands total back, and what breaks elsewhere?",
+      "turn": 4,
+      "level": null
+     }
+    ],
+    "flagged": [],
+    "code_attempt": {
+     "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total",
+     "tests": [
+      {
+       "name": "ordinary three digit number",
+       "call": "print(digit_sum(472))",
+       "stdin": "",
+       "expect": "13",
+       "got": "13",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "zero",
+       "call": "print(digit_sum(0))",
+       "stdin": "",
+       "expect": "0",
+       "got": "0",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "single digit number",
+       "call": "print(digit_sum(9))",
+       "stdin": "",
+       "expect": "9",
+       "got": "9",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "larger multi digit number",
+       "call": "print(digit_sum(987654321))",
+       "stdin": "",
+       "expect": "45",
+       "got": "45",
+       "error": "",
+       "passed": true
+      }
+     ],
+     "predictions": [
+      {
+       "ask": "When line 4 has run, what will total be?",
+       "said": "I think total will be 472",
+       "answer": "9",
+       "mark": "wrong",
+       "kind": "value",
+       "name": "total",
+       "stop": 0,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      },
+      {
+       "ask": "What will digit_sum return?",
+       "said": "13",
+       "answer": "13",
+       "mark": "right",
+       "kind": "return",
+       "name": "digit_sum",
+       "stop": 1,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      }
+     ],
+     "help": [
+      {
+       "step": 1,
+       "why": "stalled",
+       "text": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+       "typed": false,
+       "puzzle": false
+      },
+      {
+       "step": 1,
+       "why": "",
+       "text": "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.",
+       "typed": true,
+       "puzzle": false
+      },
+      {
+       "step": 2,
+       "why": "said stuck",
+       "text": "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!",
+       "typed": true,
+       "puzzle": false
+      }
+     ],
+     "practice": {
+      "lesson": "practice/04-digit-sum-1",
+      "title": "Largest digit of a code",
+      "source_title": "Digit sum",
+      "order": 1,
+      "on": "2026-12-23",
+      "source": "samples/04-digit-sum",
+      "required": false
+     },
+     "owed": false
+    }
+   }
+  },
+  {
+   "act": "fill",
+   "sel": ".say-box",
+   "value": "I'd put return total after the loop, lined up with while, so it serves 11. Inside the loop, it'd quit after round one, serving only 7."
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "Send"
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/sessions/s-c54a1ac2d1e8/say",
+   "body": {
+    "text": "I'd put return total after the loop, lined up with while, so it serves 11. Inside the loop, it'd quit after round one, serving only 7.",
+    "two_step": true,
+    "request_id": "480aa492-4cc5-4713-acb0-6236aa4f460d"
+   },
+   "status": 200,
+   "data": {
+    "id": "s-c54a1ac2d1e8",
+    "lesson": {
+     "id": "mine-explained/04-digit-sum-e198d3ecb331",
+     "title": "Digit sum"
+    },
+    "friend": "mia",
+    "review": false,
+    "turn": 5,
+    "max_turns": 12,
+    "done": false,
+    "pending": true,
+    "line": {
+     "text": "Okay, yes, that makes sense now. My pot's got 11 in it, but nobody's been served yet! Where would you put the line that hands total back, and what breaks elsewhere?",
+     "move": "next",
+     "mood": "gotit",
+     "clip": "gotit",
+     "opener": "Okay, yes, that makes sense now. ",
+     "rest": "My pot's got 11 in it, but nobody's been served yet! Where would you put the line that hands total back, and what breaks elsewhere?"
+    },
+    "focus": "p6",
+    "hint": null,
+    "code": {
+     "lang": "python",
+     "lines": [
+      "def digit_sum(n):",
+      "    total = 0",
+      "    while n > 0:",
+      "        total = total + n % 10",
+      "        n = n // 10",
+      "    return total"
+     ]
+    },
+    "help": {
+     "point": null,
+     "level": 0
+    },
+    "held": [],
+    "held_total": 0,
+    "map": [
+     {
+      "id": "p1",
+      "status": "clear",
+      "hint": 0,
+      "name": "total starts at zero",
+      "label": "",
+      "quote": "So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "lines": [
+       2,
+       2
+      ]
+     },
+     {
+      "id": "p2",
+      "status": "clear",
+      "hint": 0,
+      "name": "loop stop condition",
+      "label": "",
+      "quote": "Yes, I expected 0, since the loop never ran.",
+      "lines": [
+       3,
+       3
+      ]
+     },
+     {
+      "id": "p3",
+      "status": "clear",
+      "hint": 0,
+      "name": "taking last digit",
+      "label": "",
+      "quote": "47 % 10 adds 7",
+      "lines": [
+       4,
+       4
+      ]
+     },
+     {
+      "id": "p4",
+      "status": "clear",
+      "hint": 0,
+      "name": "dropping last digit",
+      "label": "",
+      "quote": "round one drops the 7 before adding",
+      "lines": [
+       5,
+       5
+      ]
+     },
+     {
+      "id": "p5",
+      "status": "clear",
+      "hint": 0,
+      "name": "add before dropping",
+      "label": "",
+      "quote": "Total ends at 4, not 11: round one drops the 7 before adding, then adds 4",
+      "lines": [
+       4,
+       5
+      ]
+     },
+     {
+      "id": "p6",
+      "status": "clear",
+      "hint": 0,
+      "name": "return after loop",
+      "label": "",
+      "quote": "I'd put return total after the loop, lined up with while, so it serves 11. Inside the loop, it'd quit after round one, serving only 7.",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ],
+    "log": [
+     {
+      "who": "friend",
+      "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+      "turn": 0,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total. n // 10 drops that digit, so n gets shorter until it is 0.",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Ohh, okay, now I get that part. What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "No, the loop body doesn't run, because 0 > 0 is false right away. So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Oh nice, that clicked. Zero popped out! Is that what you expected, and why? Now picture cooking 47: during one round, what's n each time your two steps grab it?",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "Yes, I expected 0, since the loop never ran. In 47's first round, both steps see 47: 47 % 10 adds 7, then 47 // 10 makes n 4.",
+      "turn": 3,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Picturing a recipe where I got my steps muddled: n becomes 4 first, then your adding step runs. What lands in total across 47's whole run?",
+      "turn": 3,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "Total ends at 4, not 11: round one drops the 7 before adding, then adds 4; round two makes n 0 and adds 0, because dividing came first.",
+      "turn": 4,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Okay, yes, that makes sense now. My pot's got 11 in it, but nobody's been served yet! Where would you put the line that hands total back, and what breaks elsewhere?",
+      "turn": 4,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "I'd put return total after the loop, lined up with while, so it serves 11. Inside the loop, it'd quit after round one, serving only 7.",
+      "turn": 5,
+      "level": null
+     }
+    ],
+    "flagged": [],
+    "code_attempt": {
+     "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total",
+     "tests": [
+      {
+       "name": "ordinary three digit number",
+       "call": "print(digit_sum(472))",
+       "stdin": "",
+       "expect": "13",
+       "got": "13",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "zero",
+       "call": "print(digit_sum(0))",
+       "stdin": "",
+       "expect": "0",
+       "got": "0",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "single digit number",
+       "call": "print(digit_sum(9))",
+       "stdin": "",
+       "expect": "9",
+       "got": "9",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "larger multi digit number",
+       "call": "print(digit_sum(987654321))",
+       "stdin": "",
+       "expect": "45",
+       "got": "45",
+       "error": "",
+       "passed": true
+      }
+     ],
+     "predictions": [
+      {
+       "ask": "When line 4 has run, what will total be?",
+       "said": "I think total will be 472",
+       "answer": "9",
+       "mark": "wrong",
+       "kind": "value",
+       "name": "total",
+       "stop": 0,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      },
+      {
+       "ask": "What will digit_sum return?",
+       "said": "13",
+       "answer": "13",
+       "mark": "right",
+       "kind": "return",
+       "name": "digit_sum",
+       "stop": 1,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      }
+     ],
+     "help": [
+      {
+       "step": 1,
+       "why": "stalled",
+       "text": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+       "typed": false,
+       "puzzle": false
+      },
+      {
+       "step": 1,
+       "why": "",
+       "text": "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.",
+       "typed": true,
+       "puzzle": false
+      },
+      {
+       "step": 2,
+       "why": "said stuck",
+       "text": "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!",
+       "typed": true,
+       "puzzle": false
+      }
+     ],
+     "practice": {
+      "lesson": "practice/04-digit-sum-1",
+      "title": "Largest digit of a code",
+      "source_title": "Digit sum",
+      "order": 1,
+      "on": "2026-12-23",
+      "source": "samples/04-digit-sum",
+      "required": false
+     },
+     "owed": false
+    }
+   }
+  },
+  {
+   "x": true,
+   "method": "POST",
+   "path": "/sessions/s-c54a1ac2d1e8/reply",
+   "body": {},
+   "status": 200,
+   "data": {
+    "id": "s-c54a1ac2d1e8",
+    "lesson": {
+     "id": "mine-explained/04-digit-sum-e198d3ecb331",
+     "title": "Digit sum"
+    },
+    "friend": "mia",
+    "review": false,
+    "turn": 5,
+    "max_turns": 12,
+    "done": true,
+    "pending": false,
+    "line": {
+     "text": "Okay okay, I think I actually get it now. Thank you! Want to see how it went?",
+     "move": "wrap",
+     "mood": "gotit",
+     "clip": "wave"
+    },
+    "focus": null,
+    "hint": null,
+    "code": {
+     "lang": "python",
+     "lines": [
+      "def digit_sum(n):",
+      "    total = 0",
+      "    while n > 0:",
+      "        total = total + n % 10",
+      "        n = n // 10",
+      "    return total"
+     ]
+    },
+    "help": {
+     "point": null,
+     "level": 0
+    },
+    "held": [],
+    "held_total": 0,
+    "map": [
+     {
+      "id": "p1",
+      "status": "clear",
+      "hint": 0,
+      "name": "total starts at zero",
+      "label": "",
+      "quote": "So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "lines": [
+       2,
+       2
+      ]
+     },
+     {
+      "id": "p2",
+      "status": "clear",
+      "hint": 0,
+      "name": "loop stop condition",
+      "label": "",
+      "quote": "Yes, I expected 0, since the loop never ran.",
+      "lines": [
+       3,
+       3
+      ]
+     },
+     {
+      "id": "p3",
+      "status": "clear",
+      "hint": 0,
+      "name": "taking last digit",
+      "label": "",
+      "quote": "47 % 10 adds 7",
+      "lines": [
+       4,
+       4
+      ]
+     },
+     {
+      "id": "p4",
+      "status": "clear",
+      "hint": 0,
+      "name": "dropping last digit",
+      "label": "",
+      "quote": "round one drops the 7 before adding",
+      "lines": [
+       5,
+       5
+      ]
+     },
+     {
+      "id": "p5",
+      "status": "clear",
+      "hint": 0,
+      "name": "add before dropping",
+      "label": "",
+      "quote": "Total ends at 4, not 11: round one drops the 7 before adding, then adds 4",
+      "lines": [
+       4,
+       5
+      ]
+     },
+     {
+      "id": "p6",
+      "status": "clear",
+      "hint": 0,
+      "name": "return after loop",
+      "label": "",
+      "quote": "I'd put return total after the loop, lined up with while, so it serves 11. Inside the loop, it'd quit after round one, serving only 7.",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ],
+    "log": [
+     {
+      "who": "friend",
+      "text": "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?",
+      "turn": 0,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "n % 10 is the remainder after dividing by ten, so it is the last digit, and I add it to total. n // 10 drops that digit, so n gets shorter until it is 0.",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Ohh, okay, now I get that part. What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?",
+      "turn": 1,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "No, the loop body doesn't run, because 0 > 0 is false right away. So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Oh nice, that clicked. Zero popped out! Is that what you expected, and why? Now picture cooking 47: during one round, what's n each time your two steps grab it?",
+      "turn": 2,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "Yes, I expected 0, since the loop never ran. In 47's first round, both steps see 47: 47 % 10 adds 7, then 47 // 10 makes n 4.",
+      "turn": 3,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Picturing a recipe where I got my steps muddled: n becomes 4 first, then your adding step runs. What lands in total across 47's whole run?",
+      "turn": 3,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "Total ends at 4, not 11: round one drops the 7 before adding, then adds 4; round two makes n 0 and adds 0, because dividing came first.",
+      "turn": 4,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Okay, yes, that makes sense now. My pot's got 11 in it, but nobody's been served yet! Where would you put the line that hands total back, and what breaks elsewhere?",
+      "turn": 4,
+      "level": null
+     },
+     {
+      "who": "you",
+      "text": "I'd put return total after the loop, lined up with while, so it serves 11. Inside the loop, it'd quit after round one, serving only 7.",
+      "turn": 5,
+      "level": null
+     },
+     {
+      "who": "friend",
+      "text": "Okay okay, I think I actually get it now. Thank you! Want to see how it went?",
+      "turn": 5,
+      "level": null
+     }
+    ],
+    "mastery": {
+     "points": [
+      {
+       "id": "p1",
+       "name": "total starts at zero",
+       "status": "clear",
+       "hint": 0,
+       "told": false,
+       "quote": "So total stays 0, and I return 0, which is correct since 0's digit sum is 0.",
+       "claim": "",
+       "section": "Your code",
+       "on_your_own": true,
+       "lines": [
+        2,
+        2
+       ]
+      },
+      {
+       "id": "p2",
+       "name": "loop stop condition",
+       "status": "clear",
+       "hint": 0,
+       "told": false,
+       "quote": "Yes, I expected 0, since the loop never ran.",
+       "claim": "",
+       "section": "Your code",
+       "on_your_own": true,
+       "lines": [
+        3,
+        3
+       ]
+      },
+      {
+       "id": "p3",
+       "name": "taking last digit",
+       "status": "clear",
+       "hint": 0,
+       "told": false,
+       "quote": "47 % 10 adds 7",
+       "claim": "",
+       "section": "Your code",
+       "on_your_own": true,
+       "lines": [
+        4,
+        4
+       ]
+      },
+      {
+       "id": "p4",
+       "name": "dropping last digit",
+       "status": "clear",
+       "hint": 0,
+       "told": false,
+       "quote": "round one drops the 7 before adding",
+       "claim": "",
+       "section": "Your code",
+       "on_your_own": true,
+       "lines": [
+        5,
+        5
+       ]
+      },
+      {
+       "id": "p5",
+       "name": "add before dropping",
+       "status": "clear",
+       "hint": 0,
+       "told": false,
+       "quote": "Total ends at 4, not 11: round one drops the 7 before adding, then adds 4",
+       "claim": "",
+       "section": "Your code",
+       "on_your_own": true,
+       "lines": [
+        4,
+        5
+       ]
+      },
+      {
+       "id": "p6",
+       "name": "return after loop",
+       "status": "clear",
+       "hint": 0,
+       "told": false,
+       "quote": "I'd put return total after the loop, lined up with while, so it serves 11. Inside the loop, it'd quit after round one, serving only 7.",
+       "claim": "",
+       "section": "Your code",
+       "on_your_own": true,
+       "lines": [
+        6,
+        6
+       ]
+      }
+     ],
+     "counts": {
+      "clear": 6,
+      "vague": 0,
+      "wrong": 0,
+      "unseen": 0
+     },
+     "on_your_own": 6,
+     "total": 6
+    },
+    "recap": "You explained taking last digit and 5 more on your own. Nothing tripped you up.",
+    "flagged": [],
+    "code_attempt": {
+     "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = total + n % 10\n        n = n // 10\n    return total",
+     "tests": [
+      {
+       "name": "ordinary three digit number",
+       "call": "print(digit_sum(472))",
+       "stdin": "",
+       "expect": "13",
+       "got": "13",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "zero",
+       "call": "print(digit_sum(0))",
+       "stdin": "",
+       "expect": "0",
+       "got": "0",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "single digit number",
+       "call": "print(digit_sum(9))",
+       "stdin": "",
+       "expect": "9",
+       "got": "9",
+       "error": "",
+       "passed": true
+      },
+      {
+       "name": "larger multi digit number",
+       "call": "print(digit_sum(987654321))",
+       "stdin": "",
+       "expect": "45",
+       "got": "45",
+       "error": "",
+       "passed": true
+      }
+     ],
+     "predictions": [
+      {
+       "ask": "When line 4 has run, what will total be?",
+       "said": "I think total will be 472",
+       "answer": "9",
+       "mark": "wrong",
+       "kind": "value",
+       "name": "total",
+       "stop": 0,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      },
+      {
+       "ask": "What will digit_sum return?",
+       "said": "13",
+       "answer": "13",
+       "mark": "right",
+       "kind": "return",
+       "name": "digit_sum",
+       "stop": 1,
+       "test": "ordinary three digit number",
+       "run": "c5e0d1aded97"
+      }
+     ],
+     "help": [
+      {
+       "step": 1,
+       "why": "stalled",
+       "text": "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?",
+       "typed": false,
+       "puzzle": false
+      },
+      {
+       "step": 1,
+       "why": "",
+       "text": "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.",
+       "typed": true,
+       "puzzle": false
+      },
+      {
+       "step": 2,
+       "why": "said stuck",
+       "text": "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!",
+       "typed": true,
+       "puzzle": false
+      }
+     ],
+     "practice": {
+      "lesson": "practice/04-digit-sum-1",
+      "title": "Largest digit of a code",
+      "source_title": "Digit sum",
+      "order": 1,
+      "on": "2026-12-23",
+      "source": "samples/04-digit-sum",
+      "required": false
+     },
+     "owed": false
+    },
+    "cards": []
+   }
+  },
+  {
+   "act": "click",
+   "sel": "button",
+   "text": "See how it went"
+  }
+ ],
+ "audio": {
+  "mia": {
+   "Ahh, got it. ": "audio/mia/1353195e8219.mp3",
+   "All 4 tests pass! Okay, now walk me through it, step by step?": "audio/mia/d84c14ad2121.mp3",
+   "Hmm, let me think.": "audio/mia/17c3c7eafc3a.mp3",
+   "Hold on, let me think about that.": "audio/mia/aa6993ea34be.mp3",
+   "I did exactly what you said, and all 4 tests pass! Now let's write it in Python!": "audio/mia/ecf6176add20.mp3",
+   "I tossed the whole 472 into my shopping basket, kept shrinking and adding, and got 524.44! Which of your sentences should change?": "audio/mia/f03977e0d36c.mp3",
+   "I've seen what your code does.": "audio/mia/65aba1a798da.mp3",
+   "Is that what you expected, and why?": "audio/mia/d7cf53b9802f.mp3",
+   "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests.": "audio/mia/ccde1782cd87.mp3",
+   "Mm, give me a second.": "audio/mia/87d0b03ae606.mp3",
+   "Mm-hm.": "audio/mia/30458d152308.mp3",
+   "Mm.": "audio/mia/61f2a3d131e1.mp3",
+   "My pot's got 11 in it, but nobody's been served yet!": "audio/mia/901bf7cf6501.mp3",
+   "Now picture cooking 47: during one round, what's n each time your two steps grab it?": "audio/mia/a0b03baa539a.mp3",
+   "Now tell me why it works: why is each part there, and what would break without it?": "audio/mia/56dfa9862f98.mp3",
+   "Oh nice, that clicked. ": "audio/mia/b42cc3ac19f0.mp3",
+   "Oh, it's actually 47.2! Your plan wants 47 there. Which line makes it 47.2?": "audio/mia/179f3b4cbd56.mp3",
+   "Oh?": "audio/mia/4971bc071aaa.mp3",
+   "Ohh, okay, now I get that part. ": "audio/mia/c9a8696155eb.mp3",
+   "Okay okay, I think I actually get it now. Thank you! Want to see how it went?": "audio/mia/c00e33ab3cdd.mp3",
+   "Okay, now let's turn each sentence of your plan into Python, like following a recipe!": "audio/mia/41121804818d.mp3",
+   "Okay, yes, that makes sense now. ": "audio/mia/152b676ea4ca.mp3",
+   "Ooh, \"ordinary three digit number\" needs 13, but you get 0! Which line of yours makes that?": "audio/mia/e68d3d859435.mp3",
+   "Ooh, \"ordinary three digit number\" needs 13, but you get 14.444444444444448! Which line of yours makes that?": "audio/mia/7b086b0468f8.mp3",
+   "Ooh, before any code: what should digit_sum(987654321) give? And how did you work it out?": "audio/mia/d433936b1256.mp3",
+   "Ooh, let me picture it, like following a recipe!": "audio/mia/892b310af18d.mp3",
+   "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?": "audio/mia/1916063f26da.mp3",
+   "Ooh, not quite. Look what really happened.": "audio/mia/528eb534d71e.mp3",
+   "Picturing a recipe where I got my steps muddled: n becomes 4 first, then your adding step runs.": "audio/mia/1c7eabd6a357.mp3",
+   "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!": "audio/mia/29e7516a72b8.mp3",
+   "What happens in your program when you call digit_sum(0): does the loop body run, and what comes back?": "audio/mia/374378f10ff8.mp3",
+   "What lands in total across 47's whole run?": "audio/mia/150a076ebe6f.mp3",
+   "What will digit_sum return?": "audio/mia/b1f89d4ec251.mp3",
+   "When line 4 has run, what will total be?": "audio/mia/01eb49908597.mp3",
+   "Where would you put the line that hands total back, and what breaks elsewhere?": "audio/mia/035032605d47.mp3",
+   "Yes, exactly that!": "audio/mia/fb08b1854d4b.mp3",
+   "Yes, that's it! Now tell me your plan in plain words, like a recipe: what first, then what?": "audio/mia/8aec753ee47f.mp3",
+   "You explained taking last digit and 5 more on your own. Nothing tripped you up.": "audio/mia/fcb89a29a6cf.mp3",
+   "Zero popped out!": "audio/mia/9f0ac0a5135c.mp3"
+  }
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "lesson": "06-first-repeat",
+ "title": "First repeat",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Remember what came up",
+   "statement": "The set called seen holds every item that has come up so far.",
+   "why": "Without a memory of the earlier items there is nothing to compare the next one with.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "seen"
+   ],
+   "keywords": [
+    [
+     "set",
+     "seen",
+     "memory"
+    ],
+    [
+     "so far",
+     "earlier",
+     "already"
+    ]
+   ],
+   "misconceptions": [
+    "The loop remembers the earlier items by itself."
+   ],
+   "cloze": "The set called ____ holds every item that has come up so far.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Stop at the first one",
+   "statement": "As soon as an item is already in the set, the function returns it and the loop ends.",
+   "why": "Going on would find later repeats, and the problem asks for the first.",
+   "section": "s2",
+   "lines": [
+    4,
+    5
+   ],
+   "terms": [
+    "item",
+    "returns"
+   ],
+   "keywords": [
+    [
+     "already",
+     "in the set",
+     "seen"
+    ],
+    [
+     "returns",
+     "return",
+     "ends",
+     "stop"
+    ]
+   ],
+   "misconceptions": [
+    "return only saves the answer, and the loop still goes on to the end."
+   ],
+   "cloze": "As soon as an ____ is already in the set, the function ____ it and the loop ends.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return for [1, 2, 2, 1]?",
+    "call": "print(first_repeat([1, 2, 2, 1]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Check before adding",
+   "statement": "The item is put into the set only after the check, with add.",
+   "why": "If it was added first, every item would find itself and the very first one would be returned.",
+   "section": "s2",
+   "lines": [
+    4,
+    6
+   ],
+   "terms": [
+    "add"
+   ],
+   "keywords": [
+    [
+     "after",
+     "before",
+     "first"
+    ],
+    [
+     "add",
+     "added",
+     "put"
+    ]
+   ],
+   "misconceptions": [
+    "The order of checking and adding makes no difference."
+   ],
+   "cloze": "The item is put into the set only after the check, with ____.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Nothing found",
+   "statement": "The no repeat line stands after the loop, so it is reached only when no item came up twice.",
+   "why": "Inside the loop it would end the search after a single item.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "no repeat"
+   ],
+   "keywords": [
+    [
+     "after the loop",
+     "after"
+    ],
+    [
+     "no repeat",
+     "twice",
+     "different"
+    ]
+   ],
+   "misconceptions": [
+    "The no repeat answer belongs in an else inside the loop."
+   ],
+   "cloze": "The ____ line stands after the loop, so it is reached only when no item came up twice.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return for an empty list?",
+    "call": "print(first_repeat([]))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def first_repeat(items):",
+ "tests": [
+  {
+   "name": "two repeats",
+   "call": "print(first_repeat([4, 7, 2, 7, 4]))",
+   "stdin": "",
+   "expect": "7"
+  },
+  {
+   "name": "all different",
+   "call": "print(first_repeat([1, 2, 3]))",
+   "stdin": "",
+   "expect": "no repeat"
+  },
+  {
+   "name": "empty list",
+   "call": "print(first_repeat([]))",
+   "stdin": "",
+   "expect": "no repeat"
+  },
+  {
+   "name": "words",
+   "call": "print(first_repeat([\"tea\", \"milk\", \"jam\", \"tea\", \"jam\"]))",
+   "stdin": "",
+   "expect": "tea"
+  }
+ ],
+ "example": {
+  "problem": "Write first_known(guests, friends), which returns the first guest who is also in the list friends, or the text nobody. first_known([\"Lu\", \"Bo\"], [\"Bo\"]) is Bo.",
+  "code": "def first_known(guests, friends):\n    for guest in guests:\n        if guest in friends:\n            return guest\n    return \"nobody\"",
+  "steps": [
+   {
+    "label": "Go through in order",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Stop at a match",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "label": "Answer when none matched",
+    "lines": [
+     5,
+     5
+    ]
+   }
+  ],
+  "call": "print(first_known([\"Lu\", \"Bo\"], [\"Bo\"]))",
+  "output": "Bo"
+ }
+}

@@ -1,0 +1,1 @@
+A lot of help. Find the one idea their plan needs next (a value to remember, a step to repeat, when to stop, how to get one piece of the input...). Name it, say what it is for in this program, and show it on a tiny case of your own with real values. Then say where in their plan it goes, and ask them to write that sentence. At most 60 words.

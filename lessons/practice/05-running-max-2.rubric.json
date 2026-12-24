@@ -1,0 +1,258 @@
+{
+ "lesson": "05-running-max-2",
+ "title": "Highest trail elevation",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Empty result list",
+   "statement": "The function starts by creating an empty list called peaks to store the running maximums.",
+   "why": "This builds a new list instead of modifying the input list, and ensures an empty input immediately yields an empty list.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "empty list",
+    "peaks"
+   ],
+   "keywords": [
+    [
+     "empty list",
+     "new list",
+     "peaks = []"
+    ],
+    [
+     "avoid mutating",
+     "do not modify",
+     "empty input",
+     "empty heights"
+    ]
+   ],
+   "misconceptions": [
+    "I need to modify the original heights list in place so I don't waste memory."
+   ],
+   "cloze": "The function starts by creating an ____ called ____ to store the ____.",
+   "links": [],
+   "case": {
+    "ask": "What does your program print if you call peak_elevation([])?",
+    "call": "print(peak_elevation([]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "None sentinel value",
+   "statement": "The variable highest is initialized to None as a sentinel value before the loop.",
+   "why": "Using None instead of zero avoids assuming all elevations are positive, so negative elevations are handled accurately.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "highest",
+    "none"
+   ],
+   "keywords": [
+    [
+     "none",
+     "sentinel",
+     "no value yet"
+    ],
+    [
+     "negative",
+     "below zero",
+     "not assume zero",
+     "any starting elevation"
+    ]
+   ],
+   "misconceptions": [
+    "I could initialize highest to 0 instead of None because elevations are always positive."
+   ],
+   "cloze": "The variable ____ is initialized to ____ as a ____ value before the loop.",
+   "links": [],
+   "case": {
+    "ask": "What does your program print if you call peak_elevation([-50, -20, -30])?",
+    "call": "print(peak_elevation([-50, -20, -30]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Step-by-step loop",
+   "statement": "The for loop iterates through each elevation in heights in order.",
+   "why": "Processing elements sequentially lets us track the highest elevation reached so far at each step of the hike.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "elevation",
+    "heights"
+   ],
+   "keywords": [
+    [
+     "for loop",
+     "iterate",
+     "each elevation",
+     "each step"
+    ],
+    [
+     "in order",
+     "sequentially",
+     "along the hike"
+    ]
+   ],
+   "misconceptions": [
+    "I can sort the heights list first and still get the peak elevation at each step."
+   ],
+   "cloze": "The ____ iterates through each ____ in ____ in order.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Updating the peak",
+   "statement": "The conditional checks if highest is still None or if the current elevation exceeds it, and updates highest.",
+   "why": "Checking highest is None first prevents a TypeError from comparing a number to None on the first step, and ensures highest only increases.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "none"
+   ],
+   "keywords": [
+    [
+     "highest is none",
+     "first element",
+     "avoid typeerror",
+     "short-circuit"
+    ],
+    [
+     "h > highest",
+     "greater",
+     "exceeds",
+     "only increases"
+    ]
+   ],
+   "misconceptions": [
+    "The order of the two conditions around or does not matter because Python checks both anyway."
+   ],
+   "cloze": "The ____ checks if highest is still ____ or if the current elevation ____ it, and ____ highest.",
+   "links": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Appending every step",
+   "statement": "The loop appends highest to peaks on every iteration, not just when a new maximum is found.",
+   "why": "If append were inside the if block, steps where the elevation drops would be skipped and the output list would be too short.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "peaks"
+   ],
+   "keywords": [
+    [
+     "every iteration",
+     "every step",
+     "outside the if"
+    ],
+    [
+     "same length",
+     "drops",
+     "not skipped",
+     "each step"
+    ]
+   ],
+   "misconceptions": [
+    "I should indent peaks.append(highest) inside the if statement so I only record new peaks."
+   ],
+   "cloze": "The loop ____ highest to ____ on every ____, not just when a new ____ is found.",
+   "links": [
+    "p1",
+    "p4"
+   ],
+   "case": {
+    "ask": "What does your program print if you call peak_elevation([100, 80, 90])?",
+    "call": "print(peak_elevation([100, 80, 90]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p6",
+   "name": "Returning the list",
+   "statement": "The function returns the newly built peaks list after the loop finishes.",
+   "why": "Returning outside the loop ensures all elevations are processed before sending the complete list back to the caller.",
+   "section": "s2",
+   "lines": [
+    8,
+    8
+   ],
+   "terms": [
+    "returns",
+    "peaks"
+   ],
+   "keywords": [
+    [
+     "after the loop",
+     "outside the loop",
+     "when finished"
+    ],
+    [
+     "complete list",
+     "caller",
+     "not exit early"
+    ]
+   ],
+   "misconceptions": [
+    "If I put return peaks inside the loop, it will wait until the loop finishes before returning."
+   ],
+   "cloze": "The function ____ the newly built ____ list after the ____ finishes.",
+   "links": [
+    "p1",
+    "p5"
+   ]
+  }
+ ],
+ "starter": "def peak_elevation(heights):",
+ "tests": [
+  {
+   "name": "ordinary trail elevations",
+   "call": "print(peak_elevation([120, 95, 140, 130, 160]))",
+   "stdin": "",
+   "expect": "[120, 120, 140, 140, 160]"
+  },
+  {
+   "name": "empty elevation list",
+   "call": "print(peak_elevation([]))",
+   "stdin": "",
+   "expect": "[]"
+  },
+  {
+   "name": "single negative elevation",
+   "call": "print(peak_elevation([-50]))",
+   "stdin": "",
+   "expect": "[-50]"
+  },
+  {
+   "name": "larger hike with ties",
+   "call": "print(peak_elevation([10, 25, 25, 15, 30, 20, 50, 50, 45, 60, 55, 70]))",
+   "stdin": "",
+   "expect": "[10, 25, 25, 25, 30, 30, 50, 50, 50, 60, 60, 70]"
+  }
+ ],
+ "twin_of": "samples/05-running-max",
+ "order": 2
+}

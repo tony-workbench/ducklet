@@ -1,0 +1,229 @@
+{
+ "lesson": "11-squeeze",
+ "title": "Squeeze a text",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Count the run",
+   "statement": "The count goes up by one for every sign, so it holds the length of the current run.",
+   "why": "The number written after the sign is the length of its run, so it has to be known when the run ends.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "count",
+    "run"
+   ],
+   "keywords": [
+    [
+     "count",
+     "counts"
+    ],
+    [
+     "run",
+     "in a row"
+    ]
+   ],
+   "misconceptions": [
+    "The count is how often the sign stands in the whole text."
+   ],
+   "cloze": "The ____ goes up by one for every sign, so it holds the length of the current ____.",
+   "links": [],
+   "case": {
+    "ask": "What does your function return for \"aba\"?",
+    "call": "print(squeeze(\"aba\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Notice the end of a run",
+   "statement": "A run ends when the next sign is different, or when there is no next sign because the text is over.",
+   "why": "Without the check for the last place, looking one place further would stop the program with an error.",
+   "section": "s2",
+   "lines": [
+    6,
+    6
+   ],
+   "terms": [
+    "or",
+    "text"
+   ],
+   "keywords": [
+    [
+     "next",
+     "text[i + 1]",
+     "following"
+    ],
+    [
+     "different",
+     "!="
+    ],
+    [
+     "last",
+     "over",
+     "no next"
+    ]
+   ],
+   "misconceptions": [
+    "Every run ends with a different sign after it, also the last one."
+   ],
+   "cloze": "A run ends when the next sign is different, ____ when there is no next sign because the ____ is over.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Write sign and number",
+   "statement": "At the end of a run the sign and its count are added to the result, with str turning the number into text.",
+   "why": "Text and a number cannot be joined, so the number has to become text first.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "result",
+    "str"
+   ],
+   "keywords": [
+    [
+     "sign"
+    ],
+    [
+     "str",
+     "text"
+    ],
+    [
+     "number",
+     "count"
+    ]
+   ],
+   "misconceptions": [
+    "Python turns a number into text by itself when it is added to a text."
+   ],
+   "cloze": "At the end of a run the sign and its count are added to the ____, with ____ turning the number into text.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Start the next run",
+   "statement": "The count goes back to 0 after a run is written.",
+   "why": "Otherwise the next run would carry on from the length of the one before.",
+   "section": "s2",
+   "lines": [
+    8,
+    8
+   ],
+   "terms": [
+    "count"
+   ],
+   "keywords": [
+    [
+     "0",
+     "zero",
+     "back"
+    ],
+    [
+     "next run",
+     "run"
+    ]
+   ],
+   "misconceptions": [
+    "The count starts again by itself when the sign changes."
+   ],
+   "cloze": "The ____ goes back to 0 after a run is written.",
+   "links": [
+    "p1",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your function return for \"xxyy\"?",
+    "call": "print(squeeze(\"xxyy\"))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def squeeze(text):",
+ "tests": [
+  {
+   "name": "several runs",
+   "call": "print(squeeze(\"aaabccaa\"))",
+   "stdin": "",
+   "expect": "a3b1c2a2"
+  },
+  {
+   "name": "one sign",
+   "call": "print(squeeze(\"z\"))",
+   "stdin": "",
+   "expect": "z1"
+  },
+  {
+   "name": "one long run",
+   "call": "print(squeeze(\"oooooooooooo\"))",
+   "stdin": "",
+   "expect": "o12"
+  },
+  {
+   "name": "nothing in a row",
+   "call": "print(squeeze(\"abab\"))",
+   "stdin": "",
+   "expect": "a1b1a1b1"
+  },
+  {
+   "name": "empty text",
+   "call": "print(\"[\" + squeeze(\"\") + \"]\")",
+   "stdin": "",
+   "expect": "[]"
+  }
+ ],
+ "example": {
+  "problem": "Write streaks(days), which takes a text of w (won) and l (lost) and returns a list with the length of each row of wins. streaks(\"wwlwl\") is [2, 1].",
+  "code": "def streaks(days):\n    lengths = []\n    wins = 0\n    for day in days + \"l\":\n        if day == \"w\":\n            wins += 1\n        elif wins > 0:\n            lengths.append(wins)\n            wins = 0\n    return lengths",
+  "steps": [
+   {
+    "label": "Start list and counter",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "label": "Go through, plus an end mark",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Lengthen the current row",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "label": "Store a finished row",
+    "lines": [
+     7,
+     9
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     10,
+     10
+    ]
+   }
+  ],
+  "call": "print(streaks(\"wwlwl\"))",
+  "output": "[2, 1]"
+ }
+}

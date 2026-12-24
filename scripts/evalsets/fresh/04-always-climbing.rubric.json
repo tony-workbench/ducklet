@@ -1,0 +1,174 @@
+{
+ "lesson": "04-always-climbing",
+ "title": "Always climbing",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Compare neighbours",
+   "statement": "Each number is compared with the one just before it, starting at the second number.",
+   "why": "The first number has nothing before it, so the positions start at 1.",
+   "section": "s2",
+   "lines": [
+    2,
+    3
+   ],
+   "terms": [
+    "before"
+   ],
+   "keywords": [
+    [
+     "compare",
+     "compared",
+     "neighbour",
+     "neighbor"
+    ],
+    [
+     "before",
+     "previous",
+     "i - 1"
+    ]
+   ],
+   "misconceptions": [
+    "Every number has to be compared with the first one."
+   ],
+   "cloze": "Each number is compared with the one just ____ it.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Stop at the first problem",
+   "statement": "One number that is not larger is enough to return False at once.",
+   "why": "Later numbers cannot repair the climb.",
+   "section": "s2",
+   "lines": [
+    3,
+    4
+   ],
+   "terms": [
+    "False"
+   ],
+   "keywords": [
+    [
+     "return",
+     "stop",
+     "at once"
+    ],
+    [
+     "False"
+    ]
+   ],
+   "misconceptions": [
+    "The whole list has to be checked before False can be returned."
+   ],
+   "cloze": "One number that is not larger is enough to return ____ at once.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return for [3, 3]?",
+    "call": "print(is_climbing([3, 3]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "True only at the end",
+   "statement": "True is returned after the loop, when no pair was wrong.",
+   "why": "Inside the loop, True would come after looking at only the first pair.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "after the loop"
+   ],
+   "keywords": [
+    [
+     "True"
+    ],
+    [
+     "after",
+     "end",
+     "outside"
+    ]
+   ],
+   "misconceptions": [
+    "True can be returned as soon as one pair is fine."
+   ],
+   "cloze": "True is returned ____, when no pair was wrong.",
+   "links": [
+    "p2"
+   ]
+  }
+ ],
+ "starter": "def is_climbing(heights):",
+ "tests": [
+  {
+   "name": "climbing",
+   "call": "print(is_climbing([2, 5, 9]))",
+   "stdin": "",
+   "expect": "True"
+  },
+  {
+   "name": "equal neighbours",
+   "call": "print(is_climbing([2, 5, 5]))",
+   "stdin": "",
+   "expect": "False"
+  },
+  {
+   "name": "drop at the start",
+   "call": "print(is_climbing([4, 1, 6, 8]))",
+   "stdin": "",
+   "expect": "False"
+  },
+  {
+   "name": "empty list",
+   "call": "print(is_climbing([]))",
+   "stdin": "",
+   "expect": "True"
+  },
+  {
+   "name": "one number",
+   "call": "print(is_climbing([6]))",
+   "stdin": "",
+   "expect": "True"
+  }
+ ],
+ "example": {
+  "problem": "Write no_twins(letters), which returns True when no letter in the text is the same as the one just before it, and False otherwise. no_twins(\"book\") is False.",
+  "code": "def no_twins(letters):\n    for i in range(1, len(letters)):\n        if letters[i] == letters[i - 1]:\n            return False\n    return True",
+  "steps": [
+   {
+    "label": "Start at the second place",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Compare with the one before",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Stop at the first problem",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Nothing was wrong",
+    "lines": [
+     5,
+     5
+    ]
+   }
+  ],
+  "call": "print(no_twins(\"book\"))",
+  "output": "False"
+ }
+}

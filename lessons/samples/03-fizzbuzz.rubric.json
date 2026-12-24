@@ -1,0 +1,259 @@
+{
+ "lesson": "03-fizzbuzz",
+ "title": "FizzBuzz",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Loop range bounds",
+   "statement": "The loop uses range(1, n + 1) so that i takes every integer from 1 up to n inclusive.",
+   "why": "In Python, range excludes its upper bound, so passing n + 1 is required to include n and starting at 1 prevents checking 0.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "range"
+   ],
+   "keywords": [
+    [
+     "1 to n",
+     "starts at 1",
+     "include n",
+     "inclusive"
+    ],
+    [
+     "excludes",
+     "exclusive",
+     "upper bound",
+     "stop value",
+     "n + 1"
+    ]
+   ],
+   "misconceptions": [
+    "I assumed range(1, n) already includes n as the last number."
+   ],
+   "cloze": "The loop uses ____ so that i takes every integer from 1 up to n ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Divisibility by fifteen first",
+   "statement": "The first condition checks i % 15 == 0 to catch numbers divisible by both 3 and 5 before testing them separately.",
+   "why": "If divisibility by 3 or 5 were checked first, a multiple of 15 would match that earlier branch and print Fizz or Buzz instead of FizzBuzz.",
+   "section": "s2",
+   "lines": [
+    3,
+    4
+   ],
+   "terms": [
+    "divisible"
+   ],
+   "keywords": [
+    [
+     "both 3 and 5",
+     "15",
+     "multiple of 15"
+    ],
+    [
+     "checked first",
+     "before 3",
+     "earlier branch",
+     "shadow",
+     "skip"
+    ]
+   ],
+   "misconceptions": [
+    "I thought the order of the if and elif checks does not matter as long as all three cases are present."
+   ],
+   "cloze": "The first condition checks i % 15 == 0 to catch numbers ____ by both 3 and 5 before testing them separately.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program print on the last line when you call fizzbuzz(15)?",
+    "call": "fizzbuzz(15)",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Separate elif branches",
+   "statement": "Using elif for the divisibility checks by 3 and 5 ensures that at most one label is printed per number.",
+   "why": "If these were independent if statements instead of elif, a number divisible by 15 would trigger multiple branches and print FizzBuzz, Fizz, and Buzz.",
+   "section": "s2",
+   "lines": [
+    5,
+    8
+   ],
+   "terms": [
+    "elif"
+   ],
+   "keywords": [
+    [
+     "elif",
+     "mutually exclusive",
+     "only one branch"
+    ],
+    [
+     "independent if",
+     "multiple",
+     "print twice",
+     "more than one"
+    ]
+   ],
+   "misconceptions": [
+    "I thought using separate if statements would behave the same way as elif here."
+   ],
+   "cloze": "Using ____ for the ____ checks by 3 and 5 ensures that at most one label is printed per number.",
+   "links": [
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Default number fallback",
+   "statement": "The else branch prints i itself whenever the number is not divisible by 3 or 5.",
+   "why": "Without this fallback, numbers like 1, 2, or 4 would be skipped silently instead of appearing in the output.",
+   "section": "s2",
+   "lines": [
+    9,
+    10
+   ],
+   "terms": [
+    "else",
+    "divisible"
+   ],
+   "keywords": [
+    [
+     "else",
+     "neither",
+     "not divisible"
+    ],
+    [
+     "print i",
+     "number itself",
+     "skipped",
+     "missing"
+    ]
+   ],
+   "misconceptions": [
+    "I thought the loop automatically prints i if none of the if conditions match."
+   ],
+   "cloze": "The ____ branch prints i itself whenever the number is not ____ by 3 or 5.",
+   "links": [
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program print if you call fizzbuzz(2)?",
+    "call": "fizzbuzz(2)",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Non-positive input handling",
+   "statement": "When n is 0 or negative, range(1, n + 1) is empty so the function prints nothing and exits.",
+   "why": "Because the start value 1 is greater than the stop value, the loop runs zero times and avoids errors or infinite looping.",
+   "section": "s2",
+   "lines": [
+    1,
+    2
+   ],
+   "terms": [
+    "empty",
+    "non-positive",
+    "zero times"
+   ],
+   "keywords": [
+    [
+     "0 or negative",
+     "less than 1",
+     "non-positive"
+    ],
+    [
+     "empty range",
+     "prints nothing",
+     "zero times",
+     "does not run"
+    ]
+   ],
+   "misconceptions": [
+    "I expected fizzbuzz(0) to raise an error or print 1 down to 0."
+   ],
+   "cloze": "When n is 0 or negative, range(1, n + 1) is ____ so the function prints nothing and exits.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program print if you call fizzbuzz(0)?",
+    "call": "fizzbuzz(0)",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def fizzbuzz(n):",
+ "tests": [
+  {
+   "name": "ordinary case up to 5",
+   "call": "fizzbuzz(5)",
+   "stdin": "",
+   "expect": "1\n2\nFizz\n4\nBuzz"
+  },
+  {
+   "name": "single number one",
+   "call": "fizzbuzz(1)",
+   "stdin": "",
+   "expect": "1"
+  },
+  {
+   "name": "larger case with FizzBuzz",
+   "call": "fizzbuzz(16)",
+   "stdin": "",
+   "expect": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16"
+  }
+ ],
+ "example": {
+  "problem": "Write workout_days(n), which prints the day numbers from 1 to n, one per line. Print \"Cardio\" instead of a day divisible by 2, \"Weights\" instead of one divisible by 3, and \"Rest\" instead of one divisible by both. For example, workout_days(6) prints 1, Cardio, Weights, Cardio, 5, Rest on separate lines.",
+  "code": "def workout_days(n):\n    for day in range(1, n + 1):\n        if day % 6 == 0:\n            print(\"Rest\")\n        elif day % 2 == 0:\n            print(\"Cardio\")\n        elif day % 3 == 0:\n            print(\"Weights\")\n        else:\n            print(day)",
+  "steps": [
+   {
+    "label": "Count through each number",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Check both rules first",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "label": "Check the first rule",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "label": "Check the second rule",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "label": "Handle all other cases",
+    "lines": [
+     9,
+     10
+    ]
+   }
+  ],
+  "call": "workout_days(6)",
+  "output": "1\nCardio\nWeights\nCardio\n5\nRest"
+ }
+}

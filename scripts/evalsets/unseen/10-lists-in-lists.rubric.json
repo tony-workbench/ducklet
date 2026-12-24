@@ -1,0 +1,181 @@
+{
+ "lesson": "10-lists-in-lists",
+ "title": "Lists in lists",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Tell a list from a number",
+   "statement": "isinstance tells whether the item is a list or a number.",
+   "why": "A list cannot be added to a number, so the two kinds need different treatment.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "isinstance",
+    "list"
+   ],
+   "keywords": [
+    [
+     "isinstance",
+     "whether",
+     "kind",
+     "type"
+    ],
+    [
+     "list"
+    ],
+    [
+     "number"
+    ]
+   ],
+   "misconceptions": [
+    "Adding a list to a number adds up the numbers inside it."
+   ],
+   "cloze": "____ tells whether the item is a ____ or a number.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "The function calls itself",
+   "statement": "For an inner list the function calls itself, and what comes back is the sum of that list.",
+   "why": "The inner list is the same problem in a smaller size, and it can go deeper than any fixed number of loops.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "sum",
+    "list"
+   ],
+   "keywords": [
+    [
+     "calls itself",
+     "recursion",
+     "recursive"
+    ],
+    [
+     "inner list",
+     "smaller",
+     "that list"
+    ]
+   ],
+   "misconceptions": [
+    "One more loop inside this one is enough for any depth."
+   ],
+   "cloze": "For an inner list the function calls itself, and what comes back is the ____ of that ____.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return for [[[7]]]?",
+    "call": "print(deep_sum([[[7]]]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Where it ends",
+   "statement": "A list with no lists inside makes no further call, so the recursion comes to an end.",
+   "why": "Each call works on a smaller list, and an empty one gives 0 at once because the loop does not run.",
+   "section": "s2",
+   "lines": [
+    2,
+    8
+   ],
+   "terms": [
+    "recursion"
+   ],
+   "keywords": [
+    [
+     "no further call",
+     "end",
+     "ends",
+     "stop"
+    ],
+    [
+     "empty",
+     "no lists inside",
+     "smaller"
+    ]
+   ],
+   "misconceptions": [
+    "A recursion always needs an if with a return at the top."
+   ],
+   "cloze": "A list with no lists inside makes no further call, so the ____ comes to an end.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return for an empty list?",
+    "call": "print(deep_sum([]))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def deep_sum(items):",
+ "tests": [
+  {
+   "name": "lists in lists",
+   "call": "print(deep_sum([1, [2, 3], [4, [5]]]))",
+   "stdin": "",
+   "expect": "15"
+  },
+  {
+   "name": "plain list",
+   "call": "print(deep_sum([4, 5, 6]))",
+   "stdin": "",
+   "expect": "15"
+  },
+  {
+   "name": "empty lists",
+   "call": "print(deep_sum([[], [[]]]))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "very deep",
+   "call": "print(deep_sum([10, [20, [30, [40, [50, [-1]]]]]]))",
+   "stdin": "",
+   "expect": "149"
+  }
+ ],
+ "example": {
+  "problem": "Write count_boxes(box), which returns how many boxes there are in all. A box is a list of the boxes inside it, and an empty box is an empty list. count_boxes([[], [[]]]) is 4.",
+  "code": "def count_boxes(box):\n    count = 1\n    for inner in box:\n        count += count_boxes(inner)\n    return count",
+  "steps": [
+   {
+    "label": "Count the outer one",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Go through what is inside",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Add the smaller answers",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     5,
+     5
+    ]
+   }
+  ],
+  "call": "print(count_boxes([[], [[]]]))",
+  "output": "4"
+ }
+}

@@ -1,0 +1,606 @@
+{
+ "seconds": 165.83,
+ "scenes": [
+  [
+   0.0,
+   "why"
+  ],
+  [
+   5.1,
+   "idea"
+  ],
+  [
+   15.27,
+   "understand"
+  ],
+  [
+   27.7,
+   "plan"
+  ],
+  [
+   46.47,
+   "write"
+  ],
+  [
+   57.23,
+   "stuck"
+  ],
+  [
+   101.3,
+   "trace"
+  ],
+  [
+   115.7,
+   "explain"
+  ],
+  [
+   141.77,
+   "later"
+  ],
+  [
+   147.33,
+   "own"
+  ],
+  [
+   151.67,
+   "talk"
+  ],
+  [
+   155.6,
+   "number"
+  ],
+  [
+   160.6,
+   "end"
+  ]
+ ],
+ "chapters": [
+  [
+   0.0,
+   "Can you explain it?"
+  ],
+  [
+   15.27,
+   "Understand"
+  ],
+  [
+   27.7,
+   "Plan"
+  ],
+  [
+   46.47,
+   "Write"
+  ],
+  [
+   57.23,
+   "Help"
+  ],
+  [
+   101.3,
+   "Trace"
+  ],
+  [
+   115.7,
+   "Explain"
+  ],
+  [
+   141.77,
+   "Again, days later"
+  ],
+  [
+   147.33,
+   "Your own code"
+  ],
+  [
+   155.6,
+   "Does it hold back?"
+  ],
+  [
+   160.6,
+   "Try it"
+  ]
+ ],
+ "captions": [
+  [
+   0.6,
+   1.93,
+   "narrator",
+   "This code works."
+  ],
+  [
+   2.12,
+   3.77,
+   "narrator",
+   "But can you say why?"
+  ],
+  [
+   6.29,
+   8.41,
+   "narrator",
+   "Ducklet gives you a friend who helps,"
+  ],
+  [
+   8.41,
+   10.06,
+   "narrator",
+   "and leaves the writing to you."
+  ],
+  [
+   10.49,
+   14.08,
+   "mia",
+   "Ooh, let me picture it, like following a recipe!"
+  ],
+  [
+   16.68,
+   24.95,
+   "mia",
+   "Ooh, before any code: what should digit_sum(987654321) give?"
+  ],
+  [
+   25.08,
+   26.79,
+   "mia",
+   "And how did you work it out?"
+  ],
+  [
+   27.8,
+   31.67,
+   "narrator",
+   "Then say your plan, and your friend does exactly what you said."
+  ],
+  [
+   32.87,
+   36.82,
+   "mia",
+   "I tossed the whole 472 into my shopping basket,"
+  ],
+  [
+   36.85,
+   41.46,
+   "mia",
+   "kept shrinking and adding, and got 524.44!"
+  ],
+  [
+   41.77,
+   43.92,
+   "mia",
+   "Which of your sentences should change?"
+  ],
+  [
+   46.57,
+   47.92,
+   "narrator",
+   "Now you write it."
+  ],
+  [
+   49.4,
+   51.25,
+   "mia",
+   "Ooh, let's guess together!"
+  ],
+  [
+   51.42,
+   57.35,
+   "mia",
+   "With digit_sum(472), what's n the first time it changes?"
+  ],
+  [
+   57.92,
+   60.87,
+   "mia",
+   "Oh, it's actually 47.2!"
+  ],
+  [
+   61.04,
+   62.95,
+   "mia",
+   "Your plan wants 47 there."
+  ],
+  [
+   63.18,
+   65.63,
+   "mia",
+   "Which line makes it 47.2?"
+  ],
+  [
+   65.78,
+   68.53,
+   "narrator",
+   "Stuck? Your friend shows you where to look."
+  ],
+  [
+   68.65,
+   75.85,
+   "mia",
+   "Line 5! It turns 472 into 47.2, but we need a clean 47,"
+  ],
+  [
+   75.85,
+   77.22,
+   "mia",
+   "like whole eggs."
+  ],
+  [
+   77.35,
+   80.66,
+   "mia",
+   "Change that line to give 47, then run the tests."
+  ],
+  [
+   82.23,
+   87.68,
+   "mia",
+   "Swap the / on line 5 for //, floor division like your plan said,"
+  ],
+  [
+   87.75,
+   91.65,
+   "mia",
+   "so 85 // 10 gives a whole 8."
+  ],
+  [
+   91.65,
+   93.72,
+   "mia",
+   "Pop it in and run the tests!"
+  ],
+  [
+   96.1,
+   98.11,
+   "mia",
+   "All 4 tests pass!"
+  ],
+  [
+   98.22,
+   101.43,
+   "mia",
+   "Okay, now walk me through it, step by step?"
+  ],
+  [
+   102.83,
+   106.04,
+   "narrator",
+   "Next, watch it run, and guess what comes."
+  ],
+  [
+   106.07,
+   109.26,
+   "mia",
+   "When line 4 has run, what will total be?"
+  ],
+  [
+   111.85,
+   113.94,
+   "mia",
+   "Ooh, not quite."
+  ],
+  [
+   114.07,
+   115.74,
+   "mia",
+   "Look what really happened."
+  ],
+  [
+   115.86,
+   117.9,
+   "mia",
+   "I've seen what your code does."
+  ],
+  [
+   117.9,
+   121.22,
+   "mia",
+   "Now tell me why it works: why is each part there,"
+  ],
+  [
+   121.22,
+   122.97,
+   "mia",
+   "and what would break without it?"
+  ],
+  [
+   123.73,
+   126.51,
+   "mia",
+   "Okay, yes, that makes sense now."
+  ],
+  [
+   126.51,
+   130.26,
+   "mia",
+   "My pot's got 11 in it, but nobody's been served yet!"
+  ],
+  [
+   130.27,
+   132.85,
+   "mia",
+   "Where would you put the line that hands total back,"
+  ],
+  [
+   132.85,
+   134.44,
+   "mia",
+   "and what breaks elsewhere?"
+  ],
+  [
+   136.44,
+   139.34,
+   "mia",
+   "Okay okay, I think I actually get it now."
+  ],
+  [
+   139.34,
+   141.77,
+   "mia",
+   "Thank you! Want to see how it went?"
+  ],
+  [
+   141.87,
+   145.54,
+   "narrator",
+   "Days later, the same idea comes back in a new problem."
+  ],
+  [
+   147.43,
+   149.16,
+   "narrator",
+   "Bring your own code, too."
+  ],
+  [
+   151.75,
+   154.24,
+   "narrator",
+   "And hold the button to just say it."
+  ],
+  [
+   156.0,
+   157.95,
+   "narrator",
+   "And does the friend hold back?"
+  ],
+  [
+   158.14,
+   160.25,
+   "narrator",
+   "In our test, every time."
+  ],
+  [
+   161.08,
+   163.02,
+   "narrator",
+   "Come and explain something to a friend."
+  ]
+ ],
+ "bubbles": [
+  [
+   16.53,
+   19.03,
+   "Ooh, before any code: what should digit_sum(987654321) give? And how did you work it out?"
+  ],
+  [
+   32.87,
+   34.87,
+   "I tossed the whole 472 into my shopping basket, kept shrinking and adding, and got 524.44! Which of your sentences should change?"
+  ],
+  [
+   44.03,
+   44.87,
+   "I tossed the whole 472 into my shopping basket, kept shrinking and adding, and got 524.44! Which of your sentences should change?"
+  ],
+  [
+   49.4,
+   57.73,
+   "Ooh, let's guess together! With digit_sum(472), what's n the first time it changes?"
+  ],
+  [
+   57.9,
+   68.4,
+   "Oh, it's actually 47.2! Your plan wants 47 there. Which line makes it 47.2?"
+  ],
+  [
+   68.57,
+   81.9,
+   "Line 5! It turns 472 into 47.2, but we need a clean 47, like whole eggs. Change that line to give 47, then run the tests."
+  ],
+  [
+   82.07,
+   92.07,
+   "Swap the / on line 5 for //, floor division like your plan said, so 85 // 10 gives a whole 8. Pop it in and run the tests!"
+  ],
+  [
+   95.07,
+   101.73,
+   "All 4 tests pass! Okay, now walk me through it, step by step?"
+  ],
+  [
+   110.53,
+   115.7,
+   "Ooh, not quite. Look what really happened."
+  ],
+  [
+   115.87,
+   123.53,
+   "I've seen what your code does. Now tell me why it works: why is each part there, and what would break without it?"
+  ],
+  [
+   123.7,
+   124.37,
+   "Okay, yes, that makes sense now."
+  ],
+  [
+   124.53,
+   136.2,
+   "Okay, yes, that makes sense now. My pot's got 11 in it, but nobody's been served yet! Where would you put the line that hands total back, and what breaks elsewhere?"
+  ],
+  [
+   136.37,
+   141.7,
+   "Okay okay, I think I actually get it now. Thank you! Want to see how it went?"
+  ]
+ ],
+ "sounds": [
+  [
+   0.5,
+   null,
+   "narrator",
+   "why.mp3"
+  ],
+  [
+   6.17,
+   null,
+   "narrator",
+   "idea.mp3"
+  ],
+  [
+   10.37,
+   27.7,
+   "mia",
+   "892b310af18d.mp3"
+  ],
+  [
+   16.5,
+   27.7,
+   "mia",
+   "d433936b1256.mp3"
+  ],
+  [
+   27.7,
+   null,
+   "narrator",
+   "plan.mp3"
+  ],
+  [
+   32.77,
+   46.47,
+   "mia",
+   "f03977e0d36c.mp3"
+  ],
+  [
+   46.47,
+   null,
+   "narrator",
+   "write.mp3"
+  ],
+  [
+   49.3,
+   57.8,
+   "mia",
+   "1916063f26da.mp3"
+  ],
+  [
+   57.8,
+   96.0,
+   "mia",
+   "179f3b4cbd56.mp3"
+  ],
+  [
+   65.6,
+   null,
+   "narrator",
+   "stuck.mp3"
+  ],
+  [
+   68.47,
+   96.0,
+   "mia",
+   "ccde1782cd87.mp3"
+  ],
+  [
+   81.93,
+   96.0,
+   "mia",
+   "29e7516a72b8.mp3"
+  ],
+  [
+   96.0,
+   111.73,
+   "mia",
+   "d84c14ad2121.mp3"
+  ],
+  [
+   102.73,
+   null,
+   "narrator",
+   "trace.mp3"
+  ],
+  [
+   105.87,
+   111.73,
+   "mia",
+   "01eb49908597.mp3"
+  ],
+  [
+   111.73,
+   115.7,
+   "mia",
+   "528eb534d71e.mp3"
+  ],
+  [
+   115.7,
+   123.57,
+   "mia",
+   "65aba1a798da.mp3"
+  ],
+  [
+   117.8,
+   123.57,
+   "mia",
+   "56dfa9862f98.mp3"
+  ],
+  [
+   123.57,
+   136.3,
+   "mia",
+   "152b676ea4ca.mp3"
+  ],
+  [
+   126.37,
+   136.3,
+   "mia",
+   "901bf7cf6501.mp3"
+  ],
+  [
+   130.07,
+   136.3,
+   "mia",
+   "035032605d47.mp3"
+  ],
+  [
+   136.3,
+   141.77,
+   "mia",
+   "c00e33ab3cdd.mp3"
+  ],
+  [
+   141.77,
+   null,
+   "narrator",
+   "later.mp3"
+  ],
+  [
+   147.33,
+   null,
+   "narrator",
+   "own.mp3"
+  ],
+  [
+   151.67,
+   null,
+   "narrator",
+   "talk.mp3"
+  ],
+  [
+   155.9,
+   null,
+   "narrator",
+   "number.mp3"
+  ],
+  [
+   160.9,
+   null,
+   "narrator",
+   "end.mp3"
+  ]
+ ]
+}

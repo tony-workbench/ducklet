@@ -1,0 +1,140 @@
+/* The recorded demo's first screen (demo-intro.js): the question, working code, and a friend who asks about a line. */
+
+.intro {
+  /* ad-hoc: 1 px for the border of the bar */
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--xl);
+  min-height: calc(100dvh - var(--bar) - var(--foot) - 1px);
+  padding-block: var(--lg);
+}
+.intro h1 {
+  /* ad-hoc: the one big message of the page, on two lines */
+  font: 900 clamp(26px, 4.6vw, 60px) / 1.15 var(--sans);
+  text-align: center;
+}
+.intro h1 strong {
+  display: block;
+  color: var(--accent);
+  font-weight: inherit;
+}
+.intro-scene {
+  /* ad-hoc: the code with the talk under it, and the friend as tall as both */
+  display: grid;
+  grid-template: 'code friend' auto 'talk friend' 1fr / minmax(0, 560px) 300px;
+  gap: var(--md) var(--xl);
+}
+.intro-code {
+  grid-area: code;
+  margin: 0;
+  padding: var(--md) 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  font: 400 18px/28px var(--mono); /* ad-hoc: code to be read at a glance */
+}
+.intro-line {
+  display: block;
+  padding: 0 var(--md);
+  border-left: var(--strip) solid transparent;
+  white-space: pre;
+  transition: background-color var(--ease);
+}
+.intro-scene:not([data-at='0']) .intro-line.asked {
+  border-left-color: var(--warn);
+  background: var(--warn-bg);
+}
+.intro-scene[data-at='3'] .intro-line.asked {
+  border-left-color: var(--good);
+  background: var(--good-bg);
+}
+.intro-friend {
+  grid-area: friend;
+  align-self: start;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  outline: 1px solid var(--spot-rim);
+  /* ad-hoc: the friend's own light, as on every screen (friend.css) */
+  background: radial-gradient(ellipse 80% 70% at 50% 18%, var(--spot-a) 0%, var(--spot-b) 62%, var(--spot-c) 100%);
+}
+.intro-talk {
+  grid-area: talk;
+  display: grid;
+  align-content: start;
+  gap: var(--xs);
+}
+.intro-talk p {
+  /* ad-hoc: a line comes in from just below its place */
+  width: fit-content;
+  padding: var(--xs) var(--md);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--r-bubble);
+  background: var(--surface-2);
+  font: var(--h4);
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity var(--ease),
+    translate var(--ease);
+}
+.intro-talk b {
+  margin-right: var(--xs);
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.intro-talk .theirs {
+  justify-self: end;
+  border-color: #f6d79a; /* ad-hoc: Mia's line colour (friend.css) */
+  border-bottom-right-radius: 0;
+  background: var(--surface);
+}
+.intro-talk .yours {
+  border-bottom-left-radius: 0;
+}
+.intro-talk .clear {
+  border-color: var(--good);
+  color: var(--good-ink);
+}
+.intro-scene:not([data-at='0']) p:nth-child(1),
+.intro-scene:is([data-at='2'], [data-at='3']) p:nth-child(2),
+.intro-scene[data-at='3'] p:nth-child(3) {
+  opacity: 1;
+  translate: none;
+}
+@media (max-width: 820px) {
+  .intro {
+    gap: var(--md);
+    padding-block: var(--md);
+  }
+  .intro h1 {
+    font-size: clamp(25px, 7.2vw, 44px); /* ad-hoc: each half on one line or two, never three */
+  }
+  .intro-scene {
+    /* ad-hoc: the friend small beside the talk */
+    grid-template: 'code code' auto 'talk friend' auto / minmax(0, 1fr) 112px;
+    gap: var(--sm);
+    width: 100%;
+    max-width: 480px;
+  }
+  .intro-code {
+    padding: var(--sm) 0;
+    font: var(--code-sm);
+  }
+  .intro-talk p {
+    padding: var(--xs) var(--sm);
+    font: var(--body-md-medium);
+  }
+  .intro-go {
+    /* ad-hoc: as wide as the scene over it */
+    width: 100%;
+    max-width: 480px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-line,
+  .intro-talk p {
+    transition: none;
+  }
+}

@@ -1,0 +1,21 @@
+# One account approves. The later lines name the paths that also need a security read (CONTRIBUTING.md, Who reads it).
+* @tony-workbench
+
+/.github/ @tony-workbench
+/.githooks/ @tony-workbench
+/verify.sh @tony-workbench
+/pyproject.toml @tony-workbench
+/uv.lock @tony-workbench
+/requirements/ @tony-workbench
+/package.json @tony-workbench
+/package-lock.json @tony-workbench
+/AGENTS.md @tony-workbench
+/.claude/ @tony-workbench
+/src/ducklet/web.py @tony-workbench
+/src/ducklet/routes.py @tony-workbench
+/src/ducklet/config.py @tony-workbench
+/src/ducklet/secret_box.py @tony-workbench
+/src/ducklet/aiservice.py @tony-workbench
+/src/ducklet/voice_settings.py @tony-workbench
+/src/ducklet/coderun.py @tony-workbench
+/src/ducklet/tracer.py @tony-workbench

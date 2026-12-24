@@ -1,0 +1,460 @@
+/* After a session: what came across, how it was said, and the cards made from it. */
+
+.summary .duo-body > section:not(.practice-next) {
+  padding: var(--md) 0;
+  border-top: 1px solid var(--line);
+}
+.recap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sm);
+  margin-top: var(--sm);
+}
+.recap-line {
+  /* ad-hoc: the words wrap under the button on a phone */
+  flex: 1 1 260px;
+  max-width: var(--measure);
+  color: var(--ink-2);
+  font: var(--body-lg);
+}
+.say-it {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--xs);
+  min-width: var(--mouse);
+  min-height: var(--mouse);
+  padding: 0 var(--xs);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font: var(--btn-sm-font);
+}
+.say-it:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.say-it[aria-pressed='true'] {
+  border-color: var(--good);
+  color: var(--good-ink);
+}
+.say-icon {
+  /* ad-hoc: the loudspeaker with its wave */
+  position: relative;
+  flex: none;
+  width: 15px;
+  height: 12px;
+}
+.say-icon i {
+  /* ad-hoc: the loudspeaker leaves room for the wave */
+  position: absolute;
+  inset: 0 6px 0 0;
+  background: currentColor;
+  clip-path: polygon(0 30%, 40% 30%, 100% 0, 100% 100%, 40% 70%, 0 70%);
+}
+.say-icon::after {
+  /* ad-hoc: the wave */
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 0;
+  width: 8px;
+  height: 12px;
+  border: 2px solid transparent;
+  border-right-color: currentColor;
+  border-radius: var(--r-full);
+}
+.say-it[aria-pressed='true'] .say-icon::after {
+  /* ad-hoc: one wave */
+  animation: listening 0.6s ease-in-out infinite alternate;
+}
+.practice-next {
+  display: grid;
+  justify-items: start;
+  gap: var(--sm);
+  margin: var(--lg) 0 var(--xs);
+  padding: var(--md);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+}
+
+/* the points, in the order they came up */
+.parts-block h2 {
+  margin-bottom: var(--sm);
+}
+.part {
+  display: grid;
+  gap: var(--xs);
+  padding: var(--sm);
+  border-bottom: 1px solid var(--line);
+  border-left: var(--strip) solid var(--line);
+  animation: fresh var(--ease) calc(var(--n, 0) * var(--stagger)) both;
+}
+.part:last-child {
+  border-bottom: 0;
+}
+.part[data-status='clear'] {
+  border-left-color: var(--good);
+}
+.part[data-status='vague'] {
+  border-left-color: var(--warn);
+}
+.part[data-status='wrong'] {
+  border-left-color: var(--bad);
+}
+.part-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+  min-width: 0;
+}
+.part-names {
+  display: grid;
+  gap: var(--xxs);
+  min-width: 0;
+}
+.part-names li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sm);
+}
+.part-name {
+  font: var(--h5);
+}
+.part-said {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--xxs) var(--sm);
+}
+.part-verdict {
+  color: var(--good-ink);
+  font: var(--body-sm-medium);
+}
+.part-said[data-verdict='hesitant'] .part-verdict {
+  color: var(--warn-ink);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--xs);
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.tag::before {
+  content: '';
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: var(--r-full);
+  background: currentColor;
+}
+.tag[data-status='clear'] {
+  color: var(--good-ink);
+}
+.tag[data-status='vague'] {
+  color: var(--warn-ink);
+}
+.tag[data-status='wrong'] {
+  color: var(--bad-ink);
+}
+.tag[data-status='unseen']::before {
+  border: var(--stroke) dashed currentColor;
+  background: none;
+}
+
+/* how it was said: speech and silence to scale */
+.said-note {
+  margin-top: var(--xs);
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.said-strip {
+  /* ad-hoc: the strip wraps under its button on a phone */
+  display: flex;
+  flex: 1 1 200px;
+  align-items: center;
+  gap: var(--sm);
+  width: min(100%, calc(var(--secs) * 56px));
+  max-width: 420px;
+}
+.said-track {
+  display: flex;
+  flex: 1;
+  gap: var(--r-xs);
+  min-width: 0;
+  height: var(--tick);
+}
+.said-track i {
+  min-width: var(--strip);
+  border-radius: var(--r-badge);
+}
+.said-track .speech {
+  padding: 0;
+  border: 0;
+  background: var(--good);
+}
+.said-track .pause {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed var(--warn);
+  background: var(--warn-bg);
+}
+.said-track .pause b {
+  color: var(--warn-ink);
+  font: var(--caption-strong);
+  white-space: nowrap;
+}
+.said-length {
+  color: var(--ink-3);
+  font: var(--code-xs);
+}
+.replay-play::before {
+  /* ad-hoc: play, and a square while it plays */
+  content: '';
+  width: 10px;
+  height: 12px;
+  margin-left: 2px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.replay-play[aria-pressed='true']::before {
+  /* ad-hoc: the square "stop" */
+  height: 10px;
+  margin: 0;
+  clip-path: none;
+}
+.replay-words {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  font-style: italic;
+  line-height: 28px; /* ad-hoc: room for the marks between the lines */
+  overflow-wrap: anywhere;
+}
+.sentence {
+  /* ad-hoc: the ground reaches just past the words */
+  padding: 2px 3px;
+  border-radius: var(--r-badge);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+button.sentence {
+  display: inline;
+  border: 0;
+  background: none;
+  font: italic 400 16px/28px var(--sans); /* ad-hoc: as the words around it */
+  text-align: left;
+}
+button.sentence:hover {
+  color: var(--accent);
+}
+.sentence.playing {
+  background: var(--good-bg);
+  color: var(--good-ink);
+}
+.sentence.stuck {
+  /* ad-hoc: clear of the tails of the letters */
+  text-decoration: underline dashed var(--warn);
+  text-underline-offset: 5px;
+}
+.stuck-mark {
+  display: inline-block;
+  margin-right: var(--xxs);
+  padding: 0 var(--xxs);
+  border-radius: var(--r-badge);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font: var(--caption-strong);
+  white-space: nowrap;
+}
+
+/* the help, the cards */
+.hints-list {
+  display: grid;
+  gap: var(--sm);
+  max-width: var(--measure);
+  margin-top: var(--sm);
+}
+.hints-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--xxs) var(--sm);
+}
+.hints-line {
+  overflow-wrap: anywhere;
+}
+.made-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sm);
+}
+.made-when {
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.made-list {
+  /* ad-hoc: two or three cards in a row */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--xs);
+  margin-top: var(--sm);
+}
+.made-list li {
+  display: grid;
+  align-content: start;
+  gap: var(--xxs);
+  min-width: 0;
+  padding: var(--sm);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  animation: fresh var(--ease) calc(var(--n, 0) * var(--stagger)) both;
+}
+.made-list.only-names {
+  /* nothing but a name: one line each, as wide as it is */
+  display: flex;
+  flex-wrap: wrap;
+}
+.made-list.only-names li {
+  padding: var(--xxs) var(--sm);
+  border-radius: var(--r-lg);
+}
+.made-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--xs);
+}
+.made-name {
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.made-why {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--sm);
+  color: var(--warn-ink);
+  font: var(--body-sm-medium);
+}
+.summary > .duo-body > .actions {
+  margin-top: var(--md);
+}
+
+/* the learner's program at the end */
+.code-end {
+  margin-bottom: var(--lg);
+}
+.code-conclusion {
+  margin-top: var(--xs);
+  margin-bottom: var(--md);
+  font: var(--body-lg-medium);
+}
+.code-end-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--md);
+}
+.code-end-grid > div {
+  min-width: 0;
+}
+.code-end h2 {
+  margin-bottom: var(--xs);
+  font: var(--h5);
+}
+.margin-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--xxs) var(--sm);
+  margin-top: var(--xs);
+  color: var(--ink-3);
+  font: var(--caption);
+}
+.margin-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--xs);
+}
+.margin-key span::before {
+  content: '';
+  width: var(--strip);
+  height: var(--glyph-sm);
+  background: var(--good);
+}
+.margin-key [data-status='vague']::before {
+  background: var(--warn);
+}
+.margin-key [data-status='wrong']::before {
+  background: var(--bad);
+}
+.code-end .pred-head {
+  margin-top: var(--md);
+}
+.preds-wrap {
+  overflow-x: auto;
+}
+.preds {
+  width: 100%;
+  border-collapse: collapse;
+}
+.preds th,
+.preds td {
+  padding: var(--xs);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.code-end .note {
+  margin-top: var(--xs);
+}
+.preds th {
+  white-space: nowrap;
+  color: var(--ink-2);
+  font: var(--caption-strong);
+}
+.preds .quote {
+  font-style: italic;
+}
+.preds .mark {
+  font-weight: 700;
+  text-align: center;
+}
+.preds [data-mark='right'] .mark {
+  color: var(--good-ink);
+}
+.preds [data-mark='wrong'] .mark {
+  color: var(--bad-ink);
+}
+@media (max-width: 820px) {
+  .code-end-grid,
+  .made-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part-head {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 399px) {
+  .hints-list li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .hints-list .flag {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+@media (pointer: coarse) {
+  .say-it {
+    min-width: var(--touch);
+    min-height: var(--touch);
+  }
+}

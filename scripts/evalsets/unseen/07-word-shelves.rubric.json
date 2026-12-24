@@ -1,0 +1,192 @@
+{
+ "lesson": "07-word-shelves",
+ "title": "Word shelves",
+ "points": [
+  {
+   "id": "p1",
+   "name": "The key is a letter",
+   "statement": "The first letter of the word is the key under which the word is kept.",
+   "why": "The key decides which words end up together, so taking another letter would mix the shelves up.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "first"
+   ],
+   "keywords": [
+    [
+     "first letter",
+     "first"
+    ],
+    [
+     "key"
+    ]
+   ],
+   "misconceptions": [
+    "The whole word should be the key."
+   ],
+   "cloze": "The ____ letter of the word is the key under which the word is kept.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Open a new shelf once",
+   "statement": "When the letter is not in the dictionary yet, an empty list is stored under it.",
+   "why": "Adding a word to a list that does not exist stops the program with an error, and making a new list each time would throw the earlier words away.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "not in",
+    "list"
+   ],
+   "keywords": [
+    [
+     "empty list",
+     "new list",
+     "empty"
+    ],
+    [
+     "yet",
+     "does not exist",
+     "not in"
+    ]
+   ],
+   "misconceptions": [
+    "A dictionary makes an empty list by itself when a key is missing."
+   ],
+   "cloze": "When the letter is ____ the dictionary yet, an empty ____ is stored under it.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return for [\"ant\", \"ape\"]?",
+    "call": "print(shelves([\"ant\", \"ape\"]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Add to the right shelf",
+   "statement": "append puts the word at the end of the list for its letter, for every word, new shelf or not.",
+   "why": "It stands outside the if, or only the first word of each letter would be kept.",
+   "section": "s2",
+   "lines": [
+    7,
+    7
+   ],
+   "terms": [
+    "append"
+   ],
+   "keywords": [
+    [
+     "append",
+     "puts",
+     "add"
+    ],
+    [
+     "list"
+    ],
+    [
+     "every word",
+     "outside the if",
+     "outside"
+    ]
+   ],
+   "misconceptions": [
+    "append is only needed when the letter is new."
+   ],
+   "cloze": "____ puts the word at the end of the list for its letter, for every word, new shelf or not.",
+   "links": [
+    "p1",
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return for an empty list?",
+    "call": "print(shelves([]))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def shelves(words):",
+ "tests": [
+  {
+   "name": "two shelves",
+   "call": "print(shelves([\"pea\", \"fig\", \"plum\"]))",
+   "stdin": "",
+   "expect": "{'p': ['pea', 'plum'], 'f': ['fig']}"
+  },
+  {
+   "name": "empty list",
+   "call": "print(shelves([]))",
+   "stdin": "",
+   "expect": "{}"
+  },
+  {
+   "name": "all on one shelf",
+   "call": "print(shelves([\"red\", \"rose\", \"rug\"]))",
+   "stdin": "",
+   "expect": "{'r': ['red', 'rose', 'rug']}"
+  },
+  {
+   "name": "words that come back",
+   "call": "print(shelves([\"cat\", \"dog\", \"cow\", \"ant\", \"dog\"]))",
+   "stdin": "",
+   "expect": "{'c': ['cat', 'cow'], 'd': ['dog', 'dog'], 'a': ['ant']}"
+  }
+ ],
+ "example": {
+  "problem": "Write by_length(names), which returns a dictionary from each length to the list of the names that long. by_length([\"Bo\", \"Mia\", \"Al\"]) is {2: ['Bo', 'Al'], 3: ['Mia']}.",
+  "code": "def by_length(names):\n    teams = {}\n    for name in names:\n        size = len(name)\n        if size not in teams:\n            teams[size] = []\n        teams[size].append(name)\n    return teams",
+  "steps": [
+   {
+    "label": "Start an empty dictionary",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Go through each item",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Work out the key",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Open a group once",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "label": "Put the item in",
+    "lines": [
+     7,
+     7
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     8,
+     8
+    ]
+   }
+  ],
+  "call": "print(by_length([\"Bo\", \"Mia\", \"Al\"]))",
+  "output": "{2: ['Bo', 'Al'], 3: ['Mia']}"
+ }
+}

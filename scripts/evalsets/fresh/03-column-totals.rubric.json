@@ -1,0 +1,169 @@
+{
+ "lesson": "03-column-totals",
+ "title": "Column totals",
+ "points": [
+  {
+   "id": "p1",
+   "name": "A zero for every column",
+   "statement": "The result starts as a list with one 0 for each column.",
+   "why": "The columns are added up side by side, so each one needs a total of its own.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "column"
+   ],
+   "keywords": [
+    [
+     "0",
+     "zero"
+    ],
+    [
+     "column",
+     "columns"
+    ]
+   ],
+   "misconceptions": [
+    "One total is enough for the whole table."
+   ],
+   "cloze": "The result starts as a list with one 0 for each ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "A loop in a loop",
+   "statement": "The outer loop takes the rows, and the inner loop takes every place in that row.",
+   "why": "Only both loops together reach every number in the table.",
+   "section": "s2",
+   "lines": [
+    3,
+    4
+   ],
+   "terms": [
+    "inner loop"
+   ],
+   "keywords": [
+    [
+     "outer",
+     "rows",
+     "row"
+    ],
+    [
+     "inner",
+     "place",
+     "inside"
+    ]
+   ],
+   "misconceptions": [
+    "One loop over the table hands out single numbers."
+   ],
+   "cloze": "The outer loop takes the rows, and the ____ takes every place in that row.",
+   "links": []
+  },
+  {
+   "id": "p3",
+   "name": "Same place, same total",
+   "statement": "The number at a place in the row is added to the total at the same place.",
+   "why": "The place tells which column a number belongs to.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "same place"
+   ],
+   "keywords": [
+    [
+     "add",
+     "added",
+     "+="
+    ],
+    [
+     "same place",
+     "same position",
+     "column"
+    ]
+   ],
+   "misconceptions": [
+    "The number is added to the total of its row."
+   ],
+   "cloze": "The number at a place in the row is added to the total at the ____.",
+   "links": [
+    "p1",
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return for a table with the single row [7, 8]?",
+    "call": "print(column_totals([[7, 8]]))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def column_totals(table):",
+ "tests": [
+  {
+   "name": "two rows",
+   "call": "print(column_totals([[1, 2, 3], [4, 5, 6]]))",
+   "stdin": "",
+   "expect": "[5, 7, 9]"
+  },
+  {
+   "name": "one row",
+   "call": "print(column_totals([[7, 8]]))",
+   "stdin": "",
+   "expect": "[7, 8]"
+  },
+  {
+   "name": "one column",
+   "call": "print(column_totals([[1], [10], [100]]))",
+   "stdin": "",
+   "expect": "[111]"
+  }
+ ],
+ "example": {
+  "problem": "Write count_empty(seats), which returns how many places in a list of rows hold the text free. count_empty([[\"free\", \"Al\"], [\"free\", \"free\"]]) is 3.",
+  "code": "def count_empty(seats):\n    count = 0\n    for row in seats:\n        for place in range(len(row)):\n            if row[place] == \"free\":\n                count += 1\n    return count",
+  "steps": [
+   {
+    "label": "Start the count",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Take each row",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Take each place in the row",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Count the ones that fit",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     7,
+     7
+    ]
+   }
+  ],
+  "call": "print(count_empty([[\"free\", \"Al\"], [\"free\", \"free\"]]))",
+  "output": "3"
+ }
+}

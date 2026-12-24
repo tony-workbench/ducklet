@@ -1,0 +1,206 @@
+{
+ "lesson": "01-greeting-3",
+ "title": "Airport Gate Sign",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Function and parameter",
+   "statement": "The function gate_sign accepts a gate code string through its parameter code.",
+   "why": "Defining a function with a parameter lets the same formatting logic run on any gate code passed in, instead of hardcoding one value.",
+   "section": "s2",
+   "lines": [
+    1,
+    1
+   ],
+   "terms": [
+    "gate_sign",
+    "code"
+   ],
+   "keywords": [
+    [
+     "function",
+     "def",
+     "gate_sign"
+    ],
+    [
+     "parameter",
+     "argument",
+     "input",
+     "code"
+    ],
+    [
+     "reuse",
+     "any gate",
+     "passed in",
+     "different inputs"
+    ]
+   ],
+   "misconceptions": [
+    "I thought code inside the parentheses had to be a variable defined outside the function."
+   ],
+   "cloze": "The function ____ accepts a gate ____ string through its ____ code.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Stripping outer spaces",
+   "statement": "Calling strip removes any leading and trailing whitespace from the code string.",
+   "why": "Without strip, extra spaces before or after the gate code would remain inside the final sign message.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "strip",
+    "leading",
+    "trailing"
+   ],
+   "keywords": [
+    [
+     "strip",
+     "trim",
+     "remove spaces"
+    ],
+    [
+     "leading",
+     "trailing",
+     "ends",
+     "start and end"
+    ],
+    [
+     "extra spaces",
+     "would remain",
+     "clean"
+    ]
+   ],
+   "misconceptions": [
+    "I thought strip removes all spaces everywhere in the string, including spaces in the middle."
+   ],
+   "cloze": "Calling ____ removes any ____ and ____ ____ from the code string.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return if you call gate_sign(\" b 12 \")?",
+    "call": "print(gate_sign(\"  b 12  \"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Uppercasing the code",
+   "statement": "Chaining upper converts all letters in the stripped string to uppercase and stores the new string in clean_code.",
+   "why": "Because strings are immutable, calling upper creates a new uppercase string rather than changing code in place, ensuring consistent gate formatting.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "upper",
+    "uppercase",
+    "clean_code"
+   ],
+   "keywords": [
+    [
+     "upper",
+     "uppercase",
+     "capital"
+    ],
+    [
+     "clean_code",
+     "store",
+     "assign",
+     "new string"
+    ],
+    [
+     "immutable",
+     "does not modify",
+     "consistent",
+     "lowercase"
+    ]
+   ],
+   "misconceptions": [
+    "I thought calling upper changes the original code variable directly without needing to assign it to clean_code."
+   ],
+   "cloze": "Chaining ____ converts all letters in the stripped string to ____ and stores the new string in ____.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return if you call gate_sign(\"c7\")?",
+    "call": "print(gate_sign(\"c7\"))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Returning formatted string",
+   "statement": "An f-string inserts clean_code into the message template and return sends that string back to the caller.",
+   "why": "Using return instead of print lets the caller store, test, or display the message, whereas print would return None.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "return"
+   ],
+   "keywords": [
+    [
+     "f-string",
+     "format",
+     "inserts",
+     "interpolates"
+    ],
+    [
+     "return",
+     "sends back",
+     "output"
+    ],
+    [
+     "caller",
+     "instead of print",
+     "None"
+    ]
+   ],
+   "misconceptions": [
+    "I thought return and print do the same thing here because both show the text when I run the code."
+   ],
+   "cloze": "An ____ inserts clean_code into the message template and ____ sends that string back to the ____.",
+   "links": [
+    "p3"
+   ]
+  }
+ ],
+ "starter": "def gate_sign(code):",
+ "tests": [
+  {
+   "name": "ordinary lowercase with spaces",
+   "call": "print(gate_sign(\"  b12 \"))",
+   "stdin": "",
+   "expect": "Gate B12 is open"
+  },
+  {
+   "name": "already uppercase no spaces",
+   "call": "print(gate_sign(\"A5\"))",
+   "stdin": "",
+   "expect": "Gate A5 is open"
+  },
+  {
+   "name": "only whitespace input",
+   "call": "print(gate_sign(\"   \"))",
+   "stdin": "",
+   "expect": "Gate  is open"
+  },
+  {
+   "name": "longer mixed case code",
+   "call": "print(gate_sign(\"  terminal2_g42  \"))",
+   "stdin": "",
+   "expect": "Gate TERMINAL2_G42 is open"
+  }
+ ],
+ "twin_of": "samples/01-greeting",
+ "order": 3
+}

@@ -1,0 +1,173 @@
+{
+ "lesson": "01-hours-and-minutes",
+ "title": "Hours and minutes",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Full hours",
+   "statement": "Whole-number division by 60 gives the full hours in the minutes.",
+   "why": "Ordinary division would give a decimal such as 2.25 instead of a whole number of hours.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "full hours"
+   ],
+   "keywords": [
+    [
+     "division",
+     "divide",
+     "//"
+    ],
+    [
+     "60",
+     "sixty"
+    ],
+    [
+     "hours"
+    ]
+   ],
+   "misconceptions": [
+    "Dividing with / gives the same hours as dividing with //."
+   ],
+   "cloze": "Whole-number division by 60 gives the ____ in the minutes.",
+   "links": [],
+   "case": {
+    "ask": "What does your function return if minutes is 59?",
+    "call": "print(clock(59))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Minutes left over",
+   "statement": "The remainder after dividing by 60 is the minutes left over once the full hours are taken out.",
+   "why": "Without the remainder the text would repeat all the minutes, even those already counted as hours.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "minutes",
+    "left"
+   ],
+   "keywords": [
+    [
+     "remainder",
+     "% 60",
+     "modulo"
+    ],
+    [
+     "left over",
+     "left"
+    ]
+   ],
+   "misconceptions": [
+    "The remainder is the part after the decimal point, so 135 leaves 25."
+   ],
+   "cloze": "The remainder after dividing by 60 is the ____ ____ over once the full hours are taken out.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return if minutes is 120?",
+    "call": "print(clock(120))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Build the text",
+   "statement": "The f-string puts both numbers into one text with h and min after them, and the function returns it.",
+   "why": "Returning the text lets the caller print it or store it, while two loose numbers would not match the wanted form.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "text",
+    "returns"
+   ],
+   "keywords": [
+    [
+     "f-string",
+     "text",
+     "string"
+    ],
+    [
+     "returns",
+     "return",
+     "returning"
+    ]
+   ],
+   "misconceptions": [
+    "The function has to print the text, because returning it shows nothing."
+   ],
+   "cloze": "The f-string puts both numbers into one ____ with h and min after them, and the function ____ it.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "starter": "def clock(minutes):",
+ "tests": [
+  {
+   "name": "hours and minutes",
+   "call": "print(clock(135))",
+   "stdin": "",
+   "expect": "2 h 15 min"
+  },
+  {
+   "name": "under one hour",
+   "call": "print(clock(45))",
+   "stdin": "",
+   "expect": "0 h 45 min"
+  },
+  {
+   "name": "exact hours",
+   "call": "print(clock(180))",
+   "stdin": "",
+   "expect": "3 h 0 min"
+  },
+  {
+   "name": "a whole day and more",
+   "call": "print(clock(1501))",
+   "stdin": "",
+   "expect": "25 h 1 min"
+  }
+ ],
+ "example": {
+  "problem": "Write boxes(eggs), which tells how many full boxes of 6 the eggs fill and how many are loose. boxes(20) returns 3 full, 2 loose.",
+  "code": "def boxes(eggs):\n    full = eggs // 6\n    loose = eggs % 6\n    return f\"{full} full, {loose} loose\"",
+  "steps": [
+   {
+    "label": "Count the full groups",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Find what is left",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Return both as text",
+    "lines": [
+     4,
+     4
+    ]
+   }
+  ],
+  "call": "print(boxes(20))",
+  "output": "3 full, 2 loose"
+ }
+}

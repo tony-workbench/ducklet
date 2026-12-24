@@ -1,0 +1,60 @@
+name: Something is wrong
+description: Ducklet does something it should not, or does not do something it should.
+labels: [new]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out keys and anything private. `docs/incidents.md` lists faults that are known.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options: [Understand, Plan, Write, Trace, Explain, Problems or practice, Cards or results, Settings, Voice or sound, Adding my own problems, Command line, Recorded demo, Documents or checks]
+    validations: {required: true}
+  - type: dropdown
+    id: severity
+    attributes:
+      label: How bad
+      options:
+        - "blocker: a problem cannot be worked through, work is lost, a key gets out, or the friend writes the solution"
+        - "high: a main part is broken, the way around it is awkward"
+        - "medium: something local fails, the steps still work"
+        - "low: wording, look, a rare case"
+    validations: {required: true}
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size of the fix, as far as you can tell
+      options: [small, large, not sure]
+    validations: {required: true}
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Where was it seen
+      options: [on my own computer, in the public demo, told by someone else]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What is wrong}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: Steps to see it, placeholder: "1. ..."}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: What should happen}
+    validations: {required: true}
+  - type: textarea
+    id: actual
+    attributes: {label: What happens instead}
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes: {label: Lines from the terminal, render: text}
+  - type: input
+    id: files
+    attributes: {label: Files or places in the code}
+  - type: input
+    id: environment
+    attributes: {label: "System, browser, Ducklet version (`ducklet --version`), AI service"}

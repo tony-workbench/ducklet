@@ -1,0 +1,168 @@
+{
+ "lesson": "01-dot-stairs",
+ "title": "Dot stairs",
+ "points": [
+  {
+   "id": "p1",
+   "name": "One turn per row",
+   "statement": "The loop counts from 1 up to and including n, so that the last row is drawn too.",
+   "why": "range stops before its second number, so n + 1 is needed to get the last row.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "last row"
+   ],
+   "keywords": [
+    [
+     "n + 1",
+     "including",
+     "up to"
+    ],
+    [
+     "row"
+    ]
+   ],
+   "misconceptions": [
+    "range(1, n) already includes n."
+   ],
+   "cloze": "Without n + 1 in the range, the ____ would be missing.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Dots fill the rest",
+   "statement": "Each row has n - step dots, so that dots and # signs together are n wide.",
+   "why": "As the row gains one #, it has to lose one dot, or the rows would not have the same width.",
+   "section": "s2",
+   "lines": [
+    4,
+    5
+   ],
+   "terms": [
+    "dots"
+   ],
+   "keywords": [
+    [
+     "n - step",
+     "minus",
+     "fewer",
+     "rest"
+    ],
+    [
+     "dots",
+     "dot"
+    ]
+   ],
+   "misconceptions": [
+    "Every row has the same number of dots."
+   ],
+   "cloze": "Each row has n - step ____, so that the row is n wide.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function print for n = 2?",
+    "call": "print(stairs(2))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Join the rows",
+   "statement": "join puts a line break between the rows and none after the last one.",
+   "why": "Adding a line break to every row would leave an extra one at the end.",
+   "section": "s2",
+   "lines": [
+    6,
+    6
+   ],
+   "terms": [
+    "line break"
+   ],
+   "keywords": [
+    [
+     "join"
+    ],
+    [
+     "line break",
+     "new line",
+     "between"
+    ]
+   ],
+   "misconceptions": [
+    "join also puts a line break after the last row."
+   ],
+   "cloze": "join puts a ____ between the rows and none after the last one.",
+   "links": [
+    "p1"
+   ]
+  }
+ ],
+ "starter": "def stairs(n):",
+ "tests": [
+  {
+   "name": "three rows",
+   "call": "print(stairs(3))",
+   "stdin": "",
+   "expect": "..#\n.##\n###"
+  },
+  {
+   "name": "one row",
+   "call": "print(stairs(1))",
+   "stdin": "",
+   "expect": "#"
+  },
+  {
+   "name": "five rows",
+   "call": "print(stairs(5))",
+   "stdin": "",
+   "expect": "....#\n...##\n..###\n.####\n#####"
+  }
+ ],
+ "example": {
+  "problem": "Write bars(sizes), which returns a text with one row per number, made of that many = signs and a | at the end. bars([2, 4]) returns the rows ==| and ====|.",
+  "code": "def bars(sizes):\n    lines = []\n    for size in sizes:\n        bar = \"=\" * size\n        lines.append(bar + \"|\")\n    return \"\\n\".join(lines)",
+  "steps": [
+   {
+    "label": "Start an empty list",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Go through each number",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Repeat a sign",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Finish and keep the row",
+    "lines": [
+     5,
+     5
+    ]
+   },
+   {
+    "label": "Join the rows into one text",
+    "lines": [
+     6,
+     6
+    ]
+   }
+  ],
+  "call": "print(bars([2, 4]))",
+  "output": "==|\n====|"
+ }
+}

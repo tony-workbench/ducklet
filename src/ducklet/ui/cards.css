@@ -1,0 +1,64 @@
+/* Review cards. */
+
+.card-count {
+  font: var(--h2);
+  font-variant-numeric: tabular-nums;
+}
+.card {
+  /* ad-hoc: a question in two or three lines */
+  max-width: 640px;
+  padding: var(--lg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+}
+.card-front {
+  font: var(--h4);
+  text-wrap: pretty;
+}
+.card-ask {
+  margin-top: var(--sm);
+  color: var(--ink-3);
+}
+.card-ask:has(+ .card-back:not([hidden])) {
+  display: none;
+}
+.card-back {
+  margin-top: var(--md);
+  padding-top: var(--md);
+  border-top: 1px solid var(--line);
+  animation: fresh var(--ease);
+}
+.card-quote,
+.point-quote,
+.point-claim {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  font-style: italic;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.card-quote {
+  margin-top: var(--xs);
+}
+.then-label,
+.point-none,
+.point-meta,
+.point-label {
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.card-back .point-meta {
+  margin-top: var(--xs);
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--lg);
+}
+@media (max-width: 820px) {
+  .compare {
+    grid-template-columns: 1fr;
+    gap: var(--md);
+  }
+}

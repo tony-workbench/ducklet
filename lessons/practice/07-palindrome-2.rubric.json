@@ -1,0 +1,264 @@
+{
+ "lesson": "07-palindrome-2",
+ "title": "Balanced Team Pairs",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize two pointers",
+   "statement": "The variables left and right start at the first and last indices of ratings so we can pair elements from both ends.",
+   "why": "Starting at 0 and len(ratings) - 1 sets up the outermost pair; using len(ratings) instead would cause an IndexError.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "first",
+    "last"
+   ],
+   "keywords": [
+    [
+     "0",
+     "first",
+     "start",
+     "beginning"
+    ],
+    [
+     "len",
+     "last",
+     "end",
+     "len(ratings) - 1"
+    ],
+    [
+     "pair",
+     "ends",
+     "outside",
+     "bounds"
+    ]
+   ],
+   "misconceptions": [
+    "I should initialize right to len(ratings) because that is the length of the list."
+   ],
+   "cloze": "The variables left and right start at the ____ and ____ ____ of ratings so we can pair elements from both ____.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Loop until pointers meet",
+   "statement": "The while loop runs as long as left is strictly less than right so every pair is checked without repeating pairs or pairing a middle element with itself.",
+   "why": "Using <= instead of < on an odd-length list would check the middle element against itself, and continuing past right would re-check pairs in reverse.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "strictly less",
+    "repeating",
+    "middle",
+    "itself"
+   ],
+   "keywords": [
+    [
+     "left < right",
+     "strictly less",
+     "before they meet",
+     "cross"
+    ],
+    [
+     "middle",
+     "itself",
+     "odd",
+     "repeat",
+     "re-check"
+    ]
+   ],
+   "misconceptions": [
+    "I need left <= right so that every element in an odd-length list gets checked."
+   ],
+   "cloze": "The while loop runs as long as left is ____ than right so every pair is checked without ____ pairs or pairing a ____ element with ____.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program return for is_balanced_teams([3, 5, 9], 12), where the list has an odd number of ratings?",
+    "call": "print(is_balanced_teams([3, 5, 9], 12))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Early exit on mismatch",
+   "statement": "If the current pair does not add up to target, the function immediately returns False because not all pairs are balanced.",
+   "why": "Returning False right away avoids unnecessary work once a failing pair is found, instead of overwriting a result later.",
+   "section": "s2",
+   "lines": [
+    4,
+    5
+   ],
+   "terms": [
+    "target",
+    "false",
+    "balanced"
+   ],
+   "keywords": [
+    [
+     "not equal",
+     "!=",
+     "does not add up",
+     "mismatch",
+     "fails"
+    ],
+    [
+     "immediately",
+     "right away",
+     "early",
+     "stop"
+    ],
+    [
+     "false",
+     "not all",
+     "unbalanced"
+    ]
+   ],
+   "misconceptions": [
+    "I should return True when a pair equals target instead of waiting until the loop ends."
+   ],
+   "cloze": "If the current pair does not add up to ____, the function ____ returns ____ because not all pairs are ____.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your program return for is_balanced_teams([3, 4, 7, 9], 12)?",
+    "call": "print(is_balanced_teams([3, 4, 7, 9], 12))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Move pointers inward",
+   "statement": "After checking a pair, left increments by one and right decrements by one to advance inward to the next pair.",
+   "why": "Without updating both pointers on every iteration, the loop would check the same outer pair forever in an infinite loop.",
+   "section": "s2",
+   "lines": [
+    6,
+    7
+   ],
+   "terms": [
+    "increments",
+    "decrements",
+    "inward",
+    "next pair"
+   ],
+   "keywords": [
+    [
+     "left += 1",
+     "increment",
+     "increase",
+     "forward"
+    ],
+    [
+     "right -= 1",
+     "decrement",
+     "decrease",
+     "backward"
+    ],
+    [
+     "inward",
+     "next pair",
+     "infinite loop",
+     "forever"
+    ]
+   ],
+   "misconceptions": [
+    "I only need to update left because right will adjust automatically."
+   ],
+   "cloze": "After checking a pair, left ____ by one and right ____ by one to advance ____ to the ____.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Return True after loop",
+   "statement": "The function returns True only after the loop finishes, confirming that every pair summed to target.",
+   "why": "Returning True inside the loop would exit after checking only the first pair; placing it after the loop ensures all pairs passed.",
+   "section": "s2",
+   "lines": [
+    8,
+    8
+   ],
+   "terms": [
+    "every pair",
+    "target"
+   ],
+   "keywords": [
+    [
+     "after the loop",
+     "finishes",
+     "completes",
+     "all pairs"
+    ],
+    [
+     "every pair",
+     "no mismatch",
+     "all passed"
+    ],
+    [
+     "inside the loop",
+     "first pair",
+     "empty"
+    ]
+   ],
+   "misconceptions": [
+    "I can put an else branch returning True inside the loop right after the if check."
+   ],
+   "cloze": "The function returns True only ____ the ____ finishes, confirming that ____ summed to ____.",
+   "links": [
+    "p2",
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program return if ratings is empty, as in is_balanced_teams([], 10)?",
+    "call": "print(is_balanced_teams([], 10))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def is_balanced_teams(ratings, target):",
+ "tests": [
+  {
+   "name": "ordinary balanced teams",
+   "call": "print(is_balanced_teams([3, 5, 7, 9], 12))",
+   "stdin": "",
+   "expect": "True"
+  },
+  {
+   "name": "unbalanced middle pair",
+   "call": "print(is_balanced_teams([3, 5, 6, 9], 12))",
+   "stdin": "",
+   "expect": "False"
+  },
+  {
+   "name": "empty ratings list",
+   "call": "print(is_balanced_teams([], 10))",
+   "stdin": "",
+   "expect": "True"
+  },
+  {
+   "name": "odd number of players",
+   "call": "print(is_balanced_teams([4, 100, 6], 10))",
+   "stdin": "",
+   "expect": "True"
+  },
+  {
+   "name": "larger balanced group",
+   "call": "print(is_balanced_teams(list(range(1, 21)), 21))",
+   "stdin": "",
+   "expect": "True"
+  }
+ ],
+ "twin_of": "samples/07-palindrome",
+ "order": 2
+}

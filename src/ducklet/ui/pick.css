@@ -1,0 +1,89 @@
+/* Pick a friend: five of them side by side; on a phone three and two. */
+
+.pick {
+  /* ad-hoc: 1 px for the border of the bar */
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  max-width: none;
+  min-height: calc(100dvh - var(--bar) - 1px);
+  text-align: center;
+}
+.pick .lead {
+  font: var(--body-lg);
+}
+.pick-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--sm);
+  margin-top: var(--lg);
+}
+.pick-one {
+  position: relative;
+  /* ad-hoc: as wide as five in a row fit, as tall as the window leaves room */
+  width: min(calc((100vw - 2 * var(--lg) - 4 * var(--sm)) / 5), 420px, calc((100dvh - 390px) * 840 / 1125));
+  min-width: 112px;
+  padding: 0;
+  border: 2px solid transparent;
+  background-origin: border-box;
+  transition: border-color var(--quick);
+}
+.pick-one:hover {
+  border-color: var(--spot-c);
+}
+.pick-one[aria-pressed='true'] {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+}
+.pick-one:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.pick-name {
+  position: absolute;
+  left: 50%;
+  bottom: var(--sm);
+  z-index: 2;
+  padding: var(--xxs) var(--sm);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--h5);
+  translate: -50% 0;
+}
+.pick-one[aria-pressed='true'] .pick-name {
+  background: var(--accent);
+  color: var(--on-light);
+}
+.pick-go {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--sm);
+  min-height: 88px; /* ad-hoc: the row does not move when the button comes */
+  margin-top: var(--lg);
+}
+.pick-tag {
+  /* ad-hoc: one line, kept while nobody is chosen */
+  min-height: 23px;
+  color: var(--ink-2);
+  font: var(--body-lg-medium);
+}
+@media (max-width: 820px) {
+  .pick .lead {
+    font: var(--body-md);
+  }
+  .pick-row {
+    flex-wrap: wrap;
+    gap: var(--xs);
+  }
+  .pick-one {
+    /* ad-hoc: three in a row, two rows in the window */
+    width: min(calc((100vw - 2 * var(--md) - 2 * var(--xs)) / 3), 220px, calc((100dvh - 350px) / 2 * 840 / 1125));
+    min-width: 0;
+    border-radius: var(--r-bubble);
+  }
+  .pick-name {
+    bottom: var(--xs);
+    font: var(--body-sm-medium);
+  }
+}

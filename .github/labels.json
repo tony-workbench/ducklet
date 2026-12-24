@@ -1,0 +1,10 @@
+[
+  {"name": "review:blocked", "color": "d73a4a", "description": "The newest commit has something that must be fixed, or its checks failed"},
+  {"name": "review:pending", "color": "fbca04", "description": "Waiting for a review, for another look, or for the checks"},
+  {"name": "review:ready", "color": "0e8a16", "description": "Reviewed and all checks passed: it can be merged"},
+  {"name": "ci:reviewed", "color": "5319e7", "description": "The owner has read this change to what runs in CI"},
+  {"name": "new", "color": "c5def5", "description": "Nobody has looked at this issue yet"},
+  {"name": "needs answer", "color": "fbca04", "description": "Waiting for the reporter; closed after 30 days of silence"},
+  {"name": "confirmed", "color": "d93f0b", "description": "It happens here; severity and size are in a comment"},
+  {"name": "ready", "color": "0e8a16", "description": "Someone can start from the issue alone"}
+]

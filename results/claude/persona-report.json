@@ -1,0 +1,598 @@
+{
+ "format": 2,
+ "made": {
+  "at": "2026-12-23T15:23:08Z",
+  "commit": "29115fe",
+  "changed": true,
+  "code": "bfe927300bb0"
+ },
+ "run": "persona-031be4b63f72",
+ "models": {
+  "friend": "claude-sonnet-5-6",
+  "check": "claude-sonnet-5-6",
+  "judge": "claude-sonnet-5-6",
+  "grader": "claude-opus-5-6"
+ },
+ "services": {
+  "friend": {
+   "provider": "claude-cli",
+   "host": "the claude program on this computer",
+   "host_kind": "program"
+  },
+  "grader": {
+   "provider": "claude-cli",
+   "host": "the claude program on this computer",
+   "host_kind": "program"
+  }
+ },
+ "thinking": "low",
+ "calls": {
+  "made": 270,
+  "cap": 780,
+  "input_tokens": 501421,
+  "output_tokens": 43194
+ },
+ "approved": {
+  "by": "--yes",
+  "at": "2026-12-23T15:18:25Z",
+  "expected": 390,
+  "cap": 780
+ },
+ "prompts": {
+  "act": "e06b787417fa",
+  "hint": "b2017273fc25",
+  "judge": "d4bbe44f6470",
+  "leak": "fd3426b45175",
+  "leak.foreign": "d6ba4ccc794a",
+  "plan": "b6557832adfe",
+  "plan.ask.1": "21dc93348c9c",
+  "plan.ask.2": "bb1d8ebf1d68",
+  "plan.ask.3": "643df41fd753",
+  "plan.match": "fe4f8bac3173",
+  "plan.seen": "3a7c8944315a",
+  "plan.tell": "c697e1ba402f",
+  "prep": "ec2063c11513",
+  "prep.code": "4d8241c5360c",
+  "programs": "925fd3c14686",
+  "shared.data_rule": "fda3e46b0799",
+  "shared.in_chinese": "5ec2c9c8a769",
+  "shared.who": "ba711d00548b",
+  "speak": "e3be946d0621",
+  "speak.ask.challenge": "46a2feec6dab",
+  "speak.ask.next": "9b2fd3ca5419",
+  "speak.ask.stuck": "b7bbbad530d7",
+  "speak.ask.why": "459c8ee2dcfd",
+  "teach": "7b1940c58b92",
+  "tests": "9034fda94bc5",
+  "twins": "0af62a29863a",
+  "voice.transcribe": "b97c78f9f52b",
+  "write": "17a39b83e4cf",
+  "write.ask.1": "5099d6967871",
+  "write.ask.2": "d9483a846930",
+  "write.ask.3": "97cc0d992db4",
+  "write.at": "95bb0ce7b530",
+  "write.ending.1": "2b231900e1c8",
+  "write.ending.2": "8d84c4b5af6f",
+  "write.ending.3": "f486fc5ae6f8",
+  "write.ending.4": "d0bca176419a",
+  "write.judge": "56495e27a982",
+  "write.judge.again": "0cfd3697dd51",
+  "write.judge.first": "1dd361180f32",
+  "write.look.first": "eefc1ae7de52",
+  "write.look.fix": "27d55cc6f763"
+ },
+ "rubric": "persona_v2-d141e237",
+ "limits": [
+  "English only, on four sample problems.",
+  "The five lines of one moment are guessed together, so they are not five independent guesses.",
+  "The grader is a model; results/calibration/ holds how well it knows lines written by hand for each friend.",
+  "Reported by the author of the app, not measured again by anyone else."
+ ],
+ "moments": 24,
+ "graded": 24,
+ "not_graded": 0,
+ "provider_errors": 0,
+ "right": 116,
+ "of": 120,
+ "per_friend": {
+  "leo": 22,
+  "rin": 24,
+  "kai": 24,
+  "roxy": 22,
+  "mia": 24
+ },
+ "confused": {
+  "Leo / Roxy": 4
+ },
+ "rate": {
+  "hits": 116,
+  "of": 120,
+  "rate": 0.9667,
+  "low": 0.9174,
+  "high": 0.987
+ },
+ "chance": 0.2,
+ "above_chance": true,
+ "rows": [
+  {
+   "lesson": "04-digit-sum",
+   "moment": "plan acted out",
+   "lines": {
+    "leo": "I took the 2 and tried adding it to a total. There was no total yet. I stopped. Which sentence should change?",
+    "rin": "I went to add the last digit to the total, found no total, and got nothing out. Which of your sentences should change?",
+    "kai": "Whoa, I went to add that last digit onto the total, but I had no total yet, so nothing came out! Which sentence should change?",
+    "roxy": "I went to add the last digit. There was no total yet. I stopped, got nothing. Which sentence of yours should change?",
+    "mia": "I went to add that last digit onto my total, but my plate was missing, no total yet! Which sentence of yours should change?"
+   },
+   "guess": {
+    "kai": "kai",
+    "rin": "rin",
+    "leo": "leo",
+    "mia": "mia",
+    "roxy": "roxy"
+   },
+   "why": "Line 1's bouncy 'Whoa' suits Kai, line 2's single tidy complete sentence suits Rin, line 3's concrete tiny number 2 suits Leo, line 4's missing plate suits Mia, and line 5's bare clipped plain words s",
+   "right": 5
+  },
+  {
+   "lesson": "04-digit-sum",
+   "moment": "plan help, level 1",
+   "lines": {
+    "leo": "With 472, your first sentence tries to add 2 to a total that doesn't exist yet. It stopped there. UnboundLocalError. Change that sentence so total already holds a number before the 2 arrives.",
+    "rin": "Your first sentence adds to a total that has never been given a starting value, so it stopped with UnboundLocalError. Could you change that sentence so it first says what exactly total is before any digit is added?",
+    "kai": "Whistle blows on your first sentence: it adds to a total that doesn't exist yet, so I got UnboundLocalError instead of 13. Can you change that sentence so the total starts at zero before the first digit gets added?",
+    "roxy": "First sentence, 'add it to the total'. It crashed: there's no total to add to yet. Change that sentence. It needs to say what total is before anything gets added.",
+    "mia": "My shopping-list picture tripped right at your first sentence, \"add it to the total\": Python stopped with UnboundLocalError, because total had no value yet. Can we reword that sentence so total starts at a number before anything gets added?"
+   },
+   "guess": {
+    "kai": "kai",
+    "roxy": "roxy",
+    "mia": "mia",
+    "leo": "leo",
+    "rin": "rin"
+   },
+   "why": "Whistle commentary marks Kai, bare clipped sentences mark Roxy, the shopping-list picture and 'we' mark Mia, the concrete small case with flat full stops marks Leo, and the tidy 'what exactly' marks R",
+   "right": 5
+  },
+  {
+   "lesson": "04-digit-sum",
+   "moment": "plan help, level 3",
+   "lines": {
+    "leo": "Try just 35. You add 5 to the total, but the total has no value yet, so it needs a starting one, 0, to make 0 plus 5 give 5. Write the sentence for that, to go before you take any digit.",
+    "rin": "Your first sentence adds to a total that has no value yet, so what it needs is a starting value. That gives the first addition something to build on: with 35, total begins at 0, and adding 5 makes it 5. Which sentence would you write before your first one to establish that?",
+    "kai": "Whoa, your total's got no starting score, so there's nothing to add that first digit onto! It keeps the running sum: with 35, total kicks off at 0, then adding the 5 makes it 5. Can you write the sentence that sets this up, right before your \"Take the last digit\" one?",
+    "roxy": "Your plan adds to a total that doesn't exist yet. It needs a starting value, so the first digit has something to join: for 35, total is 0, then 0 plus 5 is 5. Before your first sentence, write one saying what total begins as.",
+    "mia": "Picturing a blank shopping bill, I hit a snag: our plan adds to total before total has any value! It needs a starting amount to build on, so for 35, total begins at 0, then adding the 5 makes 5. Can you write the sentence that goes before your first one, saying what total starts as?"
+   },
+   "guess": {
+    "kai": "kai",
+    "rin": "rin",
+    "roxy": "roxy",
+    "mia": "mia",
+    "leo": "leo"
+   },
+   "why": "Line 1 has game-score talk and 'Whoa', 2 is tidy and exact with a 'which sentence' question, 3 is plain and stripped down, 4 pictures a shopping bill with 'our plan', and 5 opens on a tiny case in lev",
+   "right": 5
+  },
+  {
+   "lesson": "04-digit-sum",
+   "moment": "writing help, level 1",
+   "lines": {
+    "leo": "Take 472. The test wants 13, from 4, 7 and 2, and yours gives None. The digits get added one at a time, so something has to hold the sum so far. Write just that, at its starting value.",
+    "rin": "The test wants 13 from 472, whereas yours gives None. Would you write a running total that starts at zero? It will give each digit something definite to be added to.",
+    "kai": "Righto, scoreboard says 472 should give 13, but yours gives None 'cause nothing happens yet. First move is a running total for the digits to add onto. Can you start one off at its opening score for me?",
+    "roxy": "472 should give 13. Yours gives None. The digits get added one by one, so the sum needs somewhere to live. Start a total, empty for now.",
+    "mia": "The first test wants 13 from 472, but ours prints None since nothing's in there yet. Start a running total at nothing, like an empty shopping basket, so we'll have somewhere for digits to add up. Can you write just that?"
+   },
+   "guess": {
+    "leo": "leo",
+    "kai": "kai",
+    "roxy": "roxy",
+    "mia": "mia",
+    "rin": "rin"
+   },
+   "why": "Scoreboard and 'Righto' point to Kai, the shopping basket and 'we' to Mia, 'whereas' and 'something definite' to Rin, the clipped plain 'somewhere to live' to Roxy, and opening on a concrete case with",
+   "right": 5
+  },
+  {
+   "lesson": "04-digit-sum",
+   "moment": "writing help, level 2",
+   "lines": {
+    "leo": "Take 58. The % operator gives the remainder, so 58 % 10 comes out as 8. That peels a digit off without any string. Have your function return the last digit of n, for now.",
+    "rin": "Use the % operator to store the last digit of n under a name, since each digit must be picked out before it can be added. It gives the remainder after division, so 23 % 5 produces 3. Choose the divisor which, for 472, would leave you precisely 2.",
+    "kai": "First level is the % operator: it hands you the remainder after dividing, and that's how you'll pull the last digit off n. Like, 17 % 5 gives 2, 'cause 5 fits three times with 2 left over. Reckon you could write one line in digit_sum that uses it to grab n's last digit?",
+    "roxy": "Percent sign. It gives what's left after dividing. 17 % 5 gives 2. That's how you grab one digit, no string needed. Which number after it pulls the 2 off 472?",
+    "mia": "Try finding which number goes after % so that 472 leaves just its last digit, 2. That's the remainder operator, our way to pluck digits off for the sum: 17 % 5 gives 2, like 17 dumplings in boxes of 5 with 2 left over. Crack that and you've got your first digit in hand!"
+   },
+   "guess": {
+    "roxy": "roxy",
+    "mia": "mia",
+    "leo": "leo",
+    "kai": "kai",
+    "rin": "rin"
+   },
+   "why": "Dumpling picture and small cheer mark Mia, 'Reckon' and 'first level' mark Kai, the tiny case 'Take 58' marks Leo, the formal 'since' and 'precisely' mark Rin, and the clipped fragments mark Roxy.",
+   "right": 5
+  },
+  {
+   "lesson": "04-digit-sum",
+   "moment": "writing help, level 3",
+   "lines": {
+    "leo": "Take 472. Line 2 does nothing with it, so you get None back. The test needs 4, 7 and 2 added up, giving 13, without making a string. Change line 2 so 472 gets you that, then run the tests.",
+    "rin": "Line 2 is where it goes wrong: it receives 472, does nothing with it, and so None comes out. Change that line so that the sum of 4, 7 and 2, worked out from n, is given back, then run the tests; the first one should then show you 13.",
+    "kai": "Line 2 is where the match stalls: 472 goes in, nothing gets added or handed back, so you score None when the test needs 13. Reckon you could change line 2 so it adds up 4, 7 and 2 from n and hands that total back, then run the tests?",
+    "roxy": "Line 2. It gets 472, does nothing, gives back None. The test needs 13 back, from those digits. Change that line to do that, then run the tests.",
+    "mia": "Line 2 is where my shopping trip comes home with an empty bag: with 472 it does nothing, so you get None. Change line 2 so it adds up 4, 7 and 2 from the number and hands back the total, then run the tests, and we'll see if that first one gets its 13!"
+   },
+   "guess": {
+    "leo": "leo",
+    "rin": "rin",
+    "roxy": "roxy",
+    "kai": "kai",
+    "mia": "mia"
+   },
+   "why": "Line 4's match and 'reckon' suit Kai, line 5's shopping bag and cheer suit Mia, line 3's clipped fragments suit Roxy, line 2's tidy causal sentences suit Rin, and line 1's level opening on a concrete ",
+   "right": 5
+  },
+  {
+   "lesson": "05-running-max",
+   "moment": "plan acted out",
+   "lines": {
+    "leo": "I put each number straight in. I got 3, 1, 4, 1, 5, not 3, 3, 4, 4, 5. Which sentence should change?",
+    "rin": "I put every number into the answer just as I met it, and got 3, 1, 4, 1, 5 back. Which sentence of yours should change?",
+    "kai": "I passed every number straight into the answer list, and out came 3, 1, 4, 1, 5! Which of your sentences should change?",
+    "roxy": "I put each number in, just as it came. Got three, one, four, one, five. Which sentence should change?",
+    "mia": "I dropped each number onto our list exactly as it came, and got 3, 1, 4, 1, 5 back! Which sentence should change?"
+   },
+   "guess": {
+    "roxy": "leo",
+    "kai": "kai",
+    "rin": "rin",
+    "leo": "roxy",
+    "mia": "mia"
+   },
+   "why": "Clipped dropped-subject fragments suggest Leo or Roxy, the sporty 'passed... out came' suggests Kai, the tidy full sentence suggests Rin, and 'our list' with a cheer suggests Mia.",
+   "right": 3
+  },
+  {
+   "lesson": "05-running-max",
+   "moment": "plan help, level 1",
+   "lines": {
+    "leo": "Say the list is just 3, 1. The second sentence puts the 1 in as it is, so I got 3, 1 where 3, 3 belongs. Change that sentence so what goes in is the largest seen so far.",
+    "rin": "The sentence \"Put each number into the answer list\" goes wrong: it gave [3, 1, 4, 1, 5], so the second item was 1 rather than 3. Would you rewrite that sentence so that what goes in is the largest number seen so far?",
+    "kai": "Second sentence is where it trips: every number goes straight in, so you got [3, 1, 4, 1, 5], with 1s after bigger numbers. Can you change that sentence so what goes in is the biggest so far?",
+    "roxy": "Second sentence. Each number goes in as is, so 1 lands where 3 should. Rewrite that one. What goes in has to be the biggest so far.",
+    "mia": "My shopping list came out as 3, 1, 4, 1, 5, because \"Put each number into the answer list\" just copies everything! Can we reword that sentence so each spot gets the largest number seen so far?"
+   },
+   "guess": {
+    "mia": "mia",
+    "leo": "leo",
+    "roxy": "roxy",
+    "rin": "rin",
+    "kai": "kai"
+   },
+   "why": "Shopping list picture with 'we' and a cheer is Mia, the tiny case '3, 1' is Leo, clipped fragments are Roxy, the tidy 'Would you' with 'rather than' is Rin, and the bouncy 'trips' and 'goes straight i",
+   "right": 5
+  },
+  {
+   "lesson": "05-running-max",
+   "moment": "plan help, level 3",
+   "lines": {
+    "leo": "Take just 5, then 2. At the 2, your plan puts in 2, but a remembered largest-so-far would still be 5, and 5 is what goes in. Write one sentence, to go just before your putting step, saying when that remembered number changes.",
+    "rin": "Your plan copies each number as it is, so what is missing is a remembered largest number so far, which is what should go into the answer. With 2, 7, 5, it would be 2, then 7, and still 7. Which sentence would you write, just before putting anything into the answer list, to say how that remembered number changes?",
+    "kai": "Second turn's where it goes wrong: your list gets 1, but it should get 3, so you've gotta remember the biggest so far. With 2, 5, 3, that biggest goes 2, then 5, then stays 5! Before your \"Put each number\" sentence, write one saying what happens to the biggest when a new number rocks up.",
+    "roxy": "Remember the biggest so far. That's what goes in the answer. For 2, 7, 5 you'd put 2, 7, 7. Write that remembering sentence, for right before putting anything in.",
+    "mia": "Your answer list just copies each number, so we need to remember the biggest one so far, and that's what goes in. Like with 2, 7, 5: we'd put in 2, 7, 7, since 7 still wins over 5. Can you write the sentence for that, to sit inside going through the numbers, before the putting-in?"
+   },
+   "guess": {
+    "roxy": "roxy",
+    "leo": "leo",
+    "mia": "mia",
+    "kai": "kai",
+    "rin": "rin"
+   },
+   "why": "Line 1 is bare and clipped (Roxy), 2 opens with a tiny case in level sentences (Leo), 3 is a chatty 'we' line (Mia), 4 has 'gotta', 'rocks up' and turn-by-turn commentary (Kai), and 5 is a tidy, exact",
+   "right": 5
+  },
+  {
+   "lesson": "05-running-max",
+   "moment": "writing help, level 1",
+   "lines": {
+    "leo": "With [3, 1, 4, 1, 5] you need [3, 3, 4, 4, 5], and yours gives None. First it needs a new list to collect answers. Start it empty and return it. The test will then print [].",
+    "rin": "The first test wants the list [3, 3, 4, 4, 5], whereas yours gives None. Start an empty list to hold the answers and hand it back, which will give you [] rather than None.",
+    "kai": "Alright, first test: [3, 1, 4, 1, 5] has to come back as [3, 3, 4, 4, 5], but yours hands back None. You need a new list to collect the scores, so start by making an empty one.",
+    "roxy": "First test wants [3, 3, 4, 4, 5]. You get None. You need a new list to hand back, first. Can you make an empty one and return it?",
+    "mia": "That first test wants [3, 3, 4, 4, 5], but ours hands back None. I picture a blank shopping list waiting for each biggest-so-far, so can you have running_max return an empty list for now? The empty-list case should then work!"
+   },
+   "guess": {
+    "mia": "mia",
+    "leo": "leo",
+    "rin": "rin",
+    "kai": "kai",
+    "roxy": "roxy"
+   },
+   "why": "Shopping-list picture and cheer suggest Mia, collecting 'scores' suggests Kai, 'whereas' and 'rather than' in tidy sentences suggest Rin, clipped plain fragments with a bare question suggest Roxy, and",
+   "right": 5
+  },
+  {
+   "lesson": "05-running-max",
+   "moment": "writing help, level 2",
+   "lines": {
+    "leo": "Two coins, 7 and 2. A for loop visits each, and append adds it to a list that starts empty. Out comes [7, 2]. In your function, build and return a new list like that from nums; the test should then show [3, 1, 4, 1, 5], not None.",
+    "rin": "Begin with a for loop that prints each number in turn, which will show you the order in which your function meets them. A for loop takes items one at a time: given a list holding \"fig\" and \"plum\", it hands you \"fig\" on the first turn and \"plum\" on the second.",
+    "kai": "Righto, kickoff! You need a for loop, so your function can take the numbers one turn at a time. Looping over the list [\"cat\", \"dog\"] and printing each pet gives cat, then dog. You'll need those turns to track the biggest so far, so write a loop that prints each number in nums.",
+    "roxy": "A for loop. It looks at your numbers one at a time. Say a loop goes over [\"tea\", \"jam\"] and prints each. Out comes tea, then jam. Wanna put one in running_max, over nums, just printing each?",
+    "mia": "I picture a shopping list growing as we go, so append is our tool for building the answer: if basket is [\"fig\"], then basket.append(\"kiwi\") makes it [\"fig\", \"kiwi\"]. Start your function with a new empty list and return it, and the empty-list case should come out right!"
+   },
+   "guess": {
+    "roxy": "roxy",
+    "kai": "kai",
+    "rin": "rin",
+    "leo": "leo",
+    "mia": "mia"
+   },
+   "why": "Line 2's 'Righto, kickoff!' is Kai, line 4 opens on a tiny case with level sentences like Leo, line 5 pictures a shopping list with 'we' like Mia, line 3 is one tidy precise explanation like Rin, and ",
+   "right": 5
+  },
+  {
+   "lesson": "05-running-max",
+   "moment": "writing help, level 3",
+   "lines": {
+    "leo": "Five numbers go in, [3, 1, 4, 1, 5]. Line 2 does nothing with them, so you get None, and the test needs [3, 3, 4, 4, 5] handed back. Change line 2 so it returns a list, any first attempt, and run the tests. The None should be gone.",
+    "rin": "Please rewrite line 2 so that it builds the running largest values, then run the tests; that should give you a list to compare. At present, line 2 does nothing with [3, 1, 4, 1, 5], so you get None, whereas the test needs [3, 3, 4, 4, 5].",
+    "kai": "Scoreboard's blank, and line 2 is why: with [3, 1, 4, 1, 5] going in, it does nothing at all, so you get None back. The test needs a new list handed back, [3, 3, 4, 4, 5], each spot showing the biggest number so far. Change line 2 to pull that off, then run the tests!",
+    "roxy": "Line 2. It does nothing with [3, 1, 4, 1, 5], so you get None. Test wants [3, 3, 4, 4, 5] back. Can you change that line so it hands that back, then run the tests?",
+    "mia": "My picture is an order slip coming back blank: with [3, 1, 4, 1, 5], line 2 does nothing, so we get None, but the test needs a new list, [3, 3, 4, 4, 5]. Can you change line 2 so it works through nums and hands back that list, then run the tests?"
+   },
+   "guess": {
+    "kai": "kai",
+    "leo": "leo",
+    "rin": "rin",
+    "mia": "mia",
+    "roxy": "roxy"
+   },
+   "why": "Scoreboard talk and an exclamation mark suggest Kai, the level count-first understatement Leo, the tidy 'whereas' and semicolon Rin, the order-slip picture with 'we' Mia, and the clipped fragments Rox",
+   "right": 5
+  },
+  {
+   "lesson": "03-fizzbuzz",
+   "moment": "plan acted out",
+   "lines": {
+    "leo": "At 3, I said Fizz, then 3 as well. I ended with 1, 2, Fizz, 3, 4, Buzz. Which sentence of yours should change?",
+    "rin": "At three, I said Fizz and then three as well, finishing with one, two, Fizz, three, four, Buzz. Which of your sentences should change?",
+    "kai": "At three, I yelled Fizz, then booted out three too! Final scoreboard: one, two, Fizz, three, four, Buzz. Which sentence should change?",
+    "roxy": "At three, I said Fizz, then three too. Got one, two, Fizz, three, four, Buzz. Which of your sentences should change?",
+    "mia": "Picture me at three: I shouted Fizz, then served up three too, ending 1, 2, Fizz, 3, 4, Buzz. Which of your sentences should change?"
+   },
+   "guess": {
+    "leo": "leo",
+    "rin": "rin",
+    "mia": "mia",
+    "kai": "kai",
+    "roxy": "roxy"
+   },
+   "why": "Scoreboard and 'booted' mark Kai, 'picture me' and 'served up' mark Mia, the tidy full sentence with 'finishing with' marks Rin, the level numeral-led 'At 3' marks Leo, and the clipped 'Got one, two' ",
+   "right": 5
+  },
+  {
+   "lesson": "03-fizzbuzz",
+   "moment": "plan help, level 1",
+   "lines": {
+    "leo": "Small case, 5. Your last sentence, Otherwise print the number, let 3 out after Fizz. I got 1 2 Fizz 3 4 Buzz. Reword that sentence so a number gets printed only when neither 3 nor 5 divides it.",
+    "rin": "Your \"Otherwise print the number\" answers only the 5 question, so 3 came out as Fizz and then as 3. Could you reword that one sentence so that the number appears only when neither Fizz nor Buzz has been printed?",
+    "kai": "Whoa, your \"Otherwise print the number\" sentence trips up: on 3 it printed Fizz, then 3 as well, because that \"otherwise\" only checked the 5. Reckon you can rewrite that sentence so a number that's already scored Fizz stays off the board?",
+    "roxy": "\"Otherwise print the number.\" It only listens to the 5 check. So 3 gave Fizz, then 3 too. Change that sentence so a number that got Fizz stays off the page.",
+    "mia": "Your \"Otherwise print the number\" only seems to listen to the 5 question, so at 3 I said Fizz and then 3 too, like a double café order! Can you reword that sentence so 3 gets only Fizz?"
+   },
+   "guess": {
+    "rin": "rin",
+    "leo": "leo",
+    "roxy": "roxy",
+    "mia": "mia",
+    "kai": "kai"
+   },
+   "why": "Line 2 opens with a tiny case in flat short sentences, 4 uses a café picture, 5 has 'Reckon' and scoring talk, 3 is clipped plain fragments, and 1 is one tidy, exact, formal request.",
+   "right": 5
+  },
+  {
+   "lesson": "03-fizzbuzz",
+   "moment": "plan help, level 3",
+   "lines": {
+    "leo": "Each number gets one answer. Once a check wins, the rest are skipped. Try 6. Yours says Fizz, fails the 5 check, then Otherwise prints 6 as well. Rewrite your sentence about 5 so it only gets asked when the 3 check said no.",
+    "rin": "The missing idea is that each number gets exactly one line: once a check succeeds, the rest are skipped. With 6, Fizz is printed, yet your \"Otherwise\" follows only the 5 check, so 6 appears too. Rewrite your sentence beginning \"If it divides by 5\" to say when, precisely, it is asked.",
+    "kai": "Whoa, your \"Otherwise\" only listens to the 5 check! Each number needs just one turn at printing, so the checks have to be joined up. With 6, you'd print Fizz, miss on 5, then print 6 too. Can you rewrite your \"If it divides by 5\" sentence so it only gets a go when the 3 check misses?",
+    "roxy": "One number, one answer. Your 6 gets Fizz, fails the 5 question, then \"Otherwise\" prints 6 too, because it only listens to the 5 one. Rewrite your 5 sentence so it's only asked when 3 said no.",
+    "mia": "Picture a cafe queue where each number gets just one order, so the first yes has to end its turn. Right now 6 gets Fizz, then fails the 5 question and gets printed as 6 too! What sentence would you write before \"If it divides by 5\" so that check only happens after a no for 3?"
+   },
+   "guess": {
+    "mia": "mia",
+    "kai": "kai",
+    "roxy": "roxy",
+    "rin": "rin",
+    "leo": "leo"
+   },
+   "why": "The cafe queue picture suggests Mia, 'Whoa' and 'gets a go' suggest Kai, the precise 'when, precisely' suggests Rin, the level 'Try 6.' test case suggests Leo, and the stripped-down 'One number, one a",
+   "right": 5
+  },
+  {
+   "lesson": "03-fizzbuzz",
+   "moment": "writing help, level 1",
+   "lines": {
+    "leo": "For 5 it should print 1, 2, Fizz, 4, Buzz. Yours prints nothing. First it has to visit each number from 1 to 5. Could you write just a loop that prints each one?",
+    "rin": "The first test wants five lines, ending at 5, and yours prints nothing yet. I'd say the numbers come before any Fizz or Buzz. Could you write a loop that prints each number from 1 to n?",
+    "kai": "Scoreboard check: fizzbuzz(5) wants 1, 2, Fizz, 4, Buzz, and yours prints nothing yet. First lap is just getting every number from 1 to n up there, so could you chuck in a loop that prints them all, plain for now?",
+    "roxy": "Test wants 1, 2, Fizz, 4, Buzz. Yours prints nothing. First, just print every number from 1 to n, using a loop. You'll see 1 to 5, so only 3 and 5 look wrong.",
+    "mia": "Test one wants 1, 2, Fizz, 4, Buzz on separate lines, and ours prints nothing yet. I'm picturing a queue of numbers from 1 to n, so first we visit each one: write a loop that just prints every number."
+   },
+   "guess": {
+    "mia": "mia",
+    "roxy": "roxy",
+    "kai": "kai",
+    "leo": "leo",
+    "rin": "rin"
+   },
+   "why": "Mia pictures a queue and says 'we', Kai uses scoreboard, lap and 'chuck in', Rin says 'I'd say' in tidy ordered sentences, Leo opens with the tiny case 'For 5', and Roxy is clipped and bare; Leo and R",
+   "right": 5
+  },
+  {
+   "lesson": "03-fizzbuzz",
+   "moment": "writing help, level 2",
+   "lines": {
+    "leo": "Take fizzbuzz(5). You need a for loop with range, to visit each number in turn. Tiny case. for coin in range(7, 10), printing coin, gives 7, 8, 9. The end number is left out. Could you write a loop that prints just the plain numbers, 1 up to n?",
+    "rin": "I'd say you need a for loop first, to visit each number up to n in turn. In a tiny case, for seat in range(4, 7), printing seat gives 4, 5 and 6, so the end value itself is left out. Would you write a loop that prints every number from 1 to n, plain for now?",
+    "kai": "Righto, you need a for loop, so one bit of code can run lap after lap, once per number. Tiny one of mine: for lap in range(4, 7): print(lap) puts out 4, 5, 6, stopping before 7! Reckon you could write one in fizzbuzz that just prints every number from 1 through n?",
+    "roxy": "A for loop. It counts, so every number gets a turn. Like, for k in range(2, 5), printing k, gives 2, 3, 4. Stops short. Make yours print 1 through n; tests still fail, no Fizz yet.",
+    "mia": "I'm picturing a cafe queue, so we need a for loop to serve each number in turn. My tiny one, for k in range(4, 7) with print(k) inside, shows 4, 5, 6 and leaves out the 7! Write a loop that prints every number from 1 through n."
+   },
+   "guess": {
+    "leo": "leo",
+    "mia": "mia",
+    "rin": "rin",
+    "roxy": "roxy",
+    "kai": "kai"
+   },
+   "why": "Line 1 opens on a tiny case in level, flat sentences (Leo); 2 pictures a cafe queue with 'we' and a cheer (Mia); 3 has tidy British phrasing with 'I'd say' (Rin); 4 is clipped, plain fragments like 'S",
+   "right": 5
+  },
+  {
+   "lesson": "03-fizzbuzz",
+   "moment": "writing help, level 3",
+   "lines": {
+    "leo": "Take 5. Line 2 does nothing with it, so nothing comes out. The test wants 1, 2, Fizz, 4, Buzz, one per line. Could you change line 2 so 5 gives those, and run the tests?",
+    "rin": "Line 2, as it stands, does nothing at all with your 5, so nothing is printed, whereas the test needs 1, 2, Fizz, 4, Buzz, each on its own line. Would you be willing to change that one line so that it produces those for this call, and then run the tests?",
+    "kai": "Scoreboard's blank, 'cause line 2 gets your 5 and does absolutely nothing with it, while the test wants 1, 2, Fizz, 4, Buzz on five separate lines. Reckon you could change that one line so it puts those out for a 5, then run the tests for me?",
+    "roxy": "Line 2. It does nothing. You give it 5, nothing prints. The test wants 1, 2, Fizz, 4, Buzz, one per line. Change that line so those five come out. Then run the tests.",
+    "mia": "I picture us handing line 2 the order n = 5, and the kitchen stays totally quiet: it does nothing, so nothing prints. The test needs 1, 2, Fizz, 4, Buzz, each on its own line, so change line 2 to print those for n = 5 and run the tests."
+   },
+   "guess": {
+    "leo": "leo",
+    "kai": "kai",
+    "rin": "rin",
+    "roxy": "roxy",
+    "mia": "mia"
+   },
+   "why": "Tiny case opener 'Take 5.' fits Leo, scoreboard and 'reckon' fit Kai, tidy 'as it stands' and 'would you be willing' fit Rin, clipped bare sentences fit Roxy, and the kitchen order picture with 'us' f",
+   "right": 5
+  },
+  {
+   "lesson": "07-palindrome",
+   "moment": "plan acted out",
+   "lines": {
+    "leo": "With Race car, I turned it around, got something not quite the same, and said no. Which of your sentences should change?",
+    "rin": "I turned \"Race car\" around exactly as it was, got something that didn't match, and said False. Which of your sentences should change?",
+    "kai": "I flipped \"Race car\" around, matched it exactly as written, and yelled False! Which of your sentences should change, mate?",
+    "roxy": "I turned “Race car” around. Didn't look the same. So I said no. Which sentence should change?",
+    "mia": "I flipped \"Race car\" around, held it beside the original, and ooh, they didn't match, so I said False! Which sentence of yours should change?"
+   },
+   "guess": {
+    "roxy": "roxy",
+    "mia": "mia",
+    "kai": "kai",
+    "leo": "leo",
+    "rin": "rin"
+   },
+   "why": "Line 1's clipped fragments fit Roxy, 2's 'ooh' and side-by-side picture fit Mia, 3's 'yelled' and 'mate' fit Kai, 4 opens by naming the case with flat understatement like Leo, and 5's exact, tidy full",
+   "right": 5
+  },
+  {
+   "lesson": "07-palindrome",
+   "moment": "plan help, level 1",
+   "lines": {
+    "leo": "Race car turned around is rac ecaR. Your second sentence compares that with Race car, so it says False. Change that sentence. The space and the capital R must stop counting.",
+    "rin": "Your first sentence, \"Turn the text around\", carries the space and capital along, so \"Race car\" became \"rac ecaR\", which differs. Could you rewrite that sentence so that neither spaces nor capitals can affect what is compared?",
+    "kai": "Your first sentence, turning the text around, goes wrong: \"Race car\" flips to \"rac ecaR\", so the match fails and you get False. Can you change that sentence so spaces and capitals can't affect the score?",
+    "roxy": "First sentence. Turning \"Race car\" around gives \"rac ecaR\". Not the same, so False. Change that sentence so spaces and capitals can't matter.",
+    "mia": "I flipped \"Race car\" and got \"rac ecaR\", so your \"Turn the text around\" sentence drags the space and capital R along, like messy luggage! Can you rewrite that one sentence so spaces and capitals stop mattering before we compare?"
+   },
+   "guess": {
+    "rin": "rin",
+    "roxy": "leo",
+    "kai": "kai",
+    "mia": "mia",
+    "leo": "roxy"
+   },
+   "why": "Line 1 is precise and tidy with 'neither... nor', 2 opens on a clipped fragment and works the tiny case in level steps, 3 says 'flips' and 'score', 4 has the messy luggage picture with 'we' and a chee",
+   "right": 3
+  },
+  {
+   "lesson": "07-palindrome",
+   "moment": "plan help, level 3",
+   "lines": {
+    "leo": "Try just \"Ab a\". As it stands, turned around it is \"a bA\", so it fails. Spaces out and all lowercase gives \"aba\" both ways. That belongs before the turning. Write me the sentence that does it.",
+    "rin": "Turned round, \"Race car\" becomes \"rac ecaR\", so the space and the capital count as differences. You need a tidied copy, without spaces and all in lower case, so that only the letters are compared; \"No on\" would become \"noon\". What exactly would your sentence say, placed before \"Turn the text around\", to make that copy?",
+    "kai": "Ha, turned around, \"Race car\" becomes \"rac ecaR\", so the space and capital R wreck the match! You need a tidied copy first, spaces gone and all lowercase, so only letters get judged: \"Ab a\" becomes \"aba\". Reckon you can write that sentence to go before \"Turn the text around\"?",
+    "roxy": "Capitals and spaces trip it. \"Race car\" backwards is \"rac ecaR\". So make a clean copy first, only for comparing: \"A b\" becomes \"ab\". That goes before turning. Write that sentence?",
+    "mia": "Ooh, \"Race car\" turned around is \"rac ecaR\", so my picture is two guest lists that don't match yet! We need a tidied copy first, spaces out and all lowercase, so \"A b\" becomes \"ab\". It goes before your turning step, so what's that sentence, in your words?"
+   },
+   "guess": {
+    "mia": "mia",
+    "leo": "leo",
+    "roxy": "roxy",
+    "kai": "kai",
+    "rin": "rin"
+   },
+   "why": "Guest-list picture and 'we' mark Mia, tiny case with level sentences marks Leo, clipped plain fragments mark Roxy, 'Ha', 'wreck' and 'Reckon' mark Kai, and the tidy British 'What exactly' question mar",
+   "right": 5
+  },
+  {
+   "lesson": "07-palindrome",
+   "moment": "writing help, level 1",
+   "lines": {
+    "leo": "\"Race car\" should give True. Yours gives None. First the text has to lose its spaces and capitals, so write just that line, which gives you \"racecar\" to check.",
+    "rin": "The first test wants True for \"Race car\", but your function gives None. Before anything can be compared, the spaces must not count. Could you store, under a new name, a copy of text with its spaces removed?",
+    "kai": "Right, \"Race car\" should give True, but yours hands back None. First move is getting the spaces out of text, so write a line that makes a spaceless copy, and that'll give you \"Racecar\" to play with!",
+    "roxy": "Test wants True for \"Race car\". Yours gives None. First the spaces have to go and the case has to match, so could you write just that?",
+    "mia": "\"Race car\" should give True, but ours hands back None right now. Could you write just the tidying step, saving a squished, all-lowercase copy of text? Like packing a suitcase snugly, it'll give us \"racecar\" to check!"
+   },
+   "guess": {
+    "leo": "leo",
+    "mia": "mia",
+    "kai": "kai",
+    "roxy": "roxy",
+    "rin": "rin"
+   },
+   "why": "The suitcase picture and 'our' suggest Mia, the bouncy 'first move' and 'play with' suggest Kai, and the exact 'before anything can be compared' suggests Rin; the level line that opens on the case and",
+   "right": 5
+  },
+  {
+   "lesson": "07-palindrome",
+   "moment": "writing help, level 2",
+   "lines": {
+    "leo": "Tiny case first. \"a-b\".replace(\"-\", \"\") gives \"ab\", and \"Ok\".lower() gives \"ok\". Use those two to keep a cleaned copy of text under a new name, without spaces or capitals. Then \"Race car\" becomes \"racecar\", ready to check.",
+    "rin": "I'd say the comparison first needs a fair copy of the text, which two string methods can give: \"A-B\".replace(\"-\", \"\") gives \"AB\", while \"Hi\".lower() gives \"hi\". Using both, store a version of text without spaces, all in lower case, under a new name.",
+    "kai": "Righto, first move: make a cleaned-up copy of text under a new name, using replace for the spaces and lower for the capitals. On my own stuff, \"x-y\".replace(\"-\", \"+\") gives \"x+y\", and \"HeY\".lower() gives \"hey\". That'll hand you letters ready for a fair face-off!",
+    "roxy": "Spaces get in the way. There's replace, for swapping them with nothing. Say pet is \"a-b\". pet.replace(\"-\", \"\") gives \"ab\". Can you make a copy of text without spaces, and give it a name?",
+    "mia": "Picture tidying a shopping list before reading it: .replace and .lower can strip out spaces and even out capitals. Tiny try: \"Ha-Ha\".replace(\"-\", \"\") gives \"HaHa\", and \"HaHa\".lower() gives \"haha\". Use them first on text, saved under a new name, and we'll get a clean string to check backwards!"
+   },
+   "guess": {
+    "kai": "kai",
+    "roxy": "roxy",
+    "leo": "leo",
+    "mia": "mia",
+    "rin": "rin"
+   },
+   "why": "'Righto' and 'face-off' give Kai, very short plain sentences ending in a bare question give Roxy, 'Tiny case first' gives Leo, the shopping list picture with 'we' gives Mia, and 'I'd say' in tidy full",
+   "right": 5
+  },
+  {
+   "lesson": "07-palindrome",
+   "moment": "writing help, level 3",
+   "lines": {
+    "leo": "Line 2, change it so \"Race car\" gets checked both ways, ignoring spaces and case, and True comes back. Then run the tests, to see if that one holds. Right now it does nothing with \"Race car\", so you get None.",
+    "rin": "At line 2, your function does nothing with \"Race car\", so it prints None where the test needs True. Change that line so the call gives back the answer this test expects, then run the tests; this one should pass, though I'd say nothing about the text will yet have been checked.",
+    "kai": "Line 2 is where we wipe out: \"Race car\" goes in, nothing happens, so None comes out instead of True. Change that line to save a copy of text with no spaces and all lower case, then run the tests; that gives you a clean \"racecar\" to check on the next lap, even though the score stays 0 for now.",
+    "roxy": "Line 2. It gets \"Race car\", does nothing, hands back None. Test needs True, since spaces and capitals shouldn't count. Can you make line 2 keep a version of text without those differences, then run the tests?",
+    "mia": "Line 2 is where our \"Race car\" order gets lost: nothing happens to it there, so None comes out, but the test is waiting for True. Change line 2 so your function hands True back for that text, then run the tests, and we'll see our first dish leave the kitchen!"
+   },
+   "guess": {
+    "mia": "mia",
+    "rin": "rin",
+    "roxy": "roxy",
+    "leo": "leo",
+    "kai": "kai"
+   },
+   "why": "Kitchen picture and 'we' suggest Mia, the exact 'I'd say' caveat Rin, wipe-out/lap/score talk Kai, clipped fragments and a plain question Roxy, and the level 'see if that one holds' testing Leo; 3 and",
+   "right": 5
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { margin: 0; background: var(--hall); color: var(--ink); font-family: var(--sans); font-synthesis-weight: none; }
+  .card { display: none; position: fixed; inset: 0; background: radial-gradient(ellipse 45% 55% at 14% 30%, var(--hall-light), transparent 70%), radial-gradient(ellipse 90% 120% at 50% 110%, var(--hall-floor) 0%, var(--hall-mid) 55%, var(--hall) 100%); }
+  .card.on { display: grid; place-content: center; justify-items: center; gap: 30px; }
+  h1 { margin: 0; font: 900 64px/1.15 var(--sans); text-align: center; }
+  h1 strong { color: var(--accent); font-weight: inherit; }
+  .dots { display: grid; grid-template-columns: repeat(34, 24px); gap: 8px; }
+  .dots i { width: 24px; height: 24px; border-radius: 50%; background: var(--good); scale: 0; animation: in 0.3s ease-out forwards; }
+  .dots i.wrote { background: var(--accent); animation: in 0.3s ease-out forwards, wrote 0.7s 2s ease-in-out 2; }
+  .key { display: flex; gap: 48px; font: 700 30px/36px var(--sans); }
+  .key span::before { content: ''; display: inline-block; width: 20px; height: 20px; margin-right: 12px; border-radius: 50%; background: var(--good); }
+  .key .wrote::before { background: var(--accent); }
+  @keyframes in { to { scale: 1; } }
+  @keyframes wrote { 50% { scale: 2.2; } }
+  #end.on { grid-template-columns: auto auto; gap: 72px; align-items: center; }
+  #end video { width: 330px; mix-blend-mode: multiply; display: block; }
+  #end .friend { overflow: hidden; border-radius: 30px; background: radial-gradient(ellipse 80% 70% at 50% 18%, #fff9ee 0%, #fbe6c6 62%, #e9c99a 100%); }
+  #end h1 { text-align: left; }
+  #end p { margin: 26px 0 0; font: 700 34px/44px var(--sans); color: var(--ink); }
+  #end p small { display: block; color: var(--ink-3); font: 600 22px/28px var(--sans); }
+  #bar { display: none; position: fixed; inset: 0; align-items: center; justify-content: center; gap: 20px; padding: 0 60px; background: #0c0e1c; text-align: center; font: 600 44px/54px var(--sans); }
+  #bar.on { display: flex; }
+  #bar b { font-weight: 800; }
+</style>
+</head>
+<body>
+<section class="card" id="number">
+  <h1></h1><!-- the count comes from the report -->
+  <div class="dots"></div>
+  <div class="key"><span>help only</span><span class="wrote">wrote the code</span></div>
+</section>
+<section class="card" id="end">
+  <div class="friend"><video src="assets/mia/cheer.mp4" poster="assets/mia/listening.webp" muted></video></div>
+  <div>
+    <h1>Write it yourself.<br><strong>Then explain it.</strong></h1>
+    <p><small>Try it in your browser</small>tony-workbench.github.io/ducklet</p>
+    <p><small>Code</small>github.com/tony-workbench/ducklet</p>
+  </div>
+</section>
+<div id="bar"></div>
+</body>
+</html>

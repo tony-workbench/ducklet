@@ -1,0 +1,142 @@
+/* Results: what was solved again later; and the skill map. */
+
+.learned {
+  display: grid;
+  gap: var(--xs);
+}
+.learned-n {
+  margin-right: var(--xs);
+  color: var(--good);
+  font-size: 56px; /* ad-hoc: the one number of the page */
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.learned .lead {
+  margin: 0;
+}
+.learned-small,
+.learned-meta {
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.learned-rows {
+  /* ad-hoc: the date stays near its problem */
+  max-width: 720px;
+  margin-top: var(--sm);
+  border-top: 1px solid var(--line);
+}
+.learned-rows li {
+  display: grid;
+  grid-template-columns: var(--lg) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--sm);
+  padding: var(--xs) var(--xxs);
+  border-bottom: 1px solid var(--line);
+}
+.learned-rows .done .learned-mark {
+  color: var(--good);
+  font-weight: 700;
+}
+.learned-rows .open {
+  color: var(--ink-3);
+}
+.leak-line {
+  max-width: var(--measure);
+  margin-top: var(--xxl);
+  padding-top: var(--md);
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.leak-line .link {
+  display: inline;
+  padding: var(--sm) 0;
+  font: inherit;
+}
+
+.skills {
+  /* ad-hoc: two or three columns */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0 var(--lg);
+  margin-top: var(--lg);
+}
+.skills-lit {
+  margin-top: var(--xs);
+  font: var(--h4);
+}
+.skill {
+  padding: var(--md) 0;
+  border-top: 1px solid var(--line);
+}
+.skill-name {
+  display: flex;
+  align-items: center;
+  gap: var(--xs);
+  font: var(--h5);
+}
+.skill-count {
+  margin-left: auto;
+  color: var(--ink-3);
+  font: var(--caption);
+}
+.skill-dot {
+  width: var(--dot-lg);
+  height: var(--dot-lg);
+  border: var(--stroke) solid var(--edge);
+  border-radius: var(--r-full);
+}
+.lit .skill-dot {
+  border-color: var(--good);
+  background: var(--good);
+}
+.skill-proof {
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.lit .skill-proof {
+  color: var(--good-ink);
+}
+.skill-bar {
+  /* ad-hoc: the longest label and "10 of 12" */
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: var(--sm);
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.skill-track {
+  overflow: hidden;
+  height: var(--xs);
+  border-radius: var(--r-full);
+  background: var(--surface-3);
+}
+.skill-track i {
+  display: block;
+  height: 100%;
+}
+.skill-track [data-level='good'] {
+  background: var(--good);
+}
+.skill-track [data-level='some'] {
+  background: var(--warn);
+}
+.skill-track [data-level='low'] {
+  background: var(--bad);
+}
+.skill-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+  .learned-rows li {
+    grid-template-columns: var(--lg) minmax(0, 1fr);
+  }
+  .learned-meta {
+    grid-column: 2;
+  }
+  .skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

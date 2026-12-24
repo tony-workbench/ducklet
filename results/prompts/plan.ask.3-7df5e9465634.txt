@@ -1,0 +1,1 @@
+They are stuck because an idea is missing. Compare their plan with the solution and find the one idea they need next (a value to remember, a step to repeat, when to stop, how to get one piece of the input...). Teach it: name it plainly and show it working on a different, tiny case with real small values. Then ask how it fits into their plan. Do not say their plan for them.

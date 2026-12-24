@@ -1,0 +1,1 @@
+Write down exactly what the speaker says, word for word, in the language spoken. Do not correct, complete, translate or answer anything. If there is no speech, answer with an empty line.

@@ -1,0 +1,143 @@
+/* Understand: the problem, and its first test worked by hand. */
+
+.code-work.understand {
+  grid-template: 'card side' / minmax(0, 1fr) var(--friend-w);
+  gap: var(--lg);
+}
+.problem-card {
+  grid-area: card;
+  display: grid;
+  align-content: center;
+  align-self: stretch;
+  gap: var(--md);
+  padding: var(--xl) var(--xxl);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+}
+.ask-title {
+  font: var(--h2);
+  text-wrap: balance;
+}
+.problem-card .problem-text {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  font: var(--body-lg);
+}
+.work-by-hand {
+  /* ad-hoc: the call and its answer in one row */
+  display: grid;
+  gap: var(--sm);
+  max-width: 760px;
+}
+.work-by-hand .actions {
+  margin: 0;
+}
+.equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md);
+}
+.eq-call {
+  max-width: 100%;
+  padding: var(--xs) var(--md);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  font: var(--code-lg);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.eq-answer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md);
+  min-width: 0;
+  max-width: 100%;
+}
+.eq-sign {
+  color: var(--ink-3);
+  font: var(--h2);
+}
+textarea.hand-input {
+  /* ad-hoc: about 60 letters a line */
+  max-width: 560px;
+}
+.hand-input.big,
+textarea.hand-input.big {
+  width: 3.2em;
+  max-width: 100%;
+  min-width: 3.2em;
+  min-height: 64px; /* ad-hoc: the one box of the step */
+  padding: var(--xs);
+  border: 2px solid var(--accent);
+  font: var(--code-lg);
+  text-align: center;
+}
+.hand-input.big:focus {
+  border-color: var(--focus);
+}
+.hand-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md);
+  padding: var(--sm) var(--md);
+  border-radius: var(--r-lg);
+}
+.hand-result:empty {
+  display: none;
+}
+.hand-result p {
+  font: var(--h4);
+}
+.hand-result.pass {
+  background: var(--good-bg);
+  color: var(--good-ink);
+}
+.hand-result.fail {
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+}
+@media (max-width: 820px) {
+  .code-work.understand {
+    grid-template: 'side' auto 'card' 1fr / minmax(0, 1fr);
+    gap: var(--md);
+  }
+  /* worked out: what the friend says stands under the way on, so that both are in sight */
+  .code-work.understand:has(.hand-result .btn) {
+    grid-template: 'card' auto 'side' 1fr / minmax(0, 1fr);
+  }
+  .problem-card {
+    align-content: start;
+    padding: var(--md);
+    border-radius: var(--r-bubble);
+  }
+  .problem-card {
+    gap: var(--sm);
+  }
+  .problem-card .problem-text {
+    font: var(--body-md);
+  }
+  /* The call and its answer in one row, and Check beside the box above the keyboard: in sight without scrolling. */
+  .work-by-hand {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .work-by-hand > :not(.hand-input, .actions) {
+    grid-column: 1 / -1;
+  }
+  .equation {
+    gap: var(--xs);
+  }
+  .eq-call {
+    padding: var(--xs);
+    font: var(--code-sm);
+  }
+  .eq-answer {
+    gap: var(--xs);
+  }
+  .hand-input.big {
+    min-height: var(--xxl);
+  }
+}

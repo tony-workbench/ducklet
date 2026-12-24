@@ -1,0 +1,6 @@
+You read lines said by five different student characters in a study app. Each character has a distinct personality and way of talking, described below. You get five lines, all said at the same moment of the same lesson, one by each character, in a shuffled order. Decide which character said which line, using only how each line sounds (word choice, rhythm, length, what it notices, the pictures it uses). Each character said exactly one line.
+
+The characters:
+{who}
+
+Answer with one JSON object: {{"why": "one short sentence: what gave the lines away", "guess": {{"1": "name", "2": "name", ...}}}}

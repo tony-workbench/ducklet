@@ -1,0 +1,176 @@
+{
+ "lesson": "03-acronym",
+ "title": "Acronym",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Start with empty text",
+   "statement": "The result starts as an empty text called letters, ready to have one letter added at a time.",
+   "why": "Adding to it needs something to add to, and an empty phrase then gives an empty result.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "letters"
+   ],
+   "keywords": [
+    [
+     "empty"
+    ],
+    [
+     "letters",
+     "text",
+     "result",
+     "string"
+    ]
+   ],
+   "misconceptions": [
+    "The result has to start with a space, because an empty text cannot be added to."
+   ],
+   "cloze": "The result starts as an empty text called ____, ready to have one letter added at a time.",
+   "links": [],
+   "case": {
+    "ask": "What does your function return if the phrase is empty?",
+    "call": "print(repr(acronym(\"\")))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Go word by word",
+   "statement": "split cuts the phrase at its spaces, so the loop gets one whole word at a time.",
+   "why": "Looping over the phrase itself would give single letters, not words.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "split",
+    "spaces"
+   ],
+   "keywords": [
+    [
+     "split",
+     "cuts",
+     "cut"
+    ],
+    [
+     "word",
+     "words"
+    ]
+   ],
+   "misconceptions": [
+    "A for loop over a text goes through its words."
+   ],
+   "cloze": "____ cuts the phrase at its ____, so the loop gets one whole word at a time.",
+   "links": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Take the first letter",
+   "statement": "Position 0 of each word is its first letter, and upper makes it a capital.",
+   "why": "Counting starts at 0, so position 1 would take the second letter of the word.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "word",
+    "upper"
+   ],
+   "keywords": [
+    [
+     "first letter",
+     "position 0",
+     "[0]"
+    ],
+    [
+     "upper",
+     "capital"
+    ]
+   ],
+   "misconceptions": [
+    "The first letter of a word is at position 1."
+   ],
+   "cloze": "Position 0 of each ____ is its first letter, and ____ makes it a capital.",
+   "links": [
+    "p1",
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return for \"as soon as possible\"?",
+    "call": "print(acronym(\"as soon as possible\"))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def acronym(phrase):",
+ "tests": [
+  {
+   "name": "three words",
+   "call": "print(acronym(\"very important duck\"))",
+   "stdin": "",
+   "expect": "VID"
+  },
+  {
+   "name": "one word",
+   "call": "print(acronym(\"python\"))",
+   "stdin": "",
+   "expect": "P"
+  },
+  {
+   "name": "mixed capitals",
+   "call": "print(acronym(\"Do it Yourself\"))",
+   "stdin": "",
+   "expect": "DIY"
+  },
+  {
+   "name": "longer phrase",
+   "call": "print(acronym(\"the quick red fox ran over seven hills\"))",
+   "stdin": "",
+   "expect": "TQRFROSH"
+  }
+ ],
+ "example": {
+  "problem": "Write endings(names), which returns the last letter of every name in the text, in small letters and with nothing between them. endings(\"ROSE IVY FERN\") returns eyn.",
+  "code": "def endings(names):\n    result = \"\"\n    for name in names.split():\n        result = result + name[-1].lower()\n    return result",
+  "steps": [
+   {
+    "label": "Start with empty text",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Go word by word",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Add one letter",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     5,
+     5
+    ]
+   }
+  ],
+  "call": "print(endings(\"ROSE IVY FERN\"))",
+  "output": "eyn"
+ }
+}

@@ -1,0 +1,332 @@
+/* Write: the plan and its tests, the editor, the friend; and the puzzle and the small run they may offer. */
+
+.code-work.write {
+  /* ad-hoc: the plan wraps at 25 letters or more */
+  grid-template:
+    'problem editor side' auto
+    'tests editor side' 1fr / minmax(250px, 30fr) minmax(0, 45fr) var(--friend-w);
+}
+.problem-panel {
+  grid-area: problem;
+  display: grid;
+  gap: var(--sm);
+  min-width: 0;
+}
+.plan-lines li {
+  border-top: 1px solid var(--line);
+}
+.plan-lines .plan-chip {
+  justify-self: end;
+}
+.plan-lines .in-code:is(:hover, :focus) {
+  background: var(--surface-2);
+}
+.plan-chip {
+  padding: var(--r-xs) var(--xxs);
+  border-radius: var(--r-badge);
+  font: var(--caption-strong);
+  white-space: nowrap;
+}
+.plan-chip.done {
+  background: var(--good-bg);
+  color: var(--good-ink);
+}
+.plan-chip.todo {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+.tests-panel {
+  grid-area: tests;
+}
+.tests-panel .panel-title {
+  margin-bottom: var(--xs);
+}
+.tests {
+  display: grid;
+  gap: var(--xs);
+}
+.test {
+  /* ad-hoc: the round mark of a test */
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--xxs) var(--xs);
+  padding: var(--xs) var(--sm);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.test-mark {
+  /* ad-hoc: the round mark of a test */
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: var(--stroke) solid var(--edge);
+  border-radius: var(--r-full);
+  font: var(--caption-strong);
+}
+.test-name {
+  font: var(--body-md-medium);
+}
+.test-io {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--xxs) var(--sm);
+  font: var(--code-xs);
+}
+.test-io dt {
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.test-io dd {
+  min-width: 0;
+  padding: var(--r-xs) var(--xs);
+  border-radius: var(--r-badge);
+  background: var(--surface-3);
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+.test.pass {
+  border-color: var(--good-line);
+  background: var(--good-bg);
+}
+.test.pass .test-mark {
+  border-color: var(--good);
+  background: var(--good);
+  color: var(--on-light);
+}
+.test.fail {
+  border-color: var(--bad-line);
+  background: var(--bad-bg);
+}
+.test.fail .test-mark {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: var(--on-light);
+}
+.test.fail dd:last-of-type {
+  color: var(--bad-ink);
+}
+
+/* the editor */
+.editor-panel {
+  grid-area: editor;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.editor-panel:focus-within:has(.editor:focus) {
+  border-color: var(--focus);
+}
+.write-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--xs);
+  padding: var(--sm);
+  border-bottom: 1px solid var(--line);
+}
+.editor-wrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  /* ad-hoc: down to the foot of the window */
+  height: clamp(300px, calc(100dvh - 250px), 640px);
+}
+.editor-panel:has(.puzzle-box:not([hidden])) .editor-wrap {
+  /* ad-hoc: the lines of the puzzle stay in sight under it */
+  height: clamp(200px, calc(100dvh - 560px), 360px);
+}
+.editor-gutter {
+  /* ad-hoc: room for three digits */
+  min-width: 3.4em;
+  padding: var(--sm);
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font: var(--code-sm);
+  text-align: right;
+  user-select: none;
+}
+.editor-gutter span {
+  display: block;
+}
+.editor-gutter .lit {
+  border-radius: var(--r-badge);
+  background: var(--lit-line);
+  color: var(--on-light);
+}
+textarea.editor {
+  font: var(--code-sm);
+  tab-size: 4;
+}
+.editor-wrap textarea.editor {
+  height: 100%;
+  min-height: 0;
+  padding: var(--sm);
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  resize: none;
+  white-space: pre;
+}
+
+/* the lines of a solution, out of order */
+.puzzle-box {
+  padding: var(--sm);
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.parsons {
+  display: grid;
+  gap: var(--xxs);
+  margin-top: var(--xs);
+}
+.parsons-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sm);
+  padding: var(--xxs) var(--xs) var(--xxs) var(--sm);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font: var(--code-sm);
+  cursor: grab;
+}
+.parsons-line.dragging {
+  opacity: 0.5; /* ad-hoc: on its way */
+}
+.parsons-line.right {
+  border-color: var(--good-line);
+  background: var(--good-bg);
+}
+.parsons-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.parsons-move {
+  display: inline-flex;
+  flex: none;
+}
+.parsons-move .link {
+  justify-content: center;
+  min-width: var(--mouse);
+  text-decoration: none;
+}
+.puzzle-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--xs) var(--sm);
+  margin-top: var(--sm);
+}
+.puzzle-foot .hint-note {
+  margin: 0;
+}
+
+/* a small run with the learner's own guess */
+.probe,
+.probe-result {
+  display: grid;
+  gap: var(--sm);
+}
+.probe-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+}
+input.probe-input {
+  /* ad-hoc: one value */
+  max-width: 180px;
+  font: var(--code-md);
+  text-align: center;
+}
+.probe-result {
+  gap: var(--xxs);
+}
+.probe-result p {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sm);
+}
+.probe-k {
+  /* ad-hoc: the longest label */
+  min-width: 140px;
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.probe-v {
+  color: var(--bad);
+  font: var(--code-lg);
+}
+.probe-v.plan {
+  color: var(--good);
+}
+.probe-result.pass .probe-v:not(.plan) {
+  color: var(--warn-ink);
+}
+@media (max-width: 1100px) {
+  .code-work.write {
+    grid-template: 'problem side' auto 'editor side' auto 'tests side' 1fr / minmax(0, 1fr) var(--friend-w);
+  }
+}
+@media (max-width: 820px) {
+  .code-work.write {
+    /* rows that wrap, not a grid: in a grid the box could not stay at the foot of the window (as in session.css) */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--md) var(--sm);
+  }
+  .code-work.write > .panel {
+    width: 100%;
+  }
+  .code-work.write > .editor-panel {
+    order: 1;
+  }
+  .write-side,
+  .code-work.plan:has(.stage:not(.empty)) > .code-side {
+    display: contents;
+  }
+  .write-side .code-friend,
+  .code-work.plan:has(.stage:not(.empty)) > .code-side .code-friend {
+    order: 2;
+  }
+  .write-side .speech,
+  .code-work.plan:has(.stage:not(.empty)) > .code-side .speech {
+    order: 3;
+    width: calc(100% - var(--face) - var(--sm));
+  }
+  .write-side .side-slot,
+  .code-work.plan:has(.stage:not(.empty)) > .code-side .side-slot {
+    /* the box and Send stay in sight however long the page gets */
+    order: 4;
+    position: sticky;
+    bottom: var(--foot);
+    z-index: 5;
+    width: calc(100% + 2 * var(--md));
+    margin-inline: calc(-1 * var(--md));
+    padding: var(--sm) var(--md);
+    border-top: 1px solid var(--line);
+    background: var(--hall);
+  }
+  .editor-wrap,
+  .editor-panel:has(.puzzle-box:not([hidden])) .editor-wrap {
+    /* ad-hoc: nine lines on a phone */
+    height: 220px;
+  }
+}
+@media (pointer: coarse) {
+  textarea.editor,
+  .editor-gutter {
+    /* ad-hoc: an iPhone zooms into smaller letters */
+    font-size: 16px;
+  }
+}

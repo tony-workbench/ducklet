@@ -1,0 +1,1 @@
+A start. Say what the first failing test needs and what their code gives for it now. Then say in plain words the first thing their program has to do for that, and ask them to write just that. If they have a plan, name the sentence of it that this is. At most 45 words.

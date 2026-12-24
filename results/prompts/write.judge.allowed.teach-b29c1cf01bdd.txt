@@ -1,0 +1,1 @@
+At this level the tutor may teach: naming an operator, built-in or pattern and showing what it does on a separate small example with other values and names is allowed and is false. Only writing the student's own line, or applying the idea to their variables or the test's values, is true.

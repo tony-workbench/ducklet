@@ -1,0 +1,461 @@
+/* A problem, step by step: the strip of steps, the one big line, the friend's column, and code as numbered lines. */
+
+.page.code-page {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--page-wide);
+  min-height: calc(100dvh - var(--bar) - var(--foot));
+  padding-block: var(--sm) calc(var(--lg) + env(safe-area-inset-bottom));
+}
+.code-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sm) var(--md);
+  min-height: var(--touch);
+  margin-bottom: var(--sm);
+}
+.code-head h1 {
+  min-width: 0;
+  color: var(--ink-2);
+  font: var(--h4);
+}
+
+/* the steps */
+.code-steps {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  max-width: 100%;
+  padding: var(--xxs);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  counter-reset: step;
+  scrollbar-width: none;
+}
+.code-steps .sep {
+  /* ad-hoc: a thin line between two steps */
+  flex: none;
+  width: var(--md);
+  height: 2px;
+  background: var(--line);
+  font-size: 0;
+}
+.code-step {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--xs);
+  padding: var(--xxs) var(--sm) var(--xxs) var(--xs);
+  border-radius: var(--r-pill);
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+  white-space: nowrap;
+  counter-increment: step;
+}
+.code-step::before {
+  content: counter(step);
+  display: inline-grid;
+  place-items: center;
+  width: var(--tick);
+  height: var(--tick);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-full);
+  font: var(--caption-strong);
+}
+.code-step.done {
+  padding-left: var(--sm);
+  color: var(--good-ink);
+}
+.code-step.done::before {
+  content: none;
+}
+.code-step[aria-current='step'] {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+.code-step[aria-current='step']::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-light);
+}
+.code-step.can-go {
+  padding: 0;
+}
+.code-step.can-go::before {
+  margin: 0 calc(-1 * var(--xs)) 0 var(--xs);
+}
+.step-go {
+  min-height: var(--mouse);
+  padding: 0 var(--sm);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  font: var(--body-sm-medium);
+}
+.step-go:hover {
+  color: var(--accent);
+}
+.step-go:focus-visible {
+  /* ad-hoc: the ring stays inside the strip, which cuts what is outside */
+  outline-offset: -2px;
+}
+
+@media (min-width: 1101px) {
+  .code-page {
+    /* ad-hoc: in a low window the friend's line keeps 35 letters, and the picture gives way (.code-friend) */
+    --friend-w: max(300px, clamp(230px, min(27vw, calc((100dvh - 380px) * 840 / 1125)), 420px));
+  }
+}
+
+/* the one big line */
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: var(--sm) var(--lg);
+  margin-bottom: var(--md);
+}
+.status-line:has(.status-main:empty):has(.status-act:empty),
+.status-act:empty {
+  display: none;
+}
+.status-main {
+  flex: 1;
+  min-width: 0;
+}
+.status-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--xs);
+  font: var(--h3);
+}
+.status-text code {
+  padding: 0 var(--xs);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-weight: 700;
+}
+.status-sub {
+  color: var(--ink-3);
+}
+.status-line.pass .status-text,
+.status-line.reveal.right .status-text {
+  color: var(--good-ink);
+}
+.status-line.fail .status-text,
+.status-line.reveal.wrong .status-text {
+  color: var(--bad-ink);
+}
+.status-line .mark {
+  /* ad-hoc: as tall as the line it stands in */
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-full);
+  background: var(--edge);
+  color: var(--on-light);
+  font: var(--btn-font);
+}
+.status-line.reveal.right .mark {
+  background: var(--good);
+}
+.status-line.reveal.wrong .mark {
+  background: var(--bad);
+}
+.status-line.reveal.guess .mark {
+  background: var(--warn);
+}
+.status-line .say {
+  /* ad-hoc: the box and its button, not the whole row */
+  max-width: 620px;
+  margin-top: var(--sm);
+}
+
+/* the columns: each step names its own areas */
+.code-work {
+  display: grid;
+  flex: 1;
+  align-items: start;
+  gap: var(--md);
+}
+.code-side {
+  grid-area: side;
+  position: sticky;
+  top: var(--sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm);
+}
+.code-friend {
+  width: 100%;
+  aspect-ratio: var(--friend-ratio);
+}
+@media (min-width: 821px) {
+  /* The column ends with the window, so the box to answer in is always in sight: a long line takes its room from the
+     picture, which shows less of the friend from below. `--side-top` is where the column starts (code.js). */
+  .code-side {
+    max-height: calc(100dvh - var(--side-top, 190px) - var(--md)); /* ad-hoc: until it is measured */
+  }
+  .code-side > * {
+    flex: none;
+  }
+  .code-side > .code-friend {
+    flex: 0 1 auto;
+    min-height: var(--face);
+    container-type: size;
+  }
+  @container (max-height: 210px) {
+    /* ad-hoc: a low picture starts at the hair, so that the whole face is in it */
+    .code-friend .friend {
+      margin-top: -14%;
+    }
+  }
+  .code-side textarea.say-box {
+    /* ad-hoc: a long message scrolls sooner in a low window */
+    max-height: min(168px, 16dvh);
+  }
+}
+.code-side .speech:has(.speech-text:empty),
+.code-side.awaiting .speech,
+.side-slot:empty {
+  display: none;
+}
+.panel-title {
+  color: var(--ink-2);
+  font: var(--h5);
+}
+.problem-text {
+  white-space: pre-wrap;
+}
+.problem-mini {
+  min-width: 0;
+  padding: var(--xs) var(--md);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.problem-mini summary {
+  display: flex;
+  align-items: center;
+  gap: var(--xs);
+  min-width: 0;
+  min-height: var(--mouse);
+  color: var(--ink-2);
+  list-style: none;
+}
+.problem-mini summary::-webkit-details-marker {
+  display: none;
+}
+.problem-mini summary::before {
+  content: '\25B8';
+}
+.problem-mini[open] summary::before {
+  content: '\25BE';
+}
+.problem-label {
+  flex: none;
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.problem-first {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.problem-mini[open] .problem-first {
+  display: none;
+}
+.problem-mini .problem-text {
+  padding-bottom: var(--xs);
+  color: var(--ink-2);
+}
+
+/* code */
+.code {
+  margin: 0;
+  padding: var(--sm) 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  font: var(--code-sm);
+  counter-reset: line;
+}
+.code-line {
+  /* ad-hoc: room for three digits */
+  --row: var(--surface);
+  display: grid;
+  grid-template-columns: 3.1em max-content;
+  width: max-content;
+  min-width: 100%;
+  padding-right: var(--sm);
+  background: var(--row);
+  transition: background-color var(--ease);
+  counter-increment: line;
+}
+.code-line::before {
+  content: counter(line);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding-right: var(--sm);
+  border-left: var(--strip) solid var(--mark, transparent);
+  background: var(--row);
+  color: var(--edge);
+  text-align: right;
+  user-select: none;
+}
+.code-text {
+  white-space: pre;
+}
+.code-line[data-status='clear'] {
+  --mark: var(--good);
+}
+.code-line[data-status='vague'] {
+  --mark: var(--warn);
+}
+.code-line[data-status='wrong'] {
+  --mark: var(--bad);
+}
+.code-line.lit {
+  --row: var(--lit);
+  --mark: var(--lit-line);
+}
+.code-line.lit-next {
+  --row: var(--warn-bg);
+  --mark: var(--warn);
+}
+.code-line.lit-error {
+  --row: var(--bad-bg);
+  --mark: var(--bad);
+}
+.tok-kw {
+  color: var(--tok-kw);
+}
+.tok-str {
+  color: var(--tok-str);
+}
+.tok-num {
+  color: var(--tok-num);
+}
+.tok-com {
+  color: var(--ink-3);
+  font-style: italic;
+}
+.tok-fn {
+  color: var(--tok-fn);
+}
+.rich-code {
+  margin: var(--xs) 0 0;
+  padding: var(--xs) var(--sm);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font: var(--code-sm);
+  white-space: pre;
+}
+
+@media (max-width: 820px) {
+  .code-head {
+    flex-wrap: wrap;
+    gap: var(--xs) var(--sm);
+  }
+  .code-head h1 {
+    flex-basis: 100%;
+    order: 2;
+  }
+  .code-steps .sep {
+    display: none;
+  }
+  .code-step:not([aria-current='step'])::before {
+    content: none;
+  }
+  /* close together, so that all five are in sight at 390 px */
+  .code-step:not(.can-go, [aria-current='step']) {
+    padding-inline: var(--xxs);
+  }
+  .code-step {
+    padding-right: var(--xs);
+    gap: var(--xxs);
+  }
+  .step-go {
+    padding: 0 var(--xxs);
+  }
+  /* wide letters: no number on the current step, and the first step, once done, gives up the rest of the room */
+  .code-steps.tight .code-step::before {
+    content: none;
+  }
+  .code-steps.tight .code-step[aria-current='step'] {
+    padding-inline: var(--xxs);
+  }
+  .code-steps.tight .code-step:first-child:not([aria-current='step']) {
+    /* ad-hoc: the tick and two letters */
+    display: block;
+    flex: 0 1 auto;
+    min-width: 3.6em;
+  }
+  .code-steps.tight .code-step:first-child:not([aria-current='step']),
+  .code-steps.tight .code-step:first-child .step-go {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+  .status-line {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    flex-wrap: wrap;
+    margin: 0 calc(-1 * var(--md)) var(--sm);
+    padding: var(--xs) var(--md);
+    border-bottom: 1px solid var(--line);
+    background: var(--hall);
+  }
+  .status-act {
+    flex-basis: 100%;
+  }
+  .status-act > * {
+    width: 100%;
+  }
+  .code-side {
+    position: static;
+    display: grid;
+    grid-template: 'friend speech' auto 'slot slot' auto / var(--face) minmax(0, 1fr);
+    align-items: center;
+  }
+  .code-friend {
+    grid-area: friend;
+    width: var(--face);
+    height: var(--face);
+    border-radius: var(--r-full);
+  }
+  .code-side .speech {
+    grid-area: speech;
+    padding: var(--sm);
+    /* ad-hoc: clear of the big line on top and of the box at the foot, as tall as it is now (sight.js) */
+    scroll-margin-block: var(--section) calc(var(--foot-room, 0px) + var(--foot) + var(--xs));
+  }
+  .side-slot {
+    grid-area: slot;
+  }
+  .code-side.awaiting .side-slot,
+  .code-side:has(.speech-text:empty) .side-slot {
+    grid-area: speech;
+  }
+  .code-side.trace-side.awaiting,
+  .code-side.trace-side:has(.speech-text:empty) {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  .step-go,
+  .problem-mini summary {
+    min-width: var(--touch);
+    min-height: var(--touch);
+  }
+}

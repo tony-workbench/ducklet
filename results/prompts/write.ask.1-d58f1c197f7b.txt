@@ -1,0 +1,1 @@
+They are just starting to struggle. Point their attention at the first failing test: what it should print and what their code printed. If they have a plan, name the sentence of their plan that part of the code should do, and ask which line of their code does it.

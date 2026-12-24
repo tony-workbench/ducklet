@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["import", "promise", "unicorn"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "env": { "browser": true, "es2024": true },
+  "rules": {
+    "max-lines": ["error", { "max": 800 }],
+    "max-lines-per-function": ["error", { "max": 60, "skipBlankLines": true, "skipComments": true }],
+    "max-depth": ["error", 4],
+    "no-undef": "error",
+    "no-unused-vars": "error",
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "no-alert": "error",
+    "unicorn/consistent-function-scoping": "off",
+    "unicorn/no-array-sort": "off",
+    "unicorn/no-array-reverse": "off",
+    "promise/always-return": "off",
+    "promise/no-callback-in-promise": "off",
+    "no-unmodified-loop-condition": "off"
+  },
+  "overrides": [
+    {
+      "files": ["tests/js/**"],
+      "env": { "node": true },
+      "rules": { "import/no-unassigned-import": "off", "import/namespace": "off" }
+    }
+  ]
+}

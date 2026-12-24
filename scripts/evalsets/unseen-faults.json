@@ -1,0 +1,149 @@
+[
+ {
+  "name": "subtracts once",
+  "lesson": "unseen/01-hours-and-minutes",
+  "code": "def clock(minutes):\n    hours = minutes // 60\n    left = minutes - 60\n    return f\"{hours} h {left} min\"",
+  "lines": [
+   3
+  ],
+  "repair": "the remainder (%) in place of the subtraction"
+ },
+ {
+  "name": "text not a number",
+  "lesson": "unseen/02-till-total",
+  "code": "total = 0\ntyped = input(\"Price: \")\nwhile typed != \"done\":\n    total += typed\n    typed = input(\"Price: \")\nprint(\"Total:\", total)",
+  "lines": [
+   4
+  ],
+  "repair": "turn the text into a number with int()"
+ },
+ {
+  "name": "asks only once",
+  "lesson": "unseen/02-till-total",
+  "code": "total = 0\ntyped = input(\"Price: \")\nwhile typed != \"done\":\n    total += int(typed)\nprint(\"Total:\", total)",
+  "lines": [
+   3,
+   4
+  ],
+  "repair": "a line is missing at the end of the loop: ask for the next price again with input()"
+ },
+ {
+  "name": "prints, gives nothing back",
+  "lesson": "unseen/03-acronym",
+  "code": "def acronym(phrase):\n    letters = \"\"\n    for word in phrase.split():\n        letters = letters + word[0].upper()\n    print(letters)",
+  "lines": [
+   5
+  ],
+  "repair": "return in place of print"
+ },
+ {
+  "name": "either is enough",
+  "lesson": "unseen/04-leap-year",
+  "code": "def is_leap(year):\n    if year % 400 == 0:\n        return True\n    return year % 4 == 0 or year % 100 != 0",
+  "lines": [
+   4
+  ],
+  "repair": "and in place of or"
+ },
+ {
+  "name": "counts only the odd ones",
+  "lesson": "unseen/05-halve-or-triple",
+  "code": "def steps_to_one(n):\n    steps = 0\n    while n != 1:\n        if n % 2 == 0:\n            n //= 2\n        else:\n            n = 3 * n + 1\n            steps += 1\n    return steps",
+  "lines": [
+   8
+  ],
+  "repair": "the line belongs one step to the left, out of the else, so that it runs in every round"
+ },
+ {
+  "name": "gives up after one",
+  "lesson": "unseen/06-first-repeat",
+  "code": "def first_repeat(items):\n    seen = set()\n    for item in items:\n        if item in seen:\n            return item\n        seen.add(item)\n        return \"no repeat\"",
+  "lines": [
+   7
+  ],
+  "repair": "the line belongs one step to the left, after the loop"
+ },
+ {
+  "name": "a new list each time",
+  "lesson": "unseen/07-word-shelves",
+  "code": "def shelves(words):\n    groups = {}\n    for word in words:\n        first = word[0]\n        groups[first] = []\n        groups[first].append(word)\n    return groups",
+  "lines": [
+   5
+  ],
+  "repair": "make the empty list only when the letter is not in groups yet (an if before it)"
+ },
+ {
+  "name": "the wrong name",
+  "lesson": "fresh/02-market-bill",
+  "code": "def bill(prices, amounts):\n    total = 0\n    for price, amount in zip(prices, amounts):\n        total += price * price\n    return total",
+  "lines": [
+   4
+  ],
+  "repair": "amount in place of the second price"
+ },
+ {
+  "name": "every pair twice",
+  "lesson": "unseen/08-pairs-that-fit",
+  "code": "def count_pairs(nums, target):\n    count = 0\n    for i in range(len(nums)):\n        for j in range(len(nums)):\n            if nums[i] + nums[j] == target:\n                count += 1\n    return count",
+  "lines": [
+   4
+  ],
+  "repair": "start the inner range at i + 1"
+ },
+ {
+  "name": "runs past z",
+  "lesson": "unseen/09-secret-shift",
+  "code": "def shift(text, key):\n    alphabet = \"abcdefghijklmnopqrstuvwxyz\"\n    result = \"\"\n    for sign in text:\n        if sign in alphabet:\n            place = alphabet.index(sign) + key\n            result += alphabet[place]\n        else:\n            result += sign\n    return result",
+  "lines": [
+   6,
+   7
+  ],
+  "repair": "begin at a again after z: the remainder after 26 (% 26)"
+ },
+ {
+  "name": "answer thrown away",
+  "lesson": "unseen/10-lists-in-lists",
+  "code": "def deep_sum(items):\n    total = 0\n    for item in items:\n        if isinstance(item, list):\n            deep_sum(item)\n        else:\n            total += item\n    return total",
+  "lines": [
+   5
+  ],
+  "repair": "add what the call gives back to total (total +=)"
+ },
+ {
+  "name": "count goes on",
+  "lesson": "unseen/11-squeeze",
+  "code": "def squeeze(text):\n    result = \"\"\n    count = 0\n    for i in range(len(text)):\n        count += 1\n        if i == len(text) - 1 or text[i] != text[i + 1]:\n            result += text[i] + str(count)\n    return result",
+  "lines": [
+   5,
+   7
+  ],
+  "repair": "a line is missing after line 7: set count back to 0"
+ },
+ {
+  "name": "the rest forgotten",
+  "lesson": "unseen/12-two-queues",
+  "code": "def merge(first, second):\n    merged = []\n    i, j = 0, 0\n    while i < len(first) and j < len(second):\n        if first[i] <= second[j]:\n            merged.append(first[i])\n            i = i + 1\n        else:\n            merged.append(second[j])\n            j = j + 1\n    return merged + first[i:]",
+  "lines": [
+   11
+  ],
+  "repair": "add the rest of second as well (second[j:])"
+ },
+ {
+  "name": "the piece ends too soon",
+  "lesson": "fresh/05-split-into-teams",
+  "code": "def teams(names, size):\n    result = []\n    for start in range(0, len(names), size):\n        end = start + size\n        if end <= len(names):\n            result.append(names[start:size])\n    return result",
+  "lines": [
+   6
+  ],
+  "repair": "end the piece at end, not at size"
+ },
+ {
+  "name": "all in one row",
+  "lesson": "fresh/01-dot-stairs",
+  "code": "def stairs(n):\n    rows = []\n    for step in range(1, n + 1):\n        dots = \".\" * (n - step)\n        rows.append(dots + \"#\" * step)\n    return \"\".join(rows)",
+  "lines": [
+   6
+  ],
+  "repair": "join the rows with a line break (\\n)"
+ }
+]

@@ -1,0 +1,229 @@
+{
+ "lesson": "05-running-max-1",
+ "title": "Longest word so far",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Initialize result and tracker",
+   "statement": "The function initializes result as an empty list for the output and sets longest to None as a sentinel before any word is seen.",
+   "why": "Creating a fresh list avoids modifying the input list, and starting longest at None lets the function handle any first word or an empty input without assuming a placeholder word.",
+   "section": "s2",
+   "lines": [
+    2,
+    3
+   ],
+   "terms": [
+    "empty list",
+    "none"
+   ],
+   "keywords": [
+    [
+     "empty list",
+     "new list",
+     "result = []"
+    ],
+    [
+     "none",
+     "sentinel",
+     "no word yet",
+     "nothing seen"
+    ]
+   ],
+   "misconceptions": [
+    "I should initialize longest to an empty string instead of None so it is already a string."
+   ],
+   "cloze": "The function initializes result as an ____ for the output and sets longest to ____ as a ____ before any word is seen.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Loop through input words",
+   "statement": "The for loop visits each word in words in order from start to finish.",
+   "why": "Each position in the output depends on the words seen up to that point, and if words is empty the loop body is skipped so an empty list is returned.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "words"
+   ],
+   "keywords": [
+    [
+     "for loop",
+     "iterate",
+     "loop over",
+     "each word"
+    ],
+    [
+     "order",
+     "left to right",
+     "sequence",
+     "up to that point"
+    ]
+   ],
+   "misconceptions": [
+    "If the input list is empty, the loop will run once with w set to None."
+   ],
+   "cloze": "The ____ visits each word in ____ in ____ from start to finish.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your program return if words is an empty list []?",
+    "call": "print(longest_word_so_far([]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Handle the first word",
+   "statement": "Checking longest is None first short-circuits the condition so the first word is accepted without calling len on None.",
+   "why": "Calling len(longest) when longest is None would raise a TypeError, so the None check must come before the length comparison.",
+   "section": "s2",
+   "lines": [
+    5,
+    5
+   ],
+   "terms": [
+    "none",
+    "len"
+   ],
+   "keywords": [
+    [
+     "longest is none",
+     "first word",
+     "starts as none"
+    ],
+    [
+     "short-circuit",
+     "typeerror",
+     "len(none)",
+     "before len"
+    ]
+   ],
+   "misconceptions": [
+    "The order of the two conditions around or does not matter because Python checks both sides anyway."
+   ],
+   "cloze": "Checking longest is ____ first ____ the condition so the first word is accepted without calling ____ on None.",
+   "links": [
+    "p1",
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your program return if words is [\"\"]?",
+    "call": "print(longest_word_so_far([\"\"]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Keep earlier word on tie",
+   "statement": "Using a strict greater-than comparison updates longest only when the current word is longer, preserving the earlier word on a tie.",
+   "why": "If >= were used instead of >, a later word of the same length would overwrite longest and violate the tie-breaking rule.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "earlier word",
+    "tie"
+   ],
+   "keywords": [
+    [
+     "strictly greater",
+     "greater than",
+     ">",
+     "longer"
+    ],
+    [
+     "tie",
+     "same length",
+     "earlier word",
+     "keep first"
+    ]
+   ],
+   "misconceptions": [
+    "Using >= instead of > would give the exact same result because equal-length words do not matter."
+   ],
+   "cloze": "Using a strict ____ comparison updates longest only when the current word is longer, preserving the ____ on a ____.",
+   "links": [
+    "p3"
+   ],
+   "case": {
+    "ask": "What does your program return if words is [\"cat\", \"dog\", \"bird\"]?",
+    "call": "print(longest_word_so_far([\"cat\", \"dog\", \"bird\"]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Append and return result",
+   "statement": "Appending longest on every iteration ensures the returned list has one entry per input word, even when longest does not change.",
+   "why": "If append were placed inside the if block, result would only record when a new longest word appeared instead of matching the length of words.",
+   "section": "s2",
+   "lines": [
+    7,
+    8
+   ],
+   "terms": [
+    "appending",
+    "iteration",
+    "returned list"
+   ],
+   "keywords": [
+    [
+     "every iteration",
+     "outside the if",
+     "each step",
+     "append"
+    ],
+    [
+     "same length",
+     "one entry per",
+     "even when",
+     "not inside if"
+    ]
+   ],
+   "misconceptions": [
+    "I should indent result.append(longest) inside the if block so I only add a word when longest changes."
+   ],
+   "cloze": "____ longest on every ____ ensures the ____ has one entry per input word, even when longest does not change.",
+   "links": [
+    "p1",
+    "p2",
+    "p4"
+   ]
+  }
+ ],
+ "starter": "def longest_word_so_far(words):",
+ "tests": [
+  {
+   "name": "ordinary list of words",
+   "call": "print(longest_word_so_far([\"cat\", \"tiger\", \"ox\", \"giraffe\"]))",
+   "stdin": "",
+   "expect": "['cat', 'tiger', 'tiger', 'giraffe']"
+  },
+  {
+   "name": "empty list",
+   "call": "print(longest_word_so_far([]))",
+   "stdin": "",
+   "expect": "[]"
+  },
+  {
+   "name": "ties keep earlier word",
+   "call": "print(longest_word_so_far([\"hi\", \"yo\", \"hey\", \"bye\", \"four\"]))",
+   "stdin": "",
+   "expect": "['hi', 'hi', 'hey', 'hey', 'four']"
+  },
+  {
+   "name": "larger list with mixed lengths",
+   "call": "print(longest_word_so_far([\"a\", \"bb\", \"c\", \"ddd\", \"ee\", \"ffff\", \"gggg\", \"hhhhh\", \"ii\", \"jjjjjj\"]))",
+   "stdin": "",
+   "expect": "['a', 'bb', 'bb', 'ddd', 'ddd', 'ffff', 'ffff', 'hhhhh', 'hhhhh', 'jjjjjj']"
+  }
+ ],
+ "twin_of": "samples/05-running-max",
+ "order": 1
+}

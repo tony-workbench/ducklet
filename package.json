@@ -1,0 +1,21 @@
+{
+  "name": "ducklet-page-checks",
+  "private": true,
+  "description": "Checks for the page in src/ducklet/ui. The page itself has no build step and no packages.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "format": "prettier --write src/ducklet/ui tests/js docs/design package.json .oxlintrc.json .prettierrc.json",
+    "format:check": "prettier --check src/ducklet/ui tests/js docs/design package.json .oxlintrc.json .prettierrc.json",
+    "lint": "oxlint --deny-warnings src/ducklet/ui tests/js docs/design",
+    "syntax": "node tests/js/syntax.mjs",
+    "test": "node --test \"tests/js/*.test.js\"",
+    "check": "npm run format:check && npm run lint && npm run syntax && npm test"
+  },
+  "devDependencies": {
+    "oxlint": "1.99.0",
+    "prettier": "3.10.3"
+  }
+}

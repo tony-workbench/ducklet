@@ -1,0 +1,198 @@
+{
+ "lesson": "08-pairs-that-fit",
+ "title": "Pairs that fit",
+ "points": [
+  {
+   "id": "p1",
+   "name": "A loop inside a loop",
+   "statement": "The outer loop picks one position and the inner loop goes through the positions it can be paired with.",
+   "why": "One loop alone only ever looks at a single item, and a pair needs two.",
+   "section": "s2",
+   "lines": [
+    3,
+    4
+   ],
+   "terms": [
+    "positions",
+    "pair"
+   ],
+   "keywords": [
+    [
+     "inner",
+     "inside",
+     "nested",
+     "two loops"
+    ],
+    [
+     "outer",
+     "one position"
+    ],
+    [
+     "pair",
+     "paired"
+    ]
+   ],
+   "misconceptions": [
+    "One loop is enough if the list is sorted first."
+   ],
+   "cloze": "The outer loop picks one position and the inner loop goes through the ____ it can be paired with.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Start after the first",
+   "statement": "The inner loop starts one position after the outer one, so each pair is met once and no item is paired with itself.",
+   "why": "Starting at 0 would count each pair twice, and an item that is half of the target would pair with itself.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "once"
+   ],
+   "keywords": [
+    [
+     "after",
+     "i + 1",
+     "one position"
+    ],
+    [
+     "once",
+     "twice",
+     "itself"
+    ]
+   ],
+   "misconceptions": [
+    "The inner loop has to start at 0, or some pairs are missed."
+   ],
+   "cloze": "The inner loop starts one position after the outer one, so each pair is met ____ and no item is paired with itself.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return for the list [5] and the target 10?",
+    "call": "print(count_pairs([5], 10))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Count the ones that fit",
+   "statement": "When the two items add up to the target, the count goes up by one.",
+   "why": "The problem asks how many pairs there are, so the search must not stop at the first one found.",
+   "section": "s2",
+   "lines": [
+    5,
+    6
+   ],
+   "terms": [
+    "add up",
+    "target"
+   ],
+   "keywords": [
+    [
+     "add up",
+     "sum",
+     "together"
+    ],
+    [
+     "target"
+    ],
+    [
+     "count",
+     "one"
+    ]
+   ],
+   "misconceptions": [
+    "The function can return as soon as one pair is found."
+   ],
+   "cloze": "When the two items ____ to the ____, the count goes up by one.",
+   "links": [
+    "p1",
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return for [2, 2, 2] and the target 4?",
+    "call": "print(count_pairs([2, 2, 2], 4))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def count_pairs(nums, target):",
+ "tests": [
+  {
+   "name": "two pairs",
+   "call": "print(count_pairs([1, 4, 2, 3], 5))",
+   "stdin": "",
+   "expect": "2"
+  },
+  {
+   "name": "no list items",
+   "call": "print(count_pairs([], 3))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "half of the target",
+   "call": "print(count_pairs([5, 1, 8], 10))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "equal items",
+   "call": "print(count_pairs([2, 2, 2], 4))",
+   "stdin": "",
+   "expect": "3"
+  },
+  {
+   "name": "longer list",
+   "call": "print(count_pairs([7, -1, 3, 9, 5, 1, 4], 8))",
+   "stdin": "",
+   "expect": "3"
+  }
+ ],
+ "example": {
+  "problem": "Write matches(teams), which returns a list with every game when each team plays every other team once. matches([\"A\", \"B\", \"C\"]) is ['A-B', 'A-C', 'B-C'].",
+  "code": "def matches(teams):\n    games = []\n    for i in range(len(teams)):\n        for j in range(i + 1, len(teams)):\n            games.append(teams[i] + \"-\" + teams[j])\n    return games",
+  "steps": [
+   {
+    "label": "Start an empty list",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Pick the first of two",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Pick the second of two",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Store the combination",
+    "lines": [
+     5,
+     5
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     6,
+     6
+    ]
+   }
+  ],
+  "call": "print(matches([\"A\", \"B\", \"C\"]))",
+  "output": "['A-B', 'A-C', 'B-C']"
+ }
+}

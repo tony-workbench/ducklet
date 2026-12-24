@@ -1,0 +1,188 @@
+{
+ "lesson": "05-halve-or-triple",
+ "title": "Halve or triple",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Loop until one",
+   "statement": "The while loop runs until n is 1, because nobody can say beforehand how many steps that takes.",
+   "why": "A for loop needs a count at the start, and that count is exactly what the function has to find.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "while",
+    "steps"
+   ],
+   "keywords": [
+    [
+     "while",
+     "loop"
+    ],
+    [
+     "1",
+     "one"
+    ],
+    [
+     "how many",
+     "beforehand",
+     "count"
+    ]
+   ],
+   "misconceptions": [
+    "The loop should run n times."
+   ],
+   "cloze": "The ____ loop runs until n is 1, because nobody can say beforehand how many ____ that takes.",
+   "links": [],
+   "case": {
+    "ask": "What does your function return if n is 1?",
+    "call": "print(steps_to_one(1))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Choose by even or odd",
+   "statement": "The remainder after dividing by 2 tells whether n is even, and that decides which of the two changes is made.",
+   "why": "Making the wrong change, or both, gives another chain of numbers and so another count.",
+   "section": "s2",
+   "lines": [
+    4,
+    7
+   ],
+   "terms": [
+    "even"
+   ],
+   "keywords": [
+    [
+     "remainder",
+     "% 2",
+     "dividing by 2"
+    ],
+    [
+     "even",
+     "odd"
+    ]
+   ],
+   "misconceptions": [
+    "Both changes are made in every step, one after the other."
+   ],
+   "cloze": "The remainder after dividing by 2 tells whether n is ____, and that decides which of the two changes is made.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return if n is 3?",
+    "call": "print(steps_to_one(3))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Count every step",
+   "statement": "One is added to steps each time round, whichever change was made.",
+   "why": "If only one branch did the counting, the other kind of step would be missing from the answer.",
+   "section": "s2",
+   "lines": [
+    8,
+    8
+   ],
+   "terms": [
+    "steps"
+   ],
+   "keywords": [
+    [
+     "added",
+     "add",
+     "count",
+     "counting"
+    ],
+    [
+     "each time",
+     "every",
+     "whichever"
+    ]
+   ],
+   "misconceptions": [
+    "Only the halving steps have to be counted."
+   ],
+   "cloze": "One is added to ____ each time round, whichever change was made.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "starter": "def steps_to_one(n):",
+ "tests": [
+  {
+   "name": "a few steps",
+   "call": "print(steps_to_one(6))",
+   "stdin": "",
+   "expect": "8"
+  },
+  {
+   "name": "already one",
+   "call": "print(steps_to_one(1))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "only halving",
+   "call": "print(steps_to_one(16))",
+   "stdin": "",
+   "expect": "4"
+  },
+  {
+   "name": "a long chain",
+   "call": "print(steps_to_one(27))",
+   "stdin": "",
+   "expect": "111"
+  }
+ ],
+ "example": {
+  "problem": "Write days_to_empty(water), which returns how many days a tank lasts. On each day 5 litres are used when more than 20 are left, and 2 litres otherwise. It is empty when 0 or less is left. days_to_empty(24) is 11.",
+  "code": "def days_to_empty(water):\n    days = 0\n    while water > 0:\n        if water > 20:\n            water -= 5\n        else:\n            water -= 2\n        days += 1\n    return days",
+  "steps": [
+   {
+    "label": "Start the count",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Repeat until finished",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Choose the change",
+    "lines": [
+     4,
+     7
+    ]
+   },
+   {
+    "label": "Count the round",
+    "lines": [
+     8,
+     8
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     9,
+     9
+    ]
+   }
+  ],
+  "call": "print(days_to_empty(24))",
+  "output": "11"
+ }
+}

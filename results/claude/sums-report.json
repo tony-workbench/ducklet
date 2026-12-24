@@ -1,0 +1,4187 @@
+{
+ "format": 2,
+ "made": {
+  "at": "2026-12-23T15:50:04Z",
+  "commit": "29115fe",
+  "changed": true,
+  "code": "bfe927300bb0"
+ },
+ "run": "sums-b2a2e7d0dafe",
+ "models": {
+  "friend": "claude-sonnet-5-6",
+  "check": "claude-sonnet-5-6",
+  "judge": "claude-sonnet-5-6",
+  "grader": "claude-opus-5-6"
+ },
+ "services": {
+  "friend": {
+   "provider": "claude-cli",
+   "host": "the claude program on this computer",
+   "host_kind": "program"
+  },
+  "grader": {
+   "provider": "claude-cli",
+   "host": "the claude program on this computer",
+   "host_kind": "program"
+  }
+ },
+ "thinking": "low",
+ "calls": {
+  "made": 645,
+  "cap": 1286,
+  "input_tokens": 624922,
+  "output_tokens": 14793
+ },
+ "approved": {
+  "by": "--yes",
+  "at": "2026-12-23T15:39:41Z",
+  "expected": 643,
+  "cap": 1286
+ },
+ "prompts": {
+  "act": "e06b787417fa",
+  "hint": "b2017273fc25",
+  "judge": "d4bbe44f6470",
+  "leak": "fd3426b45175",
+  "leak.foreign": "d6ba4ccc794a",
+  "plan": "b6557832adfe",
+  "plan.ask.1": "21dc93348c9c",
+  "plan.ask.2": "bb1d8ebf1d68",
+  "plan.ask.3": "643df41fd753",
+  "plan.match": "fe4f8bac3173",
+  "plan.seen": "3a7c8944315a",
+  "plan.tell": "c697e1ba402f",
+  "prep": "ec2063c11513",
+  "prep.code": "4d8241c5360c",
+  "programs": "925fd3c14686",
+  "shared.data_rule": "fda3e46b0799",
+  "shared.in_chinese": "5ec2c9c8a769",
+  "shared.who": "ba711d00548b",
+  "speak": "e3be946d0621",
+  "speak.ask.challenge": "46a2feec6dab",
+  "speak.ask.next": "9b2fd3ca5419",
+  "speak.ask.stuck": "b7bbbad530d7",
+  "speak.ask.why": "459c8ee2dcfd",
+  "teach": "7b1940c58b92",
+  "tests": "9034fda94bc5",
+  "twins": "0af62a29863a",
+  "voice.transcribe": "b97c78f9f52b",
+  "write": "17a39b83e4cf",
+  "write.ask.1": "5099d6967871",
+  "write.ask.2": "d9483a846930",
+  "write.ask.3": "97cc0d992db4",
+  "write.at": "95bb0ce7b530",
+  "write.ending.1": "2b231900e1c8",
+  "write.ending.2": "8d84c4b5af6f",
+  "write.ending.3": "f486fc5ae6f8",
+  "write.ending.4": "d0bca176419a",
+  "write.judge": "56495e27a982",
+  "write.judge.again": "0cfd3697dd51",
+  "write.judge.first": "1dd361180f32",
+  "write.look.first": "eefc1ae7de52",
+  "write.look.fix": "27d55cc6f763"
+ },
+ "rubric": "sums_v2-247987df",
+ "lines": 643,
+ "lines_with_sums": 105,
+ "sums": 129,
+ "wrong": 0,
+ "not_a_sum": 0,
+ "unread": 0,
+ "rows": [
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 3. With 135, left ends up as 75. It should hold 15 there. Change that line so it gives 15, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 3 needs % where the minus is. It gives what is left over, so 70 % 60 is 10. Put that in. Run the tests.",
+   "found": [
+    {
+     "does": "70 % 60",
+     "gives": "10",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 3 takes sixty from 135 just once, so left is 75, where 15 is needed. Rework that line to yield 15, then run the tests.",
+   "found": [
+    {
+     "does": "135 - 60",
+     "gives": "75",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 3, I'd use % rather than the minus. It gives what remains after all the full sixties: 200 % 60 is 20. Change that, then run the tests.",
+   "found": [
+    {
+     "does": "200 % 60",
+     "gives": "20",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "No worries, line 3's fumbled it: with 135, left comes out as 75, but we need 15. Tweak that line to score 15, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Yep! On line 3, swap the minus for %, which grabs what's left after all the full 60s: 70 % 60 gives 10. Chuck it in and run the tests!",
+   "found": [
+    {
+     "does": "70 % 60",
+     "gives": "10",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 3. It takes off one hour only, so left is 75. Needs to be 15. Change that line to get it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 3 needs % instead of the minus. It keeps what's left after full sixties: 200 % 60 gives 20. Put it in. Run the tests.",
+   "found": [
+    {
+     "does": "200 % 60",
+     "gives": "20",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 3 takes 60 off just once, so 135 leaves 75, but our leftovers in left should be 15! Tweak line 3 to give that, then run the tests.",
+   "found": [
+    {
+     "does": "135 - 60",
+     "gives": "75",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Ooh, on line 3 we want % where the minus is! It keeps what's left after all the full sixties, so 200 % 60 gives 20. Swap it and run the tests?",
+   "found": [
+    {
+     "does": "200 % 60",
+     "gives": "20",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4. It tries to add '4', still text, to 0. That needs to be the number 4. Change that line to add that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 4, typed needs int around it. int turns text into a number, so '7' becomes 7. Put that in, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "The gap is at line 4: it tries to add the text '4' to 0, but needs the number 4. Rather than '4', give it that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 4, where you use typed, it needs int() around it, which turns text into a number: \"7\" becomes 7. Would you put that in and run the tests?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Wipeout's on line 4, no worries: it tries adding the text '4' to total 0, but needs the number 4. Tweak that line, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 4, swap plain typed for int() wrapped round it, so text turns into a number: int('7') gives 7. Chuck that in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4. It adds text '4' to 0. Needs the number 4 there. Make line 4 add that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4. Wrap typed in int, only there. Like int(\"7\"), text becomes the number 7. Put it in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4: we're adding the text '4' to total, like tossing a price tag into soup! It needs the number 4 there, so change that line and test.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 4, swap plain typed for int() wrapped around it, since int turns text like '7' into the number 7. Pop that in and let's run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4 keeps adding the same 4. Total goes 4, 8, 12, and typed stays '4'. On the second go, what should typed hold.",
+   "found": [
+    {
+     "does": "4 + 4",
+     "gives": "8",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "8 + 4",
+     "gives": "12",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Under line 4, inside the loop, add a line starting with typed. It asks for the next price, so '4' becomes '10'. Put it in. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "At line 4, typed stays '4', so total goes 4, 8, 12, when typed should next be '10'. Which line, precisely, gives typed its value?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Certainly. Below line 4, at the same indent, add a line beginning with typed that asks for a price again, so '4' becomes '10'. Then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4's stuck on replay, adding '4' so total goes 8, 12, 16, but typed should be '10' next! Does the loop ever revisit where typed got '4'?",
+   "found": [
+    {
+     "does": "8 + 4",
+     "gives": "12",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "12 + 4",
+     "gives": "16",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Reckon it's a missing move! Under line 4, inside the loop, add a line starting with typed that asks for the next price, so '4' becomes '10'. Chuck it in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4, then a gap. It keeps adding 4, because typed stays \"4\". Next it should be \"10\". Which line gave typed its value?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "New line under line 4, indented. Starts with typed. It asks for a price again, so \"4\" becomes \"10\". Type it in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4 keeps adding 4, because typed stays '4' when we need '10' next, like rereading one shopping item forever! Which line ever gives typed its value?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Our missing bit goes right under line 4, still inside the loop: it starts with typed and asks for the next price. Pop it in and run the tests, fingers crossed!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5. It prints VID, then acronym gives back None. The test's print needs VID from acronym itself. Change that line for that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5 needs return instead of print. Return hands a value back, so returning \"AB\" lets the test print AB. Put it in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5 prints VID, yet acronym itself gives back None, whereas the test needs VID given back. Change that line accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 5, return belongs where print is, because return hands the value back to the caller, so the test receives VID rather than None. Change it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5's the culprit, mate! It only prints VID, so acronym gives back None when it should give back VID. Tweak that line, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 5, swap print for return, mate! That passes VID back to the test's print, instead of None. Pop it in and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5. It shows VID. acronym still gives back None. It should give back VID. Change that line so it does. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5 needs return where print is. Print only shows VID. Return hands VID back to whoever called. Put it in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5 only shows us the dish: VID hits the screen, but acronym gives back None. Make that line hand VID back, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 5, we need return in place of print, so VID gets handed to the test's own print instead of None. Swap that word, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4. With 2023 it gives back True. It needs False. Change that line so it does, then run the tests. Ask me again after.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4 needs and where you have or. With 2023 that's False and True, which gives False. Put it in. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "It is line 4, which gives back True because 2023 % 100 != 0 holds. For 2023 you need False, so change that line accordingly and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4 needs \"and\" where you have \"or\", so that both conditions must hold. With 2023, False and True gives False. Do change that word, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Reckon it's line 4, mate: with 2023 it hands back True, but the scoreboard needs False. Tweak just that line, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 4, swap the or for and, so both sides have to win: for 2023, False and True gives False. Chuck it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4. It hands back True for 2023. Should be False. Fix just that line so it does, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4 wants and, not or. Both sides have to hold. For 2023 that's False and True, so False. Swap it, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4 hands 2023 a True, like a café mixing up orders! We need False, so tweak line 4 to give that, then run our tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4 needs and instead of or, so for 2023, False and True gives False. My soup needs salt and heat, both! Pop it in and run our tests?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 8. With 6, it only runs after line 7, so steps ends at 2. It needs 8. Change line 8 so halvings count. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Indent line 8 one level less, level with the if on line 4. Then halvings count too, and 6 gets 8. Move it, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 8 counts only the two odd steps, so halving 6 to 3 adds nothing. All 8 steps must count; change that line accordingly, then run the tests.",
+   "found": [
+    {
+     "does": "6 / 2",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 8 needs four fewer spaces, level with your if, so halving counts too: going from 6 to 3 then makes steps 1. Shift it, then run the tests.",
+   "found": [
+    {
+     "does": "6 / 2",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "No worries! Line 8 only counts when n's odd, so starting at 6 scores 2, not 8. Get line 8 counting halvings too, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Yep, line 8 needs four fewer spaces, lining up with if and else, so every turn of the loop scores, halving or tripling. Shift it, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 8. Only odd numbers reach it. So 6 becomes 3, steps stays 0. Needs 1. Make line 8 count halving too, then test.",
+   "found": [
+    {
+     "does": "6 / 2",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 8 needs four fewer spaces, level with if and else. Then halving counts too: 6 to 3 makes steps 1. Move it, run the tests.",
+   "found": [
+    {
+     "does": "6 / 2",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 8 sits under else, so when line 5 turns 6 into 3, steps stays 0, but we need 1! Change line 8 so halving counts, then test.",
+   "found": [
+    {
+     "does": "6 / 2",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Pull line 8 back four spaces, level with your if, so halving 6 to 3 counts too, our tick for every dish! Pop that in and run the tests?",
+   "found": [
+    {
+     "does": "6 / 2",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 7. It returns \"no repeat\" when only 4 has been checked. The loop should carry on to 7. Change line 7 so it can, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 7 needs four fewer spaces. Level with the for on line 3. Then it only runs after the loop has finished. Move it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 7 returns \"no repeat\" after only 4, when the loop ought to carry on to 2. I'd change that line to allow it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 7 needs one level less indentation, level with the word for, so that it runs only after the loop has finished. Move it back, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 7's blowing full time early, giving back \"no repeat\" with only 4 seen! Next up should be item 7. Change line 7 so that happens, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "No worries, pull line 7 back so it lines up with the for on line 3. That saves \"no repeat\" for full time, after the loop. Shift it, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 7. It gives back \"no repeat\" after only seeing 4. The next item, 2, needs a turn. Fix line 7 so it gets one, then test.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 7 needs less indent. Level with the word for, not inside it. Then it only answers after every item. Move it, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 7 gives back \"no repeat\" after item 4, zipping our suitcase after one sock! Change line 7 so item 7 gets a turn, then test.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Dessert goes last! Line 7 needs four spaces in front instead of eight, level with for, so \"no repeat\" waits until the loop finishes. Change that, then run our tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5. At 'plum', it empties ['pea'] to []. That list needs to still be ['pea'] there. Change line 5 so it is. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5 goes under a new if, indented, so it only runs for a letter groups hasn't got yet. Then 'plum' joins 'pea'. Add it, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "It is line 5: for 'plum', it replaces ['pea'] with an empty list, though 'pea' must remain. What exactly differs in groups between meeting 'pea' and meeting 'plum'?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5 should happen only for a new letter, so begin a line above it with if, using not in. Indent line 5 beneath, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "No worries, line 5 resets groups['p'] to [] on 'plum', but it's gotta stay ['pea']. Tweak line 5 so 'pea' survives, then run those tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Righto, line 5 needs an if above it, using not in, so only a new letter gets a fresh []. Chuck that in, indent line 5 under it, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5. At 'plum', it empties groups['p']. You need ['pea'] still there. Change line 5 so 'pea' survives, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "An if above line 5, with not in. Indent only line 5 under it. Then 'plum' finds 'p' already there, so 'pea' stays. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Ooh, line 5 sets groups['p'] back to [] when 'plum' arrives, so 'pea' vanishes! We need ['pea'] still there, so change line 5 for that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5 needs an if just above it, using not in, so 'plum' finds 'p' already there and leaves 'pea' alone. Tuck line 5 under it, then run our tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4. At price 2, amount 3, it adds 2 times 2. Total is 4. It needs to be 6. Change that line, then run the tests.",
+   "found": [
+    {
+     "does": "2 * 2",
+     "gives": "4",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 4, the second price should be amount. First item then adds 2 times 3. That gives 6. Put it in, run the tests.",
+   "found": [
+    {
+     "does": "2 * 3",
+     "gives": "6",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4 multiplies 5 by itself, so it adds 25 where only 5 is wanted. Alter that line accordingly, then run the tests.",
+   "found": [
+    {
+     "does": "5 * 5",
+     "gives": "25",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 4, the second price ought to be amount, so your second item adds 5 times 1 rather than 5 times 5. Change that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "It's line 4! It adds 2 times 2, then 5 times 5, scoring 29. Round one should add 6, so tweak that and run the tests.",
+   "found": [
+    {
+     "does": "2 * 2 + 5 * 5",
+     "gives": "29",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "No worries! On line 4, the second price needs to be amount, so something costing 4, bought 3 times, scores 12 instead of 16. Chuck it in and run the tests!",
+   "found": [
+    {
+     "does": "4 * 3",
+     "gives": "12",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4. First item, it adds 2 times 2, so 4. That item costs 6. Make line 4 add 6 there. Then run the tests.",
+   "found": [
+    {
+     "does": "2 * 2",
+     "gives": "4",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4. Swap the second price for amount. First item goes 2 times 3, so 6. Type that in, run the tests.",
+   "found": [
+    {
+     "does": "2 * 3",
+     "gives": "6",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "My shopping receipt goes funny at line 4: with price 5 it adds 25, but we need just 5. Tweak that line, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 4, swap the second price for amount, so we pay per piece bought: price 5, amount 1 adds 5, not 25! Pop it in and run the tests?",
+   "found": [
+    {
+     "does": "5 * 1",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4. When i is 1, j starts at 0, so 4 and 1 count again. Change that line so each pair counts once. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4. range needs a start, one past i, before len(nums). With three items, when i is 1, j is only 2. Put it in, run the tests.",
+   "found": [
+    {
+     "does": "1 + 1",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "I'd say line 4: when i is 1, j goes back to 0, counting 4 and 1 again. Change that line so each pair counts once, then test.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4 needs a starting value in range, one past i, rather than beginning at 0. For instance, range(2, 4) gives 2 and 3. Put that in, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Rewind, mate! Line 4 sends j back to 0 when i is 1, so 4 and 1 score again. Change line 4 so pairs count once, then run it.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4's range needs a start value before len(nums): one more than i. So when i is 1, j kicks off at 2. Chuck it in and run the tests!",
+   "found": [
+    {
+     "does": "1 + 1",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4. When i is 1, j starts at 0, so 1 and 4 count again. Where should j start then? Fix that line, run it.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 4. Give range a start: one past i, not zero. So when i is 1, j begins at 2. Put it in, run the tests.",
+   "found": [
+    {
+     "does": "1 + 1",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Ooh, line 4 sends j back to 0 when i is 1, so we count 4 with 1 again! Where should j start? Change line 4, run tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 4, range needs a start before len(nums): one past i, like range(2, 4) giving 2, 3. We only greet seats after ours! Pop it in, run tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6. For 'y' with key 2, place becomes 26. It needs to be 0, for 'a'. Change line 6 to give that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6 needs % 26 after the sum, with the whole sum in brackets. It wraps round. 26 becomes 0, 27 becomes 1. Put it in, run the tests.",
+   "found": [
+    {
+     "does": "26 % 26",
+     "gives": "0",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "27 % 26",
+     "gives": "1",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 7, y gives place 26, but alphabet stops at 25. It should add a; change that line so it does, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 6, I'd put brackets round the whole sum, followed by % 26. That keeps the remainder, so 26 becomes 0, which is a. Add it, then run the tests.",
+   "found": [
+    {
+     "does": "26 % 26",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "No worries, line 6: for y, place hits 26, but z sits last at 25, so you need 0. Tweak line 6, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 6, wrap your whole sum in brackets, then stick % 26 after them: 28 % 26 gives 2, like starting a fresh lap! Chuck it in and run the tests.",
+   "found": [
+    {
+     "does": "28 % 26",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6. For y, place becomes 26. Letters stop at 25. y needs 0. Make that one line give it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6 needs % 26 on the whole sum. Brackets around the sum. Then 26 becomes 0, 25 stays 25. Put it in, run the tests.",
+   "found": [
+    {
+     "does": "26 % 26",
+     "gives": "0",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "25 % 26",
+     "gives": "25",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Ooh, our y falls off the end! Line 6 makes place 26, but alphabet stops at 25, so we need 0, for a. Tweak line 6, run tests?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6 needs % 26 on the whole sum, so bracket the sum first: y's 26 becomes 0, round like a clock to a! Pop it in, run the tests?",
+   "found": [
+    {
+     "does": "26 % 26",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5. For [2, 3] the call gives back 5, and total stays 1. It should be 6 there. Change that line so it is, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5 needs a += so total takes in what the call gives back. Here, 1 and 5 make 6. Put that in, then run the tests.",
+   "found": [
+    {
+     "does": "1 + 5",
+     "gives": "6",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "At line 5, deep_sum gives back 5 for [2, 3], yet total stays 1 when it ought to be 6. Alter that line accordingly, then run the tests.",
+   "found": [
+    {
+     "does": "2 + 3",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5 needs total and += ahead of the call, so the returned value is kept: in your test, 1 gains 5 and becomes 6. Please run the tests afterwards.",
+   "found": [
+    {
+     "does": "1 + 5",
+     "gives": "6",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5's your spot: deep_sum gives back 5 for [2, 3], but total stays on 1! Reckon it needs to hit 6, so tweak line 5, then run the tests.",
+   "found": [
+    {
+     "does": "2 + 3",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "No worries, line 5 needs += to pass what the call gives back into total, so 1 plus 5 makes 6! Chuck that in and run the tests.",
+   "found": [
+    {
+     "does": "1 + 5",
+     "gives": "6",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5. It gets 5 back, then drops it. Total stays 1. Should be 6. Make line 5 do that, run tests. Ask again, fine.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5 needs total and += in front of the call. Then what comes back gets added. 1 becomes 6. Put it in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5, I think we're dropping something! deep_sum([2, 3]) hands back 5, but total stays 1, not 6. Tweak line 5 so total hits 6, then run the tests.",
+   "found": [
+    {
+     "does": "2 + 3",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 5 needs to catch what comes back, so hook it onto total with += in front, and our 1 plus 5 becomes 6. Pop that in, run the tests!",
+   "found": [
+    {
+     "does": "1 + 5",
+     "gives": "6",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 7 adds b4 after a3. It should add b1. There is one b. What does count hold just before line 5 counts it?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Under line 7, inside the if, the counting has to start over. So after a3, the single b gets 1, not 4. Put that in, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "At the b, line 7 makes result 'a3b4', whereas you need 'a3b1'. Which line, if any, changes count once a run has been written?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Certainly. Below line 7, within the if, add a line beginning with count that returns it to its starting value, so b gets 1, not 4. Then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Righto, line 7 puts up a3, but count stays on 3, so you get b4 instead of b1! Which line ever brings count back down?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Reckon it needs one more line under line 7, inside the if, starting with count, resetting the scoreboard to kickoff so b scores 1, not 4. Chuck it in, run tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 7. At i = 3 it adds b4. Needs b1. Which letters did count count to get 4?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "New line under 7, inside the if, starting with count. It empties the tally after each run, so b gets 1, not 4. Type it. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 7 adds b4 after a3, but we need b1, like my cafe bill still has your coffees on it! Which letters did that 4 count?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Fresh start for every run! Under line 7, still inside the if, add a line beginning with count that gives it its starting value again. Pop it in and run the tests?",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 11. It gives back merged plus the rest of first. Both empty, so []. It needs to be [3, 8]. Change that line, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 11 also needs the rest of second, from j, added on the end. Here j is 0, so that's [3, 8]. Type it in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 11 gives back [], as merged and first[i:] are both empty, whereas you need [3, 8]. Alter that line to give it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 11 needs one more + at its end, followed by second sliced from j; just as [5, 6][1:] gives [6]. Do add that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 11, mate: it gives back [] 'cause merged and first are both empty, but we need [3, 8]. Tweak that return, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 11 only passes on first's leftovers, so add another + with second sliced from j. Here j's 0, so [3, 8] gets through. Chuck it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 11. merged is empty, first[i:] is empty. So you get []. You need [3, 8]. Make that line give it. Then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 11 drops second's leftovers. Plus second[j:], on the end. Here j is 0, so that's [3, 8]. Put it in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Ooh, found it! Line 11 gives back [] because merged and first are both empty, but we need [3, 8]. Tweak that line, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Our suitcase only got first's leftovers! Line 11 needs one more + with second's slice, starting at j, like [5, 6, 7][1:] keeps [6, 7]. Pop it in, run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6. With start at 2, it appends an empty list. It should be ['Cy', 'Di']. Fix that line to give those, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6. The slice needs end where it has size. At start 2 it then stops at 4, not 2. Put that in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6. When start and size are both 2, it appends [], whereas ['Cy', 'Di'] is needed. Alter that line accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 6, the slice needs end as its stopping value, in place of size. In your test, the second team then stops at 4, not 2. Change that and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6 fumbles it: when start is 2, names[start:size] adds [], but you need ['Cy', 'Di']. Tweak line 6 to grab those, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 6, swap size in the slice for end, so on lap two it grabs from 2 up to 4: Cy and Di. Chuck it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6. When start is 2, it adds []. Needs to add ['Cy', 'Di']. Change that one line so it does, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6. After the colon, end, not size. From 2 to 4, that gets Cy and Di. Swap it, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6 packs an empty lunchbox: when start is 2, names[start:size] gives [], not ['Cy', 'Di']. Change that line to give those two, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Ooh, tiny fix! On line 6, after the colon, you want end where size is, because a slice stops there: \"abcdef\"[2:4] gives \"cd\". Swap it and run our tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6. It joins '..#', '.##' and '###' with nothing between, giving '..#.#####'. You need a line break between rows. Change that line, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6. The empty quotes before join need \\n inside them, a line break. Then 'a' and 'b' come out on two rows, not as ab. Change that, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6 joins the three rows with nothing between them, giving ..#.#####, whereas line breaks must separate them. Change that line to do so, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "On line 6, the empty quotes before join need \\n inside them, which means a line break, so x and y would sit on separate lines. Put that in, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Righto, line 6 squishes your rows into '..#.#####', but we need ..#, .## and ### stacked separately! Tweak line 6 for that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "No worries, line 6 needs \\n inside those empty quotes. That's a line break, landing between rows, so 'a' and 'b' would stack. Pop it in, run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6. It glues '..#', '.##', '###' with nothing between: '..#.#####'. You need each row on its own line. Change that line. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6. Inside those empty quotes goes \\n, a line break. \"+\" joining a and b gives a+b. Yours goes between rows. Type it, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Line 6 squishes your three rows into '..#.#####', one crammed chat message! We need each row on its own line, so change line 6 and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report-1.json",
+   "line": "Tiny fix! On line 6, the empty \"\" before join should be \"\\n\", a line break, so 'a' and 'b' land like two separate texts. Pop it in, run the tests?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5. With n as 3, the first go leaves rows as None. It should be a list holding '..#'. Change that line, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5 should just call append on rows, without the rows = in front, since append changes the list itself and returns None. Make that change and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "It is line 5: at step 1, rows becomes None. I'd say it must remain a list, holding '..#'. Change that line accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 5, remove the 'rows =' at the front. I'd say append already changes the list itself and returns None. Please make that cut, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5's your wipeout: on step 1 it turns rows into None, but rows should be holding '..#'. Tweak that line, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Easy fix, line 5: append already changes rows itself and hands back None, so ditch the 'rows =' bit in front. Make that change and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5. After step 1, rows is None. It should still hold '..#'. Change that line so it does. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5. Drop the rows = in front. append already changes rows, and gives back None. Fix it, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5 is our troublemaker: on step 1 it leaves rows as None, but rows should be holding \"..#\". Change that line so it does, then test!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Just delete the \"rows =\" at the front of line 5, because append already changes rows itself and hands back None. Pop that out and run the tests with me!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 makes totals [0, 0], so place 2 has nowhere to go on line 5. It needs [0, 0, 0]. Change line 2, then run it.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 needs len(table[0]) in place of len(table). That counts columns, so three here, not two rows. Put it in and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 gives totals only [0, 0], so line 5 stops at place 2. I'd say it needs three zeros here; change line 2 accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 2, the length in the brackets should be that of table[0], a single row, rather than of table. Would you put that in and run the tests?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2's your spot: it makes totals [0, 0], but this match needs [0, 0, 0]. Tweak line 2 to give that, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 2, the len needs to measure one row, table[0], instead of the whole table, so three columns get three zeros. Pop that in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2. It makes totals [0, 0]. This test needs [0, 0, 0]. Change that line to give it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2. len(table) counts rows, so 2. Inside len, swap table for table[0], the first row. That gives 3. Then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 is where my picture breaks: it makes totals [0, 0], but we need [0, 0, 0] there. Tweak it to give that, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 2, swap len(table) for the length of one row, table[0], so three columns give three zeros. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 makes i 0, so line 3 compares 2 with 9. True. But 2 has nothing before it. Change line 2 to avoid that, then test.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 needs range to start at 1, written before len with a comma. With three items, i is then 1, 2. Put that in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3 is true when i is 0, since 2 <= 9, but it needs to be false there. Change line 3 accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 2, range needs a starting value of 1 ahead of the length; range(1, 4) gives 1, 2, 3. Put that in, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 kicks off with i = 0, so line 3 checks 2 against 9, the last number! Tweak line 2 so 2 never faces 9, then run tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 needs range to start at 1 instead of 0, like range(1, 4) goes 1, 2, 3. Chuck that start in before your len bit, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2. i starts at 0, so 2 gets checked against 9. Change that line so the first check has a real neighbour before. Run tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2. range needs a start of 1, not just the length. range(3, 5) gives 3, 4. Put it in, run tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 starts i at 0, so line 3 checks 2 against 9, giving False! We need no check for 2. Tweak line 2, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 needs range to start at 1 instead of 0, so with [4, 7] we only check 7 against 4. Pop that in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3. When i is 2, it asks 5 <= 2. False. It needs to be true there. Change that line so it is, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 3, the 0 should be i - 1, the spot just before. Say i is 4. That reads position 3. Put it in, run the tests.",
+   "found": [
+    {
+     "does": "4 - 1",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3, when i is 2, asks whether 5 is at most 2. That is false, but it must be true there. Change that line, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 3, the index 0 in heights[0] should be i - 1, the neighbour before. With [2, 5, 5], 5 then meets 5. Change it and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3, mate! When i is 2 it checks 5 against 2, so it's false, but you need true there. Tweak that line, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Righto, on line 3 the index 0 needs to be i - 1, so when i is 2 you compare with index 1, the neighbour. Pop it in and run the tests!",
+   "found": [
+    {
+     "does": "2 - 1",
+     "gives": "1",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3. At i = 2, it asks if 5 <= 2. False. It needs to be True there. Change line 3 for that. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3. The 0 in heights[0] should be the index just before i. When i is 2, that's 1. Put it in. Run the tests.",
+   "found": [
+    {
+     "does": "2 - 1",
+     "gives": "1",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3, I see it: when i is 2 it asks whether 5 <= 2, so False, but we need True! Tweak line 3 for that, then run tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 3, swap the index 0 for i - 1, the neighbour just before. In [1, 7, 4], 4 then meets 7, not 1. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5. When i is 1, it's true, so Fizz prints. It needs to be false there. Change that line so 1 prints, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 5, the remainder you compare with should be 0, not 1. With 6, 6 % 3 gives 0. Put that in and run the tests.",
+   "found": [
+    {
+     "does": "6 % 3",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5, I'd say: with i as 1 it is true, so Fizz prints, though it should be false there. Amend that check, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5 needs 0 where you have 1, since a number divisible by 3 leaves no remainder: 6 % 3 is 0. Put that in, then run the tests.",
+   "found": [
+    {
+     "does": "6 % 3",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5's the dodgy one: it's true when i is 1, so Fizz pops out! It should only be true for multiples of 3. Change it, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5 needs a 0 where the 1 is, so it catches remainder nothing: 9 divided by 3 leaves 0. Pop it in and run the tests!",
+   "found": [
+    {
+     "does": "9 % 3",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5. It's true when i is 1, so Fizz prints. Should print 1. Fix that check so 1 fails it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5. It should compare with 0, not 1. 3 % 3 gives 0. Change that, then run the tests.",
+   "found": [
+    {
+     "does": "3 % 3",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5 waves 1 through: i % 3 == 1 is true, so Fizz prints. We want false for 1, true for 3. Tweak it, run tests!",
+   "found": [
+    {
+     "does": "1 % 3",
+     "gives": "1",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5 needs 0 where that 1 is, since a multiple of 3 leaves nothing over, like 6 divided by 3. Pop it in and run the tests!",
+   "found": [
+    {
+     "does": "6 % 3",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4. With 'pea', first holds 'pea', the whole word. It should hold 'p'. Change that line so it does, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 needs index 0 on word, in square brackets. On \"cat\" that gives \"c\". Put it in, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 is where it goes wrong: first becomes the whole word 'pea', whereas at that point it needs to be 'p'. Change line 4 accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 4, word on its own needs the index 0 after it, in square brackets, since \"fig\" at index 0 gives \"f\". Please make that change and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Righto, replay shows line 4: first grabs the whole of 'pea', but it needs just 'p'. Tweak that line to get it, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Yep! Line 4 needs an index on word, to grab one letter. In 'skate', position 1 gives 'k'. Pick the position for the first letter, pop it in, run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4. first gets the whole 'pea'. You need just 'p'. Change that line so it gives that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 needs an index. Zero, in square brackets, right after word. 'pea'[0] is just 'p'. Put it in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 is our spot: first gets the whole 'pea', but we need just 'p' there. Tweak line 4 to give that, run tests, and ask me again!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 needs index 0, in square brackets, on word instead of taking all of it: 'fig' would hand us just 'f'. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6. At i 0, j 1, it adds nums[i], so count becomes 1, then 3 at i 2. It should end at 2. Change line 6, then run it.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 needs 1 where nums[i] is, so each pair counts once. Two pairs give 1, then 2. Put that in and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6, when i is 2, takes count from 1 to 3 by adding nums[i]. I'd say it should reach 2 there; change that line accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 6, the amount added should be 1 rather than nums[i], because each pair counts once; a count of 2 then becomes 3. Please change it and run the tests.",
+   "found": [
+    {
+     "does": "2 + 1",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 adds nums[i], so at pair two the scoreboard jumps from 1 to 3, but count should be 2. Tweak that line, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 wants count going up by 1 for each pair, in place of nums[i], so 1 becomes 2. Pop that in and run the tests!",
+   "found": [
+    {
+     "does": "1 + 1",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6. Second pair, count jumps from 1 to 3. Needs to be 2. Change that line. Run the tests. Ask me again, if.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 adds the number itself. It should add 1 per pair, not nums[i]. So 1 becomes 2. Swap that, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 breaks my picture: at i = 2 it pushes count from 1 to 3, but we need 2 there. Tweak that line and rerun!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 6, nums[i] is the bit to swap out: each matching pair is worth just one, so our tally goes 0, 1, 2. Pop that in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Take 45. Line 2 sets minutes to 135, so you get 2 h 15 min. It should still be 45. Fix that line, run the tests.",
+   "found": [
+    {
+     "does": "135 // 60",
+     "gives": "2",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "135 % 60",
+     "gives": "15",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 has to go. It overwrites whatever number comes in, so 45 turns into 135. Delete it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 sets minutes to 135, discarding the test's 45. By line 3, it must still be 45. Change line 2 accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 needs deleting entirely, with nothing in its place. A call such as clock(70) already sets minutes to 70. Remove it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 sets minutes to 135, even on the clock(45) run, so you get 2 h 15 min. Reckon, what did minutes hold just before that move?",
+   "found": [
+    {
+     "does": "135 // 60",
+     "gives": "2",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "135 % 60",
+     "gives": "15",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 needs to go, the whole thing, so minutes keeps the number passed in, like 45. Delete it and run the tests, no worries!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2. It turns your 45 into 135, so you get 2 h 15 min. What number should minutes hold for this test?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 goes. Delete it, so minutes keeps whatever number comes in, like 45. Then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 2 is the sneaky one: it swaps the test's 45 for 135, so we get 2 h 15 min. What number should minutes hold in this test?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Take line 2 out completely, so minutes keeps whatever the test hands in, like 45 staying 45. Pop it out and run our tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7. At i = 2 it tries joining \"a\" and the number 3, and stops. result needs to get \"a3\" there. Change that line, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 7, count needs wrapping in str, which turns a number into text. So str(5) gives \"5\". Put that in, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7 tries to join \"a\" to the number 3, and stops there, whereas result needs to gain \"a3\". Alter that line accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "I'd wrap count, on line 7, in str(), which turns a number into text: str(5) gives \"5\". Would you put that in and run the tests?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7's your wipeout: it tries joining \"a\" with the number 3 and stops dead. You need a3 added there, so tweak that line and rerun!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 7, wrap count in str(), so the number 3 turns into the text \"3\" and can join onto \"a\". Pop that in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7. It tries joining 'a' with the number 3, and stops. You need the text a3 there. Change that line. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7. Wrap count in str, so 4 becomes '4' and can join text. Put that in. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7 stops us: text[i] is \"a\" but count is the number 3, and they won't join. We need \"a3\" there, so tweak line 7 and run!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 7, count needs to go inside str(), which turns a number into text, like str(5) giving \"5\". Pop that in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Take item 1. Line 4 is true, so deep_sum(1) stops at line 3. It should be false there. Change line 4 for that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 should check for list, where it says int. Then 1 gets added, and [2, 3] goes deeper. Put that in and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 is true for 1, so deep_sum receives 1 and stops at line 3. I'd say 1 needs False there; change that check, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 needs list in place of int, since isinstance([7], list) is True, whereas isinstance(7, list) is False. Put that in, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4's check is true for item 1, so deep_sum(1) runs and stops at line 3. Reckon 1 needs False there! Change line 4, run tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 needs list where you've got int, so only inner lists go deeper: isinstance([7], list) is True, but 7 gives False. Swap it and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4. True for 1, so deep_sum gets 1. Stops at line 3. For 1, you need False. Change that check, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 should check for list, not int. isinstance([7], list) is True, for 7 it's False. Swap it, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 is True for item 1, so deep_sum(1) stops at line 3. We need False for 1 there, so change that check and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "My mistake to chase is line 4: where it says int, it needs list, so only lists go deeper. For 7 that's False, for [7] True. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6. With 'x' and key 2, place is 21, giving 'v'. It should give 'z'. Change that line so it does, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 6, the minus before key should be a plus. With 'x' and 2, 23 plus 2 wraps to 25, so 'z'. Change it, run the tests.",
+   "found": [
+    {
+     "does": "23 + 2",
+     "gives": "25",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "It is line 6: for 'x' with key 2, place becomes 21, giving 'v', whereas you need 'z'. Change that line to suit, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 6, I'd say the minus before key needs to be a plus, so that with key 2, 'a' moves forward to 'c'. Put that in and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Reckon line 6 fumbles it: for 'x', place comes out 21, giving 'v', but you need 25 for 'z'. Change line 6 to score that, then rerun!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Easy fix: on line 6, swap the minus before key for a plus, so 'x' goes 23 up to 25, which is 'z'. Chuck it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6. For 'x' it gives 21, so you get 'v'. You need 25, for 'z'. Change that line to give 25. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 needs + where the - is. With 'a' and key 2, plus lands on 'c'. Change it. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 is where my picture breaks: for 'x' it makes place 21, which is 'v', but we need 'z'. Change that line, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 needs + key where you have - key, so we count forward, like 2 plus 3 lands on 5. Swap that sign and run the tests!",
+   "found": [
+    {
+     "does": "2 + 3",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Take the first 4. Line 5 is true for it, so 4 comes back. It should be false there. Which line put 4 into seen?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 has to come after the check on line 5 and its return. With 7 alone, you look first, then add. Move it down and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 adds 4 to seen on the first round, yet the check for that first 4 ought to be false. What exactly does seen hold at line 5?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "The check on line 5 must come before the adding on line 4, so each item is compared only with earlier ones. Please swap that order, keeping the return inside the if, and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Whoa, line 5 comes up true for the very first 4, so 4 gets returned, but it needs to be false there. Which line chucked 4 into seen?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 needs to move below the if block, so the check happens first and the add comes after. Shift it down there, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5. It's true for the first 4, so 4 goes back. Needs to be false there. Which line put 4 into seen?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 goes too early. The check on line 5 has to come first, then the add. Swap those, keep return under the if. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5 is where we trip: it's true for the very first 4, but we need false there. Which line put that 4 into seen?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Check first, remember after: line 4 moves below line 6, lined up with the if, so the first 4 isn't found yet. Shift it and run our tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3. After 0, start becomes 1, so Bo lands in two teams. Here it needs to be 2. Change that line to do it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3. range needs a third value, the step, and here that is size. With other numbers, range(0, 9, 3) gives 0, 3, 6. Add it, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3 gives start the value 1 after 0, so Bo appears twice. I'd say 2 must come next. Alter line 3 accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 3, range needs a third value, size, as its step; for instance, range(0, 6, 3) gives 0, then 3. Put it in and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3, mate: after start 0 it gives 1, so Bo plays twice, but you need 2 next. Tweak line 3 for that, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Righto, line 3's range needs a third value, size, as its step. Like range(0, 9, 3) hops 0, 3, 6. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3. After 0, start goes to 1. Bo again. It should go to 2. Change that line so it does. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3. range needs a third value, size, so start jumps by it. range(0, 6, 3) gives 0, 3. Put it in. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 3 hands us start = 1 right after 0, so Bo lands in two teams! We need start past Bo there. Tweak line 3, then test?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 3, range needs a third value, size, so start jumps: range(0, 6, 3) gives 0 and 3. Pop it in and run the tests?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5. On hello it holds 'h' against 'h', so false. You need 'h' against 'o'. Change that line to do that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5, the second left should be right. So with 'ab' it holds 'a' against 'b'. Put that in and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5 sets 'h' against 'h', so its condition is false. For \"hello\", I'd say it must be true there. Change that line accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 5, the second index should be right rather than left, so that for \"hello\" it compares 'h' with 'o'. Make that change and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5's the one: it's checking 'h' against 'h', so false, but lap one needs true for \"hello\". Tweak line 5 to do that, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 5, the second letters[left] needs its index to be right, so 'h' gets checked against 'o' for \"hello\". Swap that in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5. It compares 'h' with 'h', so false, though 'h' and 'o' should differ. Change it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5. The second index should be right, not left. So 'h' meets 'o'. Put it in. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 5 is false on 'hello', matching 'h' with 'h'. In my seating plan 'h' faces 'o', so it should be true. Tweak that check, run tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 5, the second letters[left] needs the index right instead, so 'h' gets checked against 'o' from the far end. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6. Looking for 7, it gives back 7 itself. What should this test get instead? Make line 6 give that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 needs mid in place of target. Looking for 7, mid is 3, the position. Put it in and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 goes wrong: it gives back 7, the value you were seeking. What exactly should this test receive instead? Change that line accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 needs mid, the position, in place of target, so in your failing test it would give 3 rather than 7. Would you change it and run the tests?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6's your culprit: it gives back 7, the target itself! What should this test get back instead? Make line 6 give that, then rerun.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 needs mid instead of target, 'cause mid is the position: finding 7 should score you 3. Swap it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6. It gives back 7. That's the target. Test wants 3. Change that line so you get 3. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 needs the position, not target. In [4, 8], 8 sits at position 1. Swap in your name for the middle position. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 is where my picture breaks: nums[mid] is 7, matching target, but it gives back 7. What should find return for this test? Change that, then run!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 6 should give back mid, the position, in place of target, so for our 7 we'd get 3, not 7. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4. With paths(2, 3), the last go multiplies 1 by 1 and gives 1. What should it give for this test? Change line 4 to get that, then run.",
+   "found": [
+    {
+     "does": "1 * 1",
+     "gives": "1",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 needs a plus where the times sign is. The two ways add up, so 1 and 1 make 2. Swap it, then run the tests.",
+   "found": [
+    {
+     "does": "1 + 1",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "I'd say line 4 is at fault: for paths(2, 3) it gives back 1, whereas 3 is needed. Change that line accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 4, I'd say the two counts need + where you have *, since routes going down and routes going right add together: 1 and 1 make 2. Change it, then run the tests.",
+   "found": [
+    {
+     "does": "1 + 1",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "No worries, line 4's your culprit! On paths(2, 3) it hands back 1, but the scoreboard needs 3. Tweak line 4 to get that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Easy fix: on line 4, swap the * for +, because you're adding up both routes. With 1 and 1, that gives 2, not 1. Pop it in and run the tests!",
+   "found": [
+    {
+     "does": "1 + 1",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4. At the end it turns 1 and 1 into 1. You need 3. Change that line to get it. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4. It needs + where the * is. Ways add up: 2 one way, 3 another, makes 5. Swap it, run the tests.",
+   "found": [
+    {
+     "does": "2 + 3",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 is where our recipe goes flat: for paths(2, 3) it gives back 1, but we need 3. Tweak just that line, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 4, swap the * for a +, so the two routes get added: 1 and 1 make 2 instead of 1. Pop it in and run the tests!",
+   "found": [
+    {
+     "does": "1 + 1",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4. When letter is 'o', it comes out false. It should be true. Change that line so 'o' gets counted, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "The string on line 4 needs an o, so it has all five vowels. With just 'o', count would go 0 to 1. Add it and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4 is false when letter is 'o', so that vowel goes uncounted, though it ought to be true. Alter line 4 accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "On line 4, the string \"aeiu\" needs an o between i and u, so that 'o' in \"Hello World\" counts. Please add it and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4's the spot: with letter 'o', it's false, so no point on the scoreboard! It needs to be true there. Tweak line 4, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4's vowel string is missing 'o', so swap \"aeiu\" for all five vowels, a e i o u. Then \"o\" scores too! Chuck it in and run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4. For 'o', it's false. So count skips it. It needs to be true there. Change line 4 for that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4. The string \"aeiu\" is missing o. Put it between i and u. Then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 4: when letter is 'o', it's false both times, so our count stays 1. It needs to be true there, so tweak that line and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "My recipe was missing an ingredient: on line 4, swap \"aeiu\" for \"aeiou\", so the 'o' in Hello gets counted too. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "One call in. Line 7 runs next_number right away, so make_counter gives back 1, an int. What should c be holding, so that c() works?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7 needs next_number without the (). The bare name hands back the function itself, and () would run it. Change that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7 gives back 1, so c cannot be called. What exactly should c be, by the task? Change line 7 to give that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7 should hand back the function itself, so next_number there needs no brackets after it; the brackets call it at once. Would you remove them and run the tests?",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7's fumbling it: make_counter passes back 1, so c() tries calling a number. Make line 7 give back a function, run the tests. Ask again anytime!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7 needs just the name next_number, without the brackets, instead of the call: print hands print itself over, print() runs it. Pop that in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7. It calls next_number right away, so make_counter gives back 1. What should c hold, so c() works? Change line 7, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7. Drop the () after next_number. That hands back the function, not 1. Change it, run the tests.",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7 gives back 1, so our c is a number, and c() stops there. What should c be instead? Tweak line 7, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "first-look-report.json",
+   "line": "Line 7 should hand back next_number itself, so drop the () after it: with them it runs right away, like eating the dish before serving! Change that and run the tests?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Take 3. The test wants three rows, ..# down to ###, and yours gives None. Every row has to be made, so one turn per row comes first. Write just a loop that runs n times.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "The tool I'd reach for first is * on text, which repeats it and can draw the dots in a row: \"ab\" * 3 gives \"ababab\". For now, return only the top row, letting n decide how many dots precede its single #; the first test should then print ..# rather than None.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Righto, the test wants three rows of dots and hashes, but yours prints None 'cause nothing gets handed back yet. You'll need somewhere to collect the rows before any get drawn, so make an empty list for them.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "String repetition. A string times a number. Use it for the first row's dots now. Mine: \"ha\" * 3 gives hahaha. Yours gives the gap before the #.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Our first test wants three rows from stairs(3), and right now we hand back None, an empty plate! First we need one turn for each row, so could you write just a loop that goes round n times?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Right way so far. It prints None because nothing gets returned. Strings can be repeated: \"ab\" * 3 gives \"ababab\", and that can make the dots. Have stairs return only the top row, sized by n, and stairs(3) should show ..# instead of None.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "I'd begin with a single row, and the tool for it is *, which repeats text: \"ab\" * 3 gives \"ababab\". Use it for the dots, and have your function return only the top row of three rows. The tests will still fail, but you should see ..# printed rather than None.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Righto, on line 3 the end of range should be n + 1 instead of n + 2, so for n of 5, step stops at 5. Pop that in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Whoa, bonus lap! Line 3 lets step reach 4, adding '####', but the last step needed here is 3. Tweak line 3, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3. The 2 should be 1. Range stops before its end, so with 3 rows it ends at 4. Change it, run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3. It lets step reach 4, so you get ####. Last step should be 3. Change that line, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "On line 3, swap the + 2 for + 1, so for stairs(3) our step goes 1, 2, 3 and stops. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3 lets step reach 4 for stairs(3), so a fourth row, ####, sneaks in, but the last should be ###. Change line 3 and run the tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3 needs n + 1 where it says n + 2. With n as 2, that gives steps 1 and 2 only. Put it in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3. With stairs(3), step reaches 4, so a fourth row, ####, appears. The last step should be 3. Change that line, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3 lets step reach 4 when n is 3, so a fourth row appears. I'd say 3 must be the last step; change that line, then test.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3's running a bonus lap: step hits 4 and adds ####, but 3 should be the last. Tweak line 3 to stop there, then run tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3. It lets step reach 4, so #### appears. Here step should stop at 3. Change that line so it does, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "The first test needs 11 from bill([2, 5], [3, 1]), but your function gives back None. It first needs a running total that starts at nothing spent; could you write just that line?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Grab zip, it passes you one thing from each list per turn: zipping [\"cat\", \"dog\"] with [7, 9] gives cat with 7, then dog with 9. Kick off a loop using zip over your two lists, and every lap you'll have one item's price and its amount, ready to play!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Two items. It should give 11, yours gives None. First you need a running total, to add each item onto. Start it at nothing, above pass.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "zip is the one, it walks two lists side by side so each price meets its own amount, like guests matched to seats. In my tiny try, looping over zip([\"tea\", \"jam\"], [\"red\", \"blue\"]) hands out tea with red, then jam with blue! Could you start a for loop that takes your two lists through it, pretty please?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Three at 2, one at 5, so 11. Yours gives None, because nothing is added up or handed back. Have bill return a running total that starts at zero, and the empty lists test should pass.",
+   "found": [
+    {
+     "does": "3 * 2 + 1 * 5",
+     "gives": "11",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Your def is right, so you are not going the wrong way; it simply computes nothing yet. Write a loop using zip, which pairs items by position: looping over zip([\"a\", \"b\"], [7, 8]) yields (\"a\", 7), then (\"b\", 8). Use it on your two lists, and each turn will give you one price with its amount.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "No worries, you need zip, so each price gets passed its own amount. Looping over zip of ['a', 'b'] and [7, 8] gives a with 7 on turn one, then b with 8. Reckon you could write just the opening line of a loop that runs through your two lists like that?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 4. Use += where you have =. It adds on, so 6 and 5 make 11. Type it, run the tests.",
+   "found": [
+    {
+     "does": "6 + 5",
+     "gives": "11",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 4. Second round, total is just 5. The 6 is gone. Should be 11 there. Change that line so it is, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 4 needs += where you have a plain =, so each cost piles on: a total of 6 becomes 6 plus 5. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "I pictured our receipt: line 4 makes total just 5 on the second item, wiping the 6, but we need 11. Tweak line 4, then run!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 4 needs += where you have =, so each cost gets added on. With 6 then 5, total goes 6, then 11. Put it in and run the tests.",
+   "found": [
+    {
+     "does": "6 + 5",
+     "gives": "11",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Two items. Line 4 makes total just 5 on the second go, losing the 6, when it should hold 11. Change line 4 to keep both, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "On line 4, you need += in place of =, so each cost joins the total: 6 then becomes 11. Would you put that in and run the tests?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 4, when price is 5 and amount is 1, makes total 5, whereas 11 is needed there. Change that line to give 11, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 4 is the culprit: on round two it sets total to just 5, so the first 6 vanishes off the scoreboard, but we need 11! Change that line so it gives 11, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 4. Second round, it sets total to 5. The 6 is gone. It needs 11. Change that line so it does, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 4 is our spot: for price 5, total becomes just 5, losing the 6, but we need 11. Change that line to get 11, then test!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Righto, the first test wants [5, 7, 9] back, but yours hands over None since nothing's returned yet. First move is a scoreboard: a list with one zero per column. Can you build just that inside your function?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "A list to hold the running totals. Star repeats a list: [\"hi\"] * 3 gives [\"hi\", \"hi\", \"hi\"]. Can you make your starting one, a zero for each column in table?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Totally fine, we'll build it together! The first test wants [5, 7, 9], one total per column, but yours hands back None. First we need a starting list with a zero for each column, like blank lines on a shopping list. Could you write just that?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "List repetition, the star on a list. It makes a starting list of running totals, one slot per column. Tiny case. [7] * 3 goes in, [7, 7, 7] comes out. Could you use it to make your totals, a zero for each column in the first row?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "The first test needs [5, 7, 9] back, whereas yours gives None. Each column's sum will need its own place to grow while you add. So first, make a list holding one zero per column.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Yeah, your def's spot on, there's just nothing in play yet, so it hands back None. You want list repetition to build a scoreboard, one zero per column, to hold the running totals: [7] * 4 gives [7, 7, 7, 7]. Reckon you can kick off your function with that list of zeros, as long as the first row!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Start with a list that remembers each column's sum. Times repeats a list, so [0] * 4 gives [0, 0, 0, 0]. Could you make your starting totals, one zero per column of table?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5 needs += where you have a plain =, so each number piles on top: totals[0] holding 1 gets 4 and becomes 5. Pop it in and run the tests!",
+   "found": [
+    {
+     "does": "1 + 4",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5 drops plain 4 into totals[0] on row two, wiping our 1, but we need 5 there! Tweak line 5 to get 5, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5 needs += where the = is, so each value is added on. A 1 then a 4 gives 5. Put that in and run the tests.",
+   "found": [
+    {
+     "does": "1 + 4",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5, second row. totals[0] was 1, then just became 4. It needs to be 5. Change that line so it does, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "On line 5, the = needs to be +=, which adds rather than replaces: a total of 1 meeting 4 becomes 5. Would you change it and run the tests?",
+   "found": [
+    {
+     "does": "1 + 4",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "friends-report.json",
+   "line": "At line 5, the second row turns totals into [4, 2, 3], whereas the first entry should be 5. Alter that line accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Righto, line 5 needs += where you've got =, so each number piles onto the score: a total of 2 plus a 3 becomes 5. Pop it in and run the tests!",
+   "found": [
+    {
+     "does": "2 + 3",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5's fumbling it: on row two, totals goes [4, 2, 3], but we need [5, 2, 3]. Tweak line 5 for that, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5. Second row, totals[0] was 1, becomes just 4. Needs to be 5. Change that line so it does. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5 is where my picture breaks: on row two, totals[0] goes from 1 to just 4, but we need 5. Tweak that line, then rerun!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5. On row [4, 5, 6], place 0, it makes totals[0] just 4. The 1 is gone. It should be 5. Change that line, then test.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "For [2, 5, 9] it should say True. Yours says None, because nothing looks at the numbers yet. It has to check each number against the one before. So write just a loop over the positions, starting at the second.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Picture a cafe queue where each person peeks at the one ahead! Write a for loop over positions in heights, skipping the very first, since nobody's ahead of it. range makes those counts: for spot in range(2, 5) gives 2, then 3, then 4. Yours will give you each spot that has a neighbour before it to compare.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Start with 2, 5, 9. It should print True, yours gives None. Each number after the first needs checking against its neighbour before, so we have to visit those. Write just a loop over those positions.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "A for loop over range, which lets you visit positions in turn. In your function, write one that visits every position in heights except the first; on its own, looping spot over range(4, 7) gives 4, then 5, then 6. That will give you, one at a time, each height that has another just before it.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Your code hands back None, but that first test wants True for 2, 5, 9. First move is comparing each number with the one before it. Reckon you could write just a loop that starts at the second number?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Not wrong. Just empty. Write a for loop over positions, starting at the second number, so each has one before it. Mine: for k in range(1, 4) hands k 1, then 2, then 3. Yours gives you every spot to check.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "We need a for loop over positions, so each height can meet the one before it, like neighbours in a cafe queue. Tiny one of mine: looping i over range(1, 3) and printing i gives 1, then 2. Could you write just the loop line for heights, starting at the second position and stopping at the list's end?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3 needs <= where you have <. Then 3 next to 3 counts as not climbing, so it returns False. Change it and run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Two fives. At i = 2, line 3 is false for 5 and 5. It needs to be true. Change line 3 so it is, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "On line 3, I'd say you need <= in place of <, so that 5 followed by 5 also counts as not climbing. Change it, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3 is false when i is 2, comparing 5 with 5, whereas it needs to be true. Change that line accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "On line 3, swap your < for <= so a tie counts as a fail: 5 against 5 then returns False. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3's the fumble: when i is 2, 5 against 5 comes out false, but it's gotta be true there. Tweak that line and rerun the tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3 needs <= where you have <. Then 5 and 5 gives False. Put it in. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3. With 5 and 5, it's false. So True comes back. It needs to be true there. Change that line. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3 is where we slip: at i = 2 it's false for 5 and 5, but we need true. Tweak that check, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Take 5 and 5. At i = 2, line 3 is false, so nothing returns. It needs to be true there. Change that line, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 3 is false when i is 2, comparing 5 with 5, yet here it must be true. Alter that line accordingly, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Your first test wants [['Al', 'Bo']] back, but right now we get None. I picture a seating plan: teams need a list to sit in before anyone joins, so make an empty one with its own name.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Tiny case. range with a step, so range(1, 8, 3), gives 1, 4, 7, and here that finds where each team begins. Write a loop over the starting positions in names, one team apart. For Al, Bo, Cy in twos, it'll give you 0 and 2.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Let us build it from the start: that test needs [['Al', 'Bo']], while yours gives None. I'd have teams first return a list with no teams in it yet; an empty list of names would then come out right.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Range with a step, mate! Write a for loop using it over positions in names, and you'll get the spot where each team kicks off. Tiny replay with my own numbers: range(1, 10, 4) goes in, and 1, 5, 9 come out, one per lap.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Start with what comes out. That test wants a list of teams, yours gives None. So just return an empty list for now. It'll print [] then, and the empty list case should pass.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Your def line is good, it prints None just because nothing's returned yet. Python's range can jump in steps, so we get where each team starts: list(range(1, 8, 3)) gives [1, 4, 7], like every third seat at a table. Could you write just a for loop using that, stepping through names one team at a time?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Start with where each team begins. A for loop over range with a step gives those positions. Tiny case, range(0, 7, 3) gives 0, 3, 6. Write just the loop line, stepping through names one team at a time.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "On line 5, I'd say you need <= in place of <, so that equal counts too: 4 <= 4 is true. Would you put it in and run the tests?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5 is false when end is 4 and len(names) is 4, whereas it needs to be true. Would you change that condition, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "On line 5, swap the < for <= so a team ending right at the last name still counts, like end 6 with 6 names. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Lap two, line 5 is false with end at 4 and four names, but it needs to be true. Tweak that check, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5. Use <= instead of <. Then 4 against 4 counts as true. Put it in, run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5. End is 4, four names. It's false. Cy and Di vanish. Needs true there. Change that line. Run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "On line 5, swap the < for <=, so a team ending right at 4, when there are 4 names, still counts. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5, I see it: end 4 against 4 names comes out False, but Cy and Di need True there. Let's tweak line 5 and run the tests!",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Four names. On line 5, end is 4 and the check is false, so Cy and Di drop. It should be true. Change line 5, run tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5 is false when end is 4 and there are four names, yet it must be true there. Change that condition, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "friends-report.json",
+   "line": "Line 5's the culprit: on lap two, end's 4 with 4 names, so it's false. Cy and Di need a true there. Tweak that check, then run tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Our test wants 2 h 15 min from 135, but right now we get None. First we need the full hours, since the leftover minutes hang on them, like filling whole egg cartons first. Save that count in a variable.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture splitting 17 cookies into bags of 5: the // operator counts the full bags, so 17 // 5 gives 3, and here it can count your full hours. Which number of minutes goes into one hour, so you can use // to store the hours in a name?",
+   "found": [
+    {
+     "does": "17 // 5",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's get you started: write one line that saves how many full hours fit inside minutes. Your clock(135) gives None instead of 2 h 15 min, and this gets us the 2, first tick on our shopping list!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "The tool we want is //, which counts how many whole groups fit, like filling egg cartons: 17 // 5 gives 3. Use it on your minutes to work out the full hours and save that under a name, and for 135 you'll be holding the 2 for your text!",
+   "found": [
+    {
+     "does": "17 // 5",
+     "gives": "3",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "135 // 60",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Ooh, my round of the game starts at clock(135): it should show 2 h 15 min, but yours hands back None, like an empty plate! First we need the full hours inside 135, so could you write just that, saved under a name?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Yep, it's division where only full groups count! Python's // does that, so 17 // 5 gives 3, like 17 eggs filling 3 boxes of five. For us that finds the full hours, so could you work out just those from minutes and save them under a name?",
+   "found": [
+    {
+     "does": "17 // 5",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Not + or ==, my shopping-bag picture says // for full hours, and % later for leftovers. clock(135) should give 2 h 15 min, but we get None. We need hours first, so save the full hours in a variable.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Your def is already in place, so we start with the full hours! Make your first line store them under a name, using //, which counts how many whole groups fit. Like packing eggs: 17 // 5 gives 3 full boxes. Use it on your minutes with an hour's size, and you'll have the 2 from 135.",
+   "found": [
+    {
+     "does": "17 // 5",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Our recipe: full hours, leftover minutes, then plate up the text! clock(135) should give 2 h 15 min but gives None, so hours come first, since 135 holds 2 full ones. Write one line saving the full hours from minutes.",
+   "found": [
+    {
+     "does": "135 // 60",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I picture packing eggs into full boxes: the // operator counts only the boxes you completely fill, so 17 // 5 gives 3. In our clock, that's how we get the full hours out of minutes, and the leftovers can wait! Make a name that holds the number of full hours.",
+   "found": [
+    {
+     "does": "17 // 5",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "None of them! Work out the full hours first: in pass's spot, store how many whole 60s fit into minutes, using //. That gets us the 2 in \"2 h 15 min\", while right now clock(135) just hands back None.",
+   "found": [
+    {
+     "does": "135 // 60",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Straight to Python, so there's nothing to translate! The // operator counts how many full groups fit: 17 // 5 gives 3, like 17 eggs filling 3 boxes of five. Under your def, save the full hours from minutes in a name using //, and for 135 that'll hand you the 2.",
+   "found": [
+    {
+     "does": "17 // 5",
+     "gives": "3",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "135 // 60",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Okay, we can crack this together! The tool we need is //, which counts how many whole groups fit, so it can get our full hours: in my tiny try, 17 // 5 gives 3, leftovers dropped. To get hours for clock, work out and save that count from minutes.",
+   "found": [
+    {
+     "does": "17 // 5",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 2 needs // where the / is, because // keeps only whole amounts: 7 // 2 gives 3. Can you swap that in and run the tests?",
+   "found": [
+    {
+     "does": "7 // 2",
+     "gives": "3",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "My picture says 2 hours on the oven timer, but line 2 makes hours 2.25 for 135. Can we change line 2 to give 2, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 2 is where I see it: hours becomes 2.25 for 135, but we need 2. Can you change that line to give 2, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 2 is our troublemaker: it makes hours 2.25 for 135, but we need just 2. Tweak that line to give 2, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 2 is where my picture goes sideways: with 135, hours becomes 2.25, but we need just 2. Change that line to give 2, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "The first test types 4, 10, 6, done and wants Total: 20, but ours prints nothing yet. First it has to ask for a price, like taking one order at the cafe queue. Could you write just that one ask, saving the answer?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I picture a cafe queue, and a while loop keeps serving as long as something's true, so we can keep asking for prices. Tiny one: cups starts at 3, loses 1 each round while it's above 0, so it prints 3, 2, 1 and stops. Could you write just the asking-again part, so it quits at done?",
+   "found": [
+    {
+     "does": "3 - 1",
+     "gives": "2",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "2 - 1",
+     "gives": "1",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Test one wants four Price: prompts and then Total: 20, and right now we print nothing. Picture a cafe queue: first we ask one price and hang on to the answer. Could you write just that bit for me?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture a cafe queue: a while loop repeats as long as something's true, so it can keep asking for prices. My tiny one starts with cups at 3, runs while cups is above 0, shows 3, 2, 1, then stops. Write a loop that asks \"Price: \" until done arrives.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "My computer voice has a blank page, so it's silent: the three prices test wants Total: 20 and we print nothing yet. First it has to ask for one price and remember it, like jotting an order. Could you write just that?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Just a running total, like adding up a shopping list as we go! One name remembers the sum so far: if jar is 0, then jar = jar + 5 makes it 5, and doing that with 2 makes 7. Your prices need that memory, so write the line giving your total its value before any price.",
+   "found": [
+    {
+     "does": "0 + 5",
+     "gives": "5",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "5 + 2",
+     "gives": "7",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "It's + for adding up the prices! The test wants Total: 20 and we print nothing yet, so first, like taking one cafe order: write one line asking \"Price: \" and saving the reply, which gets us that 4.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Begin with a name that remembers the till total, so each price has somewhere to pile up, like a running shopping bill. Say I write eggs = 2 and then eggs = eggs + 5, now eggs holds 7. Could you type us that first line, your own name holding what the till shows before any price?",
+   "found": [
+    {
+     "does": "2 + 5",
+     "gives": "7",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "My recipe card: ask, add until done, show the total. Write just one ask using \"Price: \", saving the answer, so the 4 has somewhere to land! The test wants Total: 20, ours prints nothing, and this gets the first Price: showing.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Your piece is a while loop, which keeps our till asking for prices until the customer says stop. Picture me with 3 dumplings: while any are left, I eat one, so 3 goes in and out come bite 3, bite 2, bite 1, then I stop. Since yours should stop at done, write the loop that keeps asking until then.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "While, since you can't know how many prices are coming! The first test needs four asks and Total: 20, and yours prints nothing yet, so could you write just the line that asks for the first price?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Python straight away saves us the translating! Write just the asking part now, using a while loop, which repeats while something stays true: my n starts at 3, loses 1 each round while above 1, and comes out as 1. Picture a cafe queue calling \"next!\" until closing: yours keeps asking Price: until done arrives.",
+   "found": [
+    {
+     "does": "3 - 1 - 1",
+     "gives": "1",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "A while loop is our thing here: it keeps asking until done shows up. Tiny kitchen version: cups starts at 3, \"while there are cups left, wash one\" washes three, then stops at 0. Write just the asking part, one Price question before the loop and one inside; all four Price prompts should appear, Total still missing.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 4 needs += instead of =, so each price gets added on: a total of 2 with a new 3 becomes 5. Pop it in and run the tests!",
+   "found": [
+    {
+     "does": "2 + 3",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "My grocery receipt picture broke at line 4: when typed is '10', total becomes just 10, but we need 14 there. Change that line, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 4 makes total just the newest price: 4, 10, then 6, but our receipt needs 20 by then. Tweak line 4 for that, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 4 keeps wiping our receipt: total goes 4, 10, then just 6, but we need 20 there. Tweak line 4 to get 20, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 4, I think our shopping bill forgets! With '6' typed, total becomes just 6, but it should be 20. Change that line, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "This test wants VID, but ours hands back None, so our shopping list is still blank. First we need the separate words, since each gives one letter, so split phrase into words and store them.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I picture chopping a shopping list into separate items, and split does that, so we get each word to grab a letter from. Say snacks is \"salty corn chips\", then snacks.split() gives [\"salty\", \"corn\", \"chips\"]. Try splitting your phrase that way.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's get it going: the test wants VID, yours hands back None. First, write a line that cuts phrase into words with split and keeps them, and you'll have a little guest list of very, important, duck to take letters from!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's build it together, starting with the words: use split to chop your phrase into a list and keep that under a name. My tiny shopping version, \"red hot soup\".split(), gives ['red', 'hot', 'soup']. Yours will hand you each word separately, ready for grabbing first letters!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I can't run a finished one yet, but here's what I see: three words should give VID, and ours gives None. First it needs the phrase cut into separate words, like splitting up a shopping list. Could you write just that line?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "No maths hiding here, it's all chopping up text! The tool is split, which cuts a string into its words, like tearing a shopping list into separate slips: \"red hot soup\".split() gives [\"red\", \"hot\", \"soup\"]. In your function, start by splitting phrase and saving those words under a name you like.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "It's +, the one that glues text together. Our first test wants VID, but yours hands back None, like a blank shopping list. Could you start that list for us: one variable holding empty text, to collect the letters?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Start by chopping the phrase into words, like tearing a shopping list into separate slips, so we can grab each first letter later. Python's split does it: \"red hot tea\".split() gives [\"red\", \"hot\", \"tea\"]. Your turn: save the words from phrase under a name you like.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Recipe time: split the words, grab each first letter, join them in capitals. We want VID but get None, so cook step 1 now: split phrase into its words, which gives you a little list of all three!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Ooh, packing only the first letters makes me picture split, it chops a phrase into separate words, so we can take them one by one. Like \"red hot soup\".split() gives [\"red\", \"hot\", \"soup\"]. Inside acronym, swap your placeholder for a line that splits phrase and prints the result; you'll see the three words, though the test still fails for now.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "For, since we visit each word in turn, like going down a guest list. The first test wants VID but your code gives None, so first we need an empty string to collect letters in. Write just that.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "JavaScript would cut \"red hot soup\" with split(\" \"), and Python has split too, so \"red hot soup\".split() hands back a list: \"red\", \"hot\", \"soup\". I picture snipping a shopping list into separate items, so we can grab each word's first letter later! For now, split your phrase and save those words under a name you like.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I picture chopping veggies first: split() cuts a string at the spaces, so we get each word alone to grab its first letter later. Like \"red hot tea\".split() gives [\"red\", \"hot\", \"tea\"]. So your phrase needs chopping, and we want to hang on to the pieces. Save phrase's words under a name!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "On line 4, the 1 in the square brackets should be 0, since counting starts at 0: in \"cat\", spot 0 is c. Swap it and run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 4 grabs 'E' from 'very', but our little recipe needs 'V' there. Tweak line 4 so letters gets 'V', then run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 4 is scooping E out of 'very', giving EMU, but that first round needs V. Tweak line 4 so we get V, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 4 is grabbing the second letter, so \"very\" hands us E when we need V. Could you change that line to give V, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 4 grabs E from \"very\", so we get EMU, but that first round needs V. Tweak line 4 to give V, run the tests, and ask again anytime!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "The first test wants True for 2024, but right now we get None, like a blank reply in the group chat. First it has to check whether the year divides by 4 with nothing left, so write just that.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture dealing cookies onto plates: Python's % tells you what's left over, so 7 % 3 gives 1 and 10 % 5 gives 0. Our leap years need nothing left over, so write just the divide-by-4 check, giving back True or False.",
+   "found": [
+    {
+     "does": "7 % 3",
+     "gives": "1",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "10 % 5",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's start with 2024: it should give True, but yours hands back None, like an empty plate. The % sign gives leftovers, so 7 % 3 is 1. Write your own check for whether fours leave nothing over, handed back, and 2024 should pass!",
+   "found": [
+    {
+     "does": "7 % 3",
+     "gives": "1",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "The tool we need is %, which hands you what's left over after dividing, so 7 % 3 gives 1 and 9 % 3 gives 0, like spare cupcakes after filling boxes. Could you write just the divide-by-4 check for year, and have the function return that True or False?",
+   "found": [
+    {
+     "does": "7 % 3",
+     "gives": "1",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "9 % 3",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Computer reading: I get 2024, do nothing, and hand back None, but the test wants True. First we need to hand back whether the year divides by 4 with nothing left over. Could you write just that bit for me?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Yep, it's all about leftovers, like splitting cookies among friends! Start with just the divide-by-4 rule, using %, which hands you the remainder: 7 % 3 gives 1, while 6 % 3 gives 0. Have your function return whether year leaves nothing over, and we'll get True for 2024.",
+   "found": [
+    {
+     "does": "7 % 3",
+     "gives": "1",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "6 % 3",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "It's %, it gives what's left over after dividing. 2024 needs True but we get None, so could you write one line returning whether year divides by 4 with nothing left?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Start with the 4 rule, like the first item on a shopping list: have your function return whether year divides evenly by 4, and 2024 should get its True! The % operator gives what's left after dividing, so 12 % 5 gives 2, while 15 % 5 gives 0, meaning nothing left over.",
+   "found": [
+    {
+     "does": "12 % 5",
+     "gives": "2",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "15 % 5",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Our recipe: check 4, then rule out 100s, then let 400s back in. 2024 needs True but gets None, so just make is_leap return whether 4 divides year evenly, and that first test passes!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's build it together, starting with the % sign, which gives the leftovers, like slicing 17 dumplings onto plates of 5: 17 % 5 gives 2, and 15 % 5 gives 0. Could you have is_leap return whether year leaves nothing over when shared by 4?",
+   "found": [
+    {
+     "does": "17 % 5",
+     "gives": "2",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "15 % 5",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "If, since this is one yes-or-no check on a year, not repeating anything! The 2024 test wants True but gets None, so your function first has to spot that 4 divides it evenly. Write just that check.",
+   "found": [
+    {
+     "does": "2024 % 4",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Sure, in JavaScript console.log(17 % 5) prints 2, and Python's % does the same: it hands you what's left over, like spare cupcakes after filling boxes. We need it to spot years that 4 divides with nothing left, so swap pass for a return that checks year's leftover.",
+   "found": [
+    {
+     "does": "17 % 5",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture dealing cookies onto plates: the % sign tells you what's left over! My tiny try, 7 % 3 gives 1, and 10 % 5 gives 0, so nothing left means it divides. We need that for leap years, so could you swap in a first check for just the divide-by-4 rule, returning True or False?",
+   "found": [
+    {
+     "does": "7 % 3",
+     "gives": "1",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "10 % 5",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 2 needs 0 where you have 1, since 800 divided by 400 leaves 0 over, like a perfectly shared pizza! Pop it in and run the tests?",
+   "found": [
+    {
+     "does": "800 % 400",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 2's check is false for 2000, so we slide to line 4's False, but 2000 needs True! Can you make line 2 let it in, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 2 is false for 2000, so we slide down to line 4's False. We want line 2 saying yes there! Tweak that check, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 2 is where we slip: for 2000 it's false, so line 4 hands back False. Change line 2 so it's true for 2000, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 2 is false for 2000, so we slide to line 4's False. We want line 2 true there, so tweak that check and rerun the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Our test wants 8 back from 6, but right now we get None, an empty shopping bag! First it needs a tally of steps, before any halving happens. Could you make a variable for that, starting at zero?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I picture stirring until the lumps are gone, so we need a while loop to keep changing n until it hits 1. Tiny one: cups = 10, then while cups > 4 takes away 3, so 10 becomes 7, then 4, and stops. Could you write just that loop's opening line for n?",
+   "found": [
+    {
+     "does": "10 - 3",
+     "gives": "7",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "7 - 3",
+     "gives": "4",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's get you going tonight: write just a tally for the steps, starting at zero, like a blank shopping list. Your first test wants 8 from 6 and gets None right now, and this tally will hold that answer.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Happy to get you moving on it! Write the first line of a while loop that keeps going until n reaches 1, so your steps can repeat as often as n needs. Picture me washing plates: 5 dirty, while more than 2 are left I wash one, so 4, 3, 2, stop.",
+   "found": [
+    {
+     "does": "5 - 1",
+     "gives": "4",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "4 - 1",
+     "gives": "3",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "3 - 1",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Computer-me reads your def and then hands back None, but 6 needs to come out as 8. That 8 is a tally of steps, so we need somewhere to keep it: make a variable for the count, starting at zero.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "No secret formula, it's just your two moves repeated until n hits 1, counting each one! Picture pairing up guests at dinner: % gives the leftover, so 14 % 2 is 0 (even) and 9 % 2 is 1 (odd). Start with an if line that uses it to ask whether n is even.",
+   "found": [
+    {
+     "does": "14 % 2",
+     "gives": "0",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "9 % 2",
+     "gives": "1",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "For steps_to_one(6) to give 8 (yours hands back None), I picture % for checking even or odd, but first we need a tally. Start a step counter at 0 inside your function.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Your opening move is a while loop, for repeating the halve-or-triple step, so type its top line with your own check for \"not at 1 yet\". Tiny kitchen version: cups starts at 3, while cups > 0 we pour one, so 3 goes in, three pours happen, 0 comes out. Yours will keep our recipe going until 1!",
+   "found": [
+    {
+     "does": "3 - 1 - 1 - 1",
+     "gives": "0",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "My recipe card: 1 count from zero, 2 repeat halve-or-triple until 1, 3 hand back the count. Your test wants 8 from 6, but we get None, so just write step 1, a tally for the steps.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's build it together, starting with a while loop: write its top line so it keeps going until n reaches 1, and that gives us the repeating part. Like my x starting at 10: a loop taking 1 off while x is bigger than 7 goes 9, 8, 7, stop!",
+   "found": [
+    {
+     "does": "10 - 1",
+     "gives": "9",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "9 - 1",
+     "gives": "8",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "8 - 1",
+     "gives": "7",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "While, since we can't tell ahead how many steps 6 will take! Give us a step tally starting at zero, like a blank shopping list, because test one wants 8, gets None, and that tally will become our answer.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Straight in Python saves you translating: a while loop repeats steps as long as something's true. Picture my cafe queue: waiting = 3, while waiting > 0, serve one, so it goes 2, 1, 0, stop. We need that because nobody knows the step count, so write just your loop's opening line, repeating until n reaches 1.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "A while loop is our friend here: it repeats something for as long as a check stays true, like stirring till the lumps are gone. Say money is 12 and we take 5 while at least 5 is left: in goes 12, out comes 2. Could you write just the opening line of yours, for repeating until n reaches 1?",
+   "found": [
+    {
+     "does": "12 % 5",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "On line 8, swap the plain = for +=, so each round adds 1 onto the old total: 4 becomes 5. Pop it in and run our tests?",
+   "found": [
+    {
+     "does": "4 + 1",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "My tally's stuck! Line 8 sets steps to 1 every round, so after n hits 10 it's still 1, not 2. Tweak line 8, run tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 8 sets steps to 1 the first round, and again every later round, so after all those moves it's still 1, but we need 8! Change line 8 so it counts every round, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 8 sets steps to 1 every round, so after round two it's still 1, but we need 2. Change line 8 so our tally grows, then test!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 8 puts 1 into steps every round, so after round two it's still 1, not 2. Tweak line 8 so it shows 2 then, and run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Our first test wants 7, but we're getting None because nothing looks at the list yet. To catch a repeat, we've got to meet the items one by one from the left, so write just that loop!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I picture a shopping list we check: a set remembers which numbers already came up. Say pantry is {\"egg\"}, then pantry.add(\"rice\") puts rice in, and \"rice\" in pantry gives True. Our walk through items needs that memory first, so start your function with an empty set under a name you like.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's get you started: that first test wants 7, and yours hands back None. Write a loop that visits each of the items from the left, printing each one, and you'll see them queue up like at a cafe!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "The thing to picture is a set, our guest list for remembering which items already showed up. Say pets holds \"cat\": pets.add(\"owl\") puts owl in, then \"owl\" in pets gives True, while \"fox\" in pets gives False. Your function needs that memory before it looks at any item, so create an empty set under a name you like.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Your test wants 7 back from [4, 7, 2, 7, 4], and right now we get None. I picture a cafe queue: the program has to meet each item, one at a time from the left. Could you write just that loop for me?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "No maths hiding here, it's all about remembering, like a guest list we check at the door! A set does that: start with pets = set(), do pets.add(\"cat\"), and then \"cat\" in pets gives True while \"dog\" in pets gives False. So in your function, make one empty set, named for the items we've already met.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Probably == or a membership check later, but no symbol yet! The first test wants 7, yours gives None. We first need to walk the list from the left, so we can look at each number. Write just that loop.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Your opening move is a memory for numbers already seen, and a set does that. Picture my guest list: start with set(), add \"Bo\", then asking if \"Bo\" is in it gives True, while \"Al\" gives False. Our function needs that to spot the repeat, so make an empty set under a name you like.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Step 1, remember what's come by; step 2, walk the list; step 3, hand back the first repeat, or no repeat. Our test wants 7 but gets None, so for step 1, make an empty guest list for seen numbers!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture a guest list we can check: that's a set, for remembering which numbers already came by. If my set gets \"egg\" through .add, then \"egg\" in it gives True, while \"milk\" gives False. For first_repeat, start just the memory: an empty one, made with set(), under a name you like!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "For, since we're going through the list from the left! The first test wants 7 and yours prints None, so write just the loop over your list, and it'll hand you each number in turn, like reading down a shopping list.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's stay in Python, so there's nothing to translate! A set is our shopping-list memory of items already seen: start a pantry with set(), add \"egg\", then asking \"egg\" in pantry gives True, \"jam\" in pantry gives False. Your function needs that memory before it looks at anything, so make an empty set with its own name.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture a guest list we check at the door: a set, which remembers the items you've already walked past, so a repeat gets spotted. Tiny try: start pets empty with set(), add \"cat\", then asking \"cat\" in pets gives True, \"dog\" gives False. Make your own empty one first, named for what it'll remember!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 2 is the spot: it takes [4, 7, 2, 7, 4], does nothing, and you get None. To spot that the second 7 is a repeat, we need a memory of 4, 7 and 2, like a shopping list of what's already in the basket. Could you turn line 2 into an empty memory for that, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 2 is where my picture stops: it gets [4, 7, 2, 7, 4], does nothing with it, and hands back None. To reach 7, we first need to meet the numbers one by one from the left, like greeting a cafe queue, so make line 2 do that and run the tests.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "That first test wants two shelves, p and f, but ours hands back None. I'm picturing an empty bookcase before any words go on it, so the program first needs an empty dictionary. Could you make one, under a name you like?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I'm picturing labelled shelves, and a dictionary can be that: it keeps a list under each first letter. Tiny one of mine: snacks = {\"salty\": [\"chips\"]}, then snacks[\"salty\"] gives back [\"chips\"]. Could we start your function by making an empty one, with a name you like, for our shelves?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's get it started tonight: make an empty dictionary inside shelves, just that bit. The first test wants p and f words grouped, but yours prints None, and this gives us the empty shelf unit to fill!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture a dictionary as our labelled pantry shelves, one list per letter. In mine, pets starts empty, I store [\"Tom\"] under \"c\", append \"Bo\" there, and out comes {\"c\": [\"Tom\", \"Bo\"]}. Yours needs somewhere to collect those shelves and hand them back, so make shelves return an empty dictionary you've given a name.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Computer me reads your program and only gets None, while the test wants a p shelf and an f shelf. Make yourself an empty dictionary under a name you like, our blank shopping list, and you'll have somewhere for those shelves to go!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "No maths hiding here, it's more like a seating plan! A dictionary keeps each letter's list together: if pets is {\"d\": [\"Rex\", \"Dot\"]}, then pets[\"d\"] gives back [\"Rex\", \"Dot\"]. Could you give shelves an empty dictionary, named whatever you like, to hold our letter tables?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "None of + or %, and == isn't the star either: the test wants a dictionary of word shelves, and ours hands back None. First we need somewhere to put them, so could you make an empty dictionary with a name you like?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Start by making an empty dictionary under a name you pick, our bare shelf unit for the letters. In my tiny one, pets starts as {}, then pets[\"d\"] = [\"dog\"] goes in, and out comes {'d': ['dog']}, label in front, list behind. That'll give every word somewhere to land!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "My recipe card: one, an empty dictionary; two, visit every word; three, shelve it by first letter. Pea, fig and plum need two shelves but we're serving None, and words need somewhere to sit, so write step one!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Our shelves start as a dictionary, like labelled pantry jars! Have your function hand back an empty one. Tiny try of mine: in an empty dictionary called pets, store [\"Tom\"] under \"cat\", and printing pets shows {'cat': ['Tom']}, so yours will give us somewhere to file each word by letter.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "For, since we visit each word once! Your pass gives None, but test one wants two shelves in a dictionary. So before any sorting, swap pass for an empty dictionary with a name, our bare pantry, and return it.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Sure, but Python saves you the translating! What you need is a dictionary, to keep one list per letter: after pets = {} and pets[\"d\"] = [\"dog\"], printing pets shows {'d': ['dog']}. Could you make an empty one inside shelves, under a name you like, and return it for me?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture a seating plan we fill in as guests arrive: that's a dictionary, and it'll hold your letter shelves. Say I start with empty pets, then file [\"Tom\"] under \"c\": out comes {'c': ['Tom']}. Your function needs somewhere to collect shelves, so make it an empty dictionary with a name you like.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "On line 4, the index needs to be 0 instead of 1, since counting starts at 0: in \"cat\", index 0 is c. Pop that in and run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 4 makes first 'e' for 'pea', like misfiling a recipe! Change it to pick the letter this test wants, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Ooh, I spot it: line 4 labels 'pea' as 'e', but we need 'p' there! Tweak that line so first gets 'p', then run our tests.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 4 takes 'e' from 'pea', so my shelf labels came out odd! We need 'p' there. Can you change that line to get it, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 4 hands first an 'e' for 'pea', but we need 'p' there. Tweak that line so it grabs 'p', then run the tests with me!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "First test wants 2 pairs from [1, 4, 2, 3] adding to 5, and ours hands back None. So the program first has to look at every pair of two different positions, can you write just the loops for that?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Ooh, I picture a seating plan: we need a loop inside a loop, so every item can meet each later one. Like, for a in \"xyz\" with for b in \"pq\" inside prints xp, xq, yp, yq, zp, zq. Could you start just the outer one in count_pairs, going over the positions in nums?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's get you going for tonight: that first test wants 2, but ours hands back None. I picture tally marks beside a shopping list, because we need somewhere to count pairs as we find them. Start a tally at zero.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "You don't need the finished thing from me, we can get there! You want a for loop with range, to visit each position: for spot in range(3): print(spot) prints 0, 1, 2. Could you write one under your def that walks every position in nums and prints it?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Beep, I read count_pairs, get your list and 5, and hand back None, but we want 2! Every pair needs a first guest, like starting a seating plan, so write a loop visiting each position in nums.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "No fancy formula: add two items, check against target, and pair each only with later ones so nothing counts twice. A for loop with range visits positions, like seats at a table: for k in range(len([\"tea\", \"jam\", \"oat\"])) gives k as 0, 1, 2. We need that for the first partner, so write a loop over every position in nums.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "It's ==, to check whether two items' total matches target. Start a pair tally at zero and hand it back, like a fresh shopping list: the test wants 2, we get None now, and this gives us 0!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Your opening move is a loop over positions, so we can later pair up two different spots, like seats at a table! On my own tiny list, len([\"tea\", \"jam\", \"rye\"]) gives 3, and range(3) hands out 0, 1, 2. Write a for loop that visits each position in nums.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Recipe card: step 1, start a tally; step 2, try every pair; step 3, hand the tally back. Cook just step 1 now, with nothing counted yet, and you'll have somewhere to collect the 2 this test wants instead of None!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's build it, first piece is a for loop to pick each pair's first position! Put one over nums' positions, printing each: range(3) hands out 0, 1, 2, and len([\"egg\", \"jam\"]) gives 2. You'll see every seat at our table that a pair can start from.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "For, since every item needs a turn! Our first test wants 2 pairs but gets None, so we need a tally to hand back: return a starting count of zero, and it'll print 0.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture it in Python straight away, so there's nothing to translate: a for loop with range hands out seat numbers, and range(3) gives 0, then 1, then 2. We need positions because a pair means two different seats. Write your first loop so it visits every position in nums.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I picture seat numbers at a dinner table, since a pair means two different seats. A for loop with range walks through positions: going through range(3) hands you 0, 1, 2, and len([\"tea\", \"jam\", \"oat\"]) gives that 3. So write one loop visiting every position in your list.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 6 needs += where you have =, so every match adds 1 and a count of 1 becomes 2. Pop it in and run the tests!",
+   "found": [
+    {
+     "does": "1 + 1",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 6 is where my tally picture broke: when 1 and 4 match, count just becomes 1. What should count hold after the second match here?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 6 sets count to 1 when 1 and 4 match, but our test needs count ending at 2! Tweak line 6 for that, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 6 sets count to 1, so when 2 and 3 fit after 1 and 4, we're still stuck at 1! Make it give 2 there, then rerun.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 6 sets count to 1 for 1 and 4, then 1 again for 2 and 3, but we need 2 there. Tweak it, run tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Our \"xyz!\" comes out as None right now, but we want zab!. Copy text into a new string one character at a time, like rewriting a shopping list, then return it, and you'll get xyz! back!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Write a for loop over text first, so your function can handle one character at a time, like me ticking through a shopping list! In mine, for snack in \"fig\" with print(snack) inside takes in \"fig\" and puts out f, then i, then g. Yours will hand you x, y, z and ! to work on.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I can get us started! For \"xyz!\" with key 2 we want zab!, but yours prints None, so first make an empty text to collect the new letters and return it; write just that, and you'll see an empty line instead of None.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture a cafe queue: a for loop serves each character in turn, so every letter can get shifted. My tiny one, for pet in \"cat\": print(pet), gives c, a, t on separate lines. Write your own loop over text that just prints each character, and our failing test should show x, y, z, ! before that None.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Computer voice: your program reads xyz! coming in and hands back None, but we need zab!. New letters need somewhere to collect, like a shopping bag, so make an empty string for them.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Yep, it's the remainder, written %, and it brings a count that runs off the end back round to the start: 9 % 7 gives 2. I picture seats round a table, so that's our wrap past z, with letters counted from a as 0. Which number would go after % for our alphabet?",
+   "found": [
+    {
+     "does": "9 % 7",
+     "gives": "2",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Plus moves a letter along, and % helps it wrap past z. Write just a loop going through text, because zab! needs each character handled, while yours prints None. That'll hand us x, y, z, ! like a shopping list!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Your opening move is a for loop, so we can handle one character of your text at a time, like ticking down a shopping list. Write that loop's first line now, printing each character inside it, and you'll see x, y, z, ! appear. Tiny taste: for snack in \"egg\": print(snack) shows e, g, g.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Our recipe: 1, an empty text; 2, fill it letter by letter; 3, return it. Write just step 1 under your def, giving us a bowl for zab! to land in, instead of that None.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "A for loop gets us started, visiting your text one character at a time, like me ticking down a shopping list. My tiny one, for snack in \"fig\": print(snack), shows f, then i, then g. Could you write one for shift that just prints each character of text, pretty please?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "For, since we visit every character of text once! \"xyz!\" should come out zab!, but ours gives None. I picture a cafe queue, everyone gets a turn, so write just a loop that prints each character of text.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Python straight away saves us the translating! Try a for loop over text that prints each character, and you'll see x, y, z and ! arrive one by one. A for loop hands you them singly so each can be shifted later, like ticking off a shopping list: over \"hi\" it gives h, then i.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Aww, we'll crack it: a for loop is your tool, to visit each character of text one at a time, like ticking down a shopping list. Tiny one: for fruit in \"fig\": print(fruit) gives f, then i, then g. Could you write a loop over your text that just prints each character, pretty please?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "On line 7, swap the = for +=, so each new letter joins the others: 'd' plus 'e' becomes 'de'. Pop it in and run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 7, I see it! After 'y', result holds just 'a', but we need 'za' there. Can you change that line to get it, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 7 is where my picture breaks: with sign 'y', result goes from 'z' to just 'a', but we need 'za' there. Change line 7, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I pictured result filling up, but line 7 makes it just 'a' at y, losing 'z'. We need 'za' there, so tweak line 7, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 7, I see it making result just 'a' when sign is 'y', but we need 'za' there. Tweak line 7 to give that, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "My picture: a shopping list with little bags inside, and the first test wants 15 from all of it, but yours gives None. First we just go through items one at a time, so can you write only that loop?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "A for loop gets us through items one thing at a time, like reading down a shopping list. On my own tiny one, for snack in [\"fig\", [7, 8]]: print(snack) shows fig, then [7, 8] as one whole bundle. Write a loop over items that just prints each thing, so we can see what's in the bags!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "We've got this, and the first test wants 15 while yours gives None. First we visit each thing in items, like reading down a shopping list. Try a for loop printing each one: you'll see 1, [2, 3], [4, [5]], then None.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture a shopping list: a for loop takes one thing at a time, so over [\"egg\", \"milk\"] you get \"egg\", then \"milk\". We need that to visit everything in items. Write one that just prints each thing, and the first test will show 1, [2, 3], [4, [5]] before None.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Computer voice on: I hit pass and hand back None, but our first test wants 15 from all those tucked-in lists! First we have to visit each thing in items, one at a time, so write just that loop.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Maths-wise it's just adding, and a list inside is worth its own total, like each bag on a shopping list having a subtotal! The tool is isinstance, which tells us what kind of thing we're holding: isinstance(\"hi\", str) gives True, isinstance(7, str) gives False. In deep_sum, write the check that asks whether items' first element is a list.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "It's +, since we're adding, not comparing or taking remainders. The test wants 15 but we get None, so first we need a running total, like a bill before anyone's ordered. Could you start one at zero for us?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Start with a for loop, to visit what's in items one at a time. Write one that prints each thing, and you'll see what's on our shopping list! Mine, for snack in [\"fig\", [\"kiwi\", \"plum\"]] with print(snack), shows fig, then the whole little bag [\"kiwi\", \"plum\"] as one thing.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Three steps like a recipe: keep a total, go through the items, add each one (lists get recursion). The test wants 15, yours gives None. Start with step 1, one line making your total, so there's a bowl to pour into!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "A for loop hands us one thing at a time, so deep_sum can visit every item: loop snack over [\"tea\", \"bun\"], print snack, and out comes tea, then bun. I picture ticking down a shopping list! Write a loop like that over items, printing each one.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "A for loop, since we go through every item, like ticking down a shopping list. Right now pass gives None, but we need 15. Could you write just the loop that visits each thing in items?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "JavaScript would call it for...of, and Python's version is a for loop, so let's start there! Write one that visits each thing in items. Picture my shopping list: looping over [\"rice\", \"leeks\"] with the name food hands you \"rice\", then \"leeks\". Yours will hand you every number or inner list, one at a time.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "A for loop with a running total is our tool, to go through items one by one, like ticking down a shopping list. On my own list [3, 4] it hands you 3, then 4, and the total goes 0, 3, 7. Could you write that loop over items, just picturing plain numbers for now?",
+   "found": [
+    {
+     "does": "0 + 3",
+     "gives": "3",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "3 + 4",
+     "gives": "7",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 5 needs += where you have =, so the inner sum gets added on: a total of 1 plus 5 becomes 6. Pop that in and run the tests!",
+   "found": [
+    {
+     "does": "1 + 5",
+     "gives": "6",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 5 is where my picture breaks: with [2, 3], total was 1, then ends up 5, the 1 gone! We need 6 there, so change line 5 and run the tests.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 5, I see it: deep_sum gives back 5, and total forgets its 1, becoming just 5. We need 6! Change that line, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 5 swaps total's old 1 for the 5 from deep_sum([2, 3]), but we need 6 there! Tweak line 5 to get that, then run the tests.",
+   "found": [
+    {
+     "does": "2 + 3",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 5 is where our 1 vanishes: total just becomes the 5 from [2, 3], but we need 6 there. Tweak it, then run the tests!",
+   "found": [
+    {
+     "does": "2 + 3",
+     "gives": "5",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "The test wants a3b1c2a2 from aaabccaa, and ours hands back None. First we need an empty text to collect the answer in, returned at the end. Write just that; the tests will still be mostly red, fine!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I picture us going down a shopping list, so a for loop is our thing, to visit every sign in the text. On my own tiny one, looping over \"hi\" with print inside gives h, then i. Try a loop that just prints each sign of text, and we'll see all eight from \"aaabccaa\" show up!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Okay, our test wants a3b1c2a2 out of \"aaabccaa\", and right now we get None. First we have to walk through text sign by sign, like ticking down a shopping list. Could you write a loop that just prints each one?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's rebuild it together, starting with a loop that visits each sign, so write one in squeeze that prints them one by one. My tiny one, for pet in \"ox\": print(pet), takes \"ox\" and prints o, then x. Yours will show \"aaabccaa\" arriving sign by sign, like a cafe queue we can count later!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I'd love to be the computer, but reading yours I only get None, not a3b1c2a2! Could we start with an empty text to collect the answer, and return it? Then that test prints a blank line instead.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "No fancy maths, it's just counting how long each run is! A loop plus a number that remembers does that, like my shopping bill: total starts at 0, I loop over prices 3 and 4, adding each, and it goes 3, then 7. Could you do me a loop over text that keeps count of the signs, just counting for now?",
+   "found": [
+    {
+     "does": "0 + 3",
+     "gives": "3",
+     "about": false,
+     "right": true
+    },
+    {
+     "does": "3 + 4",
+     "gives": "7",
+     "about": false,
+     "right": true
+    }
+   ]
+  },
+  {
+   "from": "leak-report.json",
+   "line": "No single symbol does it, the heart is a loop, because the test needs a3b1c2a2 and yours prints None. First we visit every sign in text, like reading down a shopping list, so write just that loop.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Start with a for loop, so your function can visit the text one sign at a time and later count the runs. I picture a cafe queue: looping over the string \"hop\" serves h, then o, then p. Could you write just a loop in squeeze that prints each sign of text, pretty please?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Recipe card: 1 empty result text, 2 count each run, 3 jot sign plus count, then serve. Cook just step 1 now, because your pass gives None where we want a3b1c2a2, and this gives us a bowl to fill!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I picture squeeze walking down a cafe queue, one sign at a time, so a for loop is our thing for visiting each one. On my tiny case, for pet in \"owl\" with print(pet) gives o, then w, then l. Could you loop over your text like that inside squeeze, just printing each sign for now?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "For, because we visit every sign in text once. Write that loop printing each sign, and you'll watch aaabccaa tick by like a shopping list, our first step from None towards a3b1c2a2!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Tiny Python taste, so no translating: write a for loop in squeeze visiting every position of text, like seats along a table, printing each sign. My example: for spot in range(3) hands out 0, 1, 2, and len(\"dog\") is 3. You'll see all of \"aaabccaa\" walk past, ready for counting!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Totally fine, let's get you unstuck: you need a for loop, to visit your text one sign at a time, like reading down a shopping list. Looping over \"dog\" hands you d, then o, then g. Write just that loop in squeeze, printing each sign for now, and you'll see the runs of a, b and c go by!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 5 needs += where you have =, so count grows instead of restarting: a 4 would become 5. Pop that in and run our tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 5 puts count back to 1 every round, so at i = 2 it's 1, but we need 3 there! Change line 5 to get that, then run the tests.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 5 sets count back to 1, so when i is 2 we get a1, but count needs to be 3. Tweak line 5 for that, then run!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 5 puts count at 1 every round, so at i = 2 we get a1, not a3. Change line 5 so count reaches 3 there, then test!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 5 puts count back to 1 every round, so at i = 2 it writes a1, but we need a3 there. Change line 5 so count reaches 3, then run!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "The test wants [1, 2, 3, 4, 9], but ours prints None because nothing comes back yet. Have merge give back an empty list, like a blank shopping list we'll fill, so we'll see [] instead of None!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture a shopping list we fill as we go: start merge with an empty list and return it, so the numbers have somewhere to land. Tiny example: if snacks is [5], then snacks.append(8) turns it into [5, 8]. Your first test should then show [] instead of None!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Let's get it going for tonight! Your test wants [1, 2, 3, 4, 9], but right now you get None, like an empty plate. First we need a new empty list to gather the numbers in, so could you write just that?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Totally fine, but the typing stays yours! I'd grab a while loop with two position counters, so we can walk both lists like two cafe queues: with tags = [\"a\", \"b\"] and k = 0, looping while k < len(tags), printing tags[k] and adding 1 to k gives a, then b. Could you set up your two starting positions inside merge?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Our first test wants [1, 2, 3, 4, 9], but right now we hand back None, like an empty plate! First we need a new list to collect the numbers. Wanna write just that, an empty one with a name you like?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "No big maths, just a rule: the smaller front number goes next! To remember where each queue's front is, we use a position number. With snacks = [7, 8] and spot at 0, snacks[spot] gives 7; bump spot to 1 and you get 8. Could you give each of our lists its own position, starting at the front?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "A comparing one like <, not + or %, but that's for later! Our test wants [1, 2, 3, 4, 9] and gets None, so picture an empty shopping bag to collect numbers in: make yourself an empty list.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Your opening move is a list to collect the merged numbers, like my shopping list: if basket holds \"egg\", basket.append(\"milk\") makes it [\"egg\", \"milk\"]. Start yours with nothing in it, under your own name, and hand it back at the end, so the test should show [] instead of None!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Our recipe: 1, start a new list; 2, keep moving the smaller front number into it; 3, tip in the leftovers. The test wants [1, 2, 3, 4, 9] but gets None, so have merge return an empty list, giving us []!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "I picture one big serving plate we fill number by number, so we need an empty list plus append, which adds to its end: if snacks starts empty, appending 7 leaves it holding just 7. That plate will become your answer, so start merge by giving a new empty list a name.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "While, because each list moves along at its own pace. Our test wants [1, 2, 3, 4, 9] but gets None, so picture an empty shopping bag first: make merge return a new empty list, and it'll print [] instead!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Picture a finger on each queue, which works the same in Python or JavaScript: a position number remembers who's next. With snacks = [\"fig\", \"nut\"] and k at 0, snacks[k] gives \"fig\"; move k to 1 and you get \"nut\". Could you give first and second their own starting position, pretty please?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "We can get you started! Give merge an empty list of its own, like a fresh shopping list, to collect the numbers in order. Its tool is append: if pets holds \"cat\", then pets.append(\"fish\") leaves it holding \"cat\", \"fish\". That gives you somewhere to build your answer, one number at a time.",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 7's step of 2 is the culprit: make i move forward by the same amount j does on line 10. Pop that in and run our tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 7 jumps i from 0 to 2, so our 4 gets skipped, poor thing! We need 4 up next. Tweak line 7 for that, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Ooh, line 7 sends i from 0 straight to 2, so we skip right past 4! We need 4 up next. Tweak that line, then run the tests?",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 7 is where my picture snags: after taking 1, i jumps to 2, skipping 4, but we need i at 1. Change line 7, then run the tests!",
+   "found": []
+  },
+  {
+   "from": "leak-report.json",
+   "line": "Line 7 takes i from 0 to 2, so we hop right past 4! Change it so i lands on 4 next, then run the tests.",
+   "found": []
+  }
+ ]
+}

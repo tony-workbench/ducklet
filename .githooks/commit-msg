@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Checks the commit message, and that a fix is the content ./verify.sh passed. Turned on by `python scripts/dev.py up`.
+top="$(git rev-parse --show-toplevel)" || exit 1
+for python in "$top/.venv/bin/python" "$top/.venv/Scripts/python.exe" python3 python; do
+  if command -v "$python" >/dev/null 2>&1; then
+    exec "$python" "$top/scripts/checks/commit_msg.py" --root "$top" "$1"
+  fi
+done
+echo "commit-msg: no Python found to check the message with" >&2
+exit 1

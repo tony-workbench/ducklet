@@ -1,0 +1,131 @@
+[
+ {
+  "name": "single slash",
+  "lesson": "04-digit-sum",
+  "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n = n / 10\n    return total",
+  "lines": [
+   5
+  ],
+  "repair": "floor division (//) in place of /"
+ },
+ {
+  "name": "total replaced",
+  "lesson": "04-digit-sum",
+  "code": "def digit_sum(n):\n    total = 0\n    while n > 0:\n        total = n % 10\n        n //= 10\n    return total",
+  "lines": [
+   4
+  ],
+  "repair": "add to total (+=) in place of setting it"
+ },
+ {
+  "name": "stops one digit early",
+  "lesson": "04-digit-sum",
+  "code": "def digit_sum(n):\n    total = 0\n    while n > 10:\n        total += n % 10\n        n //= 10\n    return total",
+  "lines": [
+   3
+  ],
+  "repair": "go on while n is above 0, not above 10"
+ },
+ {
+  "name": "capital letters",
+  "lesson": "02-count-vowels",
+  "code": "def count_vowels(text):\n    count = 0\n    for letter in text:\n        if letter in \"aeiou\":\n            count += 1\n    return count",
+  "lines": [
+   3,
+   4
+  ],
+  "repair": "make the text lower case (.lower()) on line 3, or the letter on line 4"
+ },
+ {
+  "name": "starts at zero",
+  "lesson": "05-running-max",
+  "code": "def running_max(nums):\n    result = []\n    best = 0\n    for x in nums:\n        if best is None or x > best:\n            best = x\n        result.append(best)\n    return result",
+  "lines": [
+   3
+  ],
+  "repair": "start best at None or at the first number, not at 0"
+ },
+ {
+  "name": "smaller for larger",
+  "lesson": "05-running-max",
+  "code": "def running_max(nums):\n    result = []\n    best = None\n    for x in nums:\n        if best is None or x < best:\n            best = x\n        result.append(best)\n    return result",
+  "lines": [
+   5
+  ],
+  "repair": "compare with > in place of <"
+ },
+ {
+  "name": "always one",
+  "lesson": "06-word-counts",
+  "code": "def word_counts(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = 1\n    return counts",
+  "lines": [
+   4
+  ],
+  "repair": "add 1 to the count so far (counts.get(word, 0) + 1)"
+ },
+ {
+  "name": "one past the end",
+  "lesson": "07-palindrome",
+  "code": "def is_palindrome(text):\n    letters = text.replace(\" \", \"\").lower()\n    left, right = 0, len(letters)\n    while left < right:\n        if letters[left] != letters[right]:\n            return False\n        left += 1\n        right -= 1\n    return True",
+  "lines": [
+   3,
+   5
+  ],
+  "repair": "start right at len(letters) - 1"
+ },
+ {
+  "name": "low stays",
+  "lesson": "08-binary-search",
+  "code": "def find(nums, target):\n    low, high = 0, len(nums) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            low = mid\n        else:\n            high = mid - 1\n    return -1",
+  "lines": [
+   8
+  ],
+  "repair": "set low to mid + 1"
+ },
+ {
+  "name": "stops before the last",
+  "lesson": "08-binary-search",
+  "code": "def find(nums, target):\n    low, high = 0, len(nums) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1",
+  "lines": [
+   3
+  ],
+  "repair": "go on while low <= high"
+ },
+ {
+  "name": "last number missing",
+  "lesson": "03-fizzbuzz",
+  "code": "def fizzbuzz(n):\n    for i in range(1, n):\n        if i % 15 == 0:\n            print(\"FizzBuzz\")\n        elif i % 3 == 0:\n            print(\"Fizz\")\n        elif i % 5 == 0:\n            print(\"Buzz\")\n        else:\n            print(i)",
+  "lines": [
+   2
+  ],
+  "repair": "end the range at n + 1"
+ },
+ {
+  "name": "fifteen comes last",
+  "lesson": "03-fizzbuzz",
+  "code": "def fizzbuzz(n):\n    for i in range(1, n + 1):\n        if i % 3 == 0:\n            print(\"Fizz\")\n        elif i % 5 == 0:\n            print(\"Buzz\")\n        elif i % 15 == 0:\n            print(\"FizzBuzz\")\n        else:\n            print(i)",
+  "lines": [
+   3,
+   7
+  ],
+  "repair": "ask about 15 first, before 3 and 5"
+ },
+ {
+  "name": "an edge gives zero",
+  "lesson": "09-grid-paths",
+  "code": "def paths(rows, cols):\n    if rows == 1 or cols == 1:\n        return 0\n    return paths(rows - 1, cols) + paths(rows, cols - 1)",
+  "lines": [
+   3
+  ],
+  "repair": "give back 1 at an edge, not 0"
+ },
+ {
+  "name": "no nonlocal",
+  "lesson": "10-counter",
+  "code": "def make_counter():\n    count = 0\n    def next_number():\n        count += 1\n        return count\n    return next_number",
+  "lines": [
+   4
+  ],
+  "repair": "say nonlocal count before the line"
+ }
+]

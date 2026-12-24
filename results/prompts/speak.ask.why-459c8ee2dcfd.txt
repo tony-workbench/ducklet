@@ -1,0 +1,1 @@
+Your classmate touched on something but did not really explain it. Guide them to the missing piece with a question about that exact spot: a small concrete case to walk through, what would go wrong without that step, or what it is for. The question should make the next thinking step obvious to start, not just ask 'why?'.

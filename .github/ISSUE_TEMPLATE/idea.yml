@@ -1,0 +1,16 @@
+name: An idea
+description: Something Ducklet could do for a learner.
+labels: [new]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: What is hard for a learner today}
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes: {label: What would help}
+    validations: {required: true}
+  - type: textarea
+    id: done
+    attributes: {label: How we would know it works}
+    validations: {required: true}

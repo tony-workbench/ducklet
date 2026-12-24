@@ -1,0 +1,36 @@
+# keys and settings of this machine
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+keys/
+CLAUDE.local.md
+# what the app and the scripts keep on this machine
+.local/
+.ducklet/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv
+.DS_Store
+lessons/mine/
+lessons/mine-*/
+node_modules/
+# made by tools
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+build/
+dist/
+# scratch
+scratch/
+# pictures of a check belong in a folder of their own, never beside the code
+/scripts/**/*.png
+/tests/**/*.png
+*-stuck.json
+*.part

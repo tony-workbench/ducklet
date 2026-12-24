@@ -1,0 +1,224 @@
+{
+ "lesson": "12-two-queues",
+ "title": "Two queues into one",
+ "points": [
+  {
+   "id": "p1",
+   "name": "A place in each list",
+   "statement": "i and j mark how far each of the two lists has been used up.",
+   "why": "The lists are not used up equally fast, so one shared place would skip numbers.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "lists"
+   ],
+   "keywords": [
+    [
+     "i and j",
+     "two places",
+     "mark"
+    ],
+    [
+     "each",
+     "two lists",
+     "both"
+    ]
+   ],
+   "misconceptions": [
+    "One place for both lists is enough, because they are read together."
+   ],
+   "cloze": "i and j mark how far each of the two ____ has been used up.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Take the smaller front",
+   "statement": "Each round compares the two front numbers and puts the smaller one into the new list.",
+   "why": "Both lists are sorted, so the smallest number left must be one of the two at the front.",
+   "section": "s2",
+   "lines": [
+    5,
+    10
+   ],
+   "terms": [
+    "numbers",
+    "sorted"
+   ],
+   "keywords": [
+    [
+     "compares",
+     "compare"
+    ],
+    [
+     "smaller",
+     "smallest"
+    ],
+    [
+     "front",
+     "first"
+    ]
+   ],
+   "misconceptions": [
+    "Taking one number from each list in turn gives a sorted list."
+   ],
+   "cloze": "Each round compares the two front ____ and puts the smaller one into the new list.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return for [5, 6] and [1, 2]?",
+    "call": "print(merge([5, 6], [1, 2]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Move only one on",
+   "statement": "Only the place in the list whose number was used moves one on.",
+   "why": "Moving both would lose the larger number, which has not been put into the new list yet.",
+   "section": "s2",
+   "lines": [
+    7,
+    10
+   ],
+   "terms": [
+    "list"
+   ],
+   "keywords": [
+    [
+     "only",
+     "one"
+    ],
+    [
+     "moves",
+     "move",
+     "moving"
+    ]
+   ],
+   "misconceptions": [
+    "Both places move one on in every round."
+   ],
+   "cloze": "Only the place in the ____ whose number was used moves one on.",
+   "links": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Add what is left",
+   "statement": "When one list is used up, the rest of the other goes to the end of the new list.",
+   "why": "The loop stops as soon as one list is empty, and what is left is already sorted and larger than everything before.",
+   "section": "s2",
+   "lines": [
+    11,
+    11
+   ],
+   "terms": [
+    "end"
+   ],
+   "keywords": [
+    [
+     "rest",
+     "left"
+    ],
+    [
+     "end",
+     "other"
+    ]
+   ],
+   "misconceptions": [
+    "The loop goes on until both lists are empty."
+   ],
+   "cloze": "When one list is used up, the rest of the other goes to the ____ of the new list.",
+   "links": [
+    "p2"
+   ],
+   "case": {
+    "ask": "What does your function return for [] and [3, 8]?",
+    "call": "print(merge([], [3, 8]))",
+    "stdin": ""
+   }
+  }
+ ],
+ "starter": "def merge(first, second):",
+ "tests": [
+  {
+   "name": "mixed numbers",
+   "call": "print(merge([1, 4, 9], [2, 3]))",
+   "stdin": "",
+   "expect": "[1, 2, 3, 4, 9]"
+  },
+  {
+   "name": "one empty list",
+   "call": "print(merge([], [3, 8]))",
+   "stdin": "",
+   "expect": "[3, 8]"
+  },
+  {
+   "name": "equal numbers",
+   "call": "print(merge([2, 2], [2, 5]))",
+   "stdin": "",
+   "expect": "[2, 2, 2, 5]"
+  },
+  {
+   "name": "longer lists",
+   "call": "print(merge([1, 3, 5, 7, 20], [0, 4, 6, 8, 10, 12]))",
+   "stdin": "",
+   "expect": "[0, 1, 3, 4, 5, 6, 7, 8, 10, 12, 20]"
+  }
+ ],
+ "example": {
+  "problem": "Write in_both(left, right), which gets two lists sorted from small to large, each without repeats, and returns the numbers that are in both. in_both([1, 3, 6], [3, 4, 6]) is [3, 6].",
+  "code": "def in_both(left, right):\n    shared = []\n    a, b = 0, 0\n    while a < len(left) and b < len(right):\n        if left[a] == right[b]:\n            shared.append(left[a])\n            a = a + 1\n            b = b + 1\n        elif left[a] < right[b]:\n            a = a + 1\n        else:\n            b = b + 1\n    return shared",
+  "steps": [
+   {
+    "label": "Start an empty list",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Mark a place in each",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Go on while both last",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Keep what matches",
+    "lines": [
+     5,
+     8
+    ]
+   },
+   {
+    "label": "Move the smaller one on",
+    "lines": [
+     9,
+     12
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     13,
+     13
+    ]
+   }
+  ],
+  "call": "print(in_both([1, 3, 6], [3, 4, 6]))",
+  "output": "[3, 6]"
+ }
+}

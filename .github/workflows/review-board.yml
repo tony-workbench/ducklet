@@ -1,0 +1,103 @@
+# One comment per pull request that says where it stands, and one of three labels: review:blocked, review:pending or
+# review:ready. Both follow the newest commit only; a review of an older one counts as waiting for another look.
+# It reads the pull request through the API and never checks out its code.
+name: review board
+
+on:
+  pull_request_target:  # zizmor: ignore[dangerous-triggers] the workflow of main runs, no code of the pull request does
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+  workflow_run:
+    workflows: [check]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: review-board-${{ github.event.pull_request.number || github.event.workflow_run.head_sha }}
+
+jobs:
+  board:
+    # A review on a fork's pull request comes with a read-only token; the next push or check brings its board up to date.
+    if: github.event_name != 'pull_request_review' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      checks: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Update the board
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          api() { gh api "repos/$GH_REPO/$1" "${@:2}"; }
+          if [ -z "$PR" ]; then
+            PR="$(api "pulls?state=open&per_page=100" --paginate --jq ".[] | select(.head.sha == \"$SHA\") | .number" | sed -n 1p)"
+            [ -n "$PR" ] || { echo "No open pull request has this commit."; exit 0; }
+          fi
+          head="$(api "pulls/$PR" --jq .head.sha)"
+
+          # The last word of each reviewer who belongs to the repository (anyone can write a review), and whether it is about the newest commit.
+          reviews="$(api "pulls/$PR/reviews" --paginate --jq '.[]
+            | select(.author_association | IN("OWNER", "MEMBER", "COLLABORATOR"))
+            | select(.state != "COMMENTED" and .state != "PENDING")
+            | [.user.login, .state, .commit_id] | @tsv' | awk -F'\t' '{last[$1] = $0} END {for (who in last) print last[who]}')"
+          runs="$(api "commits/$head/check-runs" --paginate --jq '.check_runs[]
+            | select(.name | IN("board", "guard") | not) | [.name, .status, (.conclusion // "")] | @tsv')"
+          # shellcheck disable=SC2016  # the $ signs belong to the query
+          threads="$(gh api graphql -F owner="${GH_REPO%/*}" -F name="${GH_REPO#*/}" -F number="$PR" -f query='
+            query($owner: String!, $name: String!, $number: Int!) { repository(owner: $owner, name: $name) {
+              pullRequest(number: $number) { reviewThreads(first: 100) { nodes { isResolved path } } } } }' \
+            --jq '.data.repository.pullRequest.reviewThreads.nodes[] | select(.isResolved | not) | .path')"
+
+          ci=pending
+          if [ -n "$runs" ] && ! cut -f2 <<<"$runs" | grep -qv '^completed$'; then ci=passed; fi
+          if cut -f3 <<<"$runs" | grep -qE '^(failure|cancelled|timed_out|action_required)$'; then ci=failed; fi
+          approved=0 blocked=0 table=""
+          while IFS=$'\t' read -r who state commit; do
+            [ -n "$who" ] || continue
+            word="$(tr '[:upper:]_' '[:lower:] ' <<<"$state")"
+            if [ "$commit" != "$head" ]; then word="waiting for another look ($word on an older commit)"
+            elif [ "$state" = APPROVED ]; then approved=$((approved + 1)); fi
+            if [ "$state" = CHANGES_REQUESTED ] && [ "$commit" = "$head" ]; then blocked=$((blocked + 1)); fi
+            table+="| \`$who\` | $word |"$'\n'
+          done <<<"$reviews"
+
+          label=review:pending
+          if [ "$ci" = passed ] && [ "$approved" -gt 0 ] && [ -z "$threads" ]; then label=review:ready; fi
+          if [ "$ci" = failed ] || [ "$blocked" -gt 0 ]; then label=review:blocked; fi
+
+          marker='<!-- review-board -->'
+          {
+            echo "$marker"
+            echo "**$label** for commit \`${head:0:7}\`"
+            echo
+            echo "| Who | Where it stands |"
+            echo "| --- | --- |"
+            echo "| Checks | $ci |"
+            printf '%s' "$table"
+            if [ -n "$threads" ]; then
+              echo
+              echo "Open threads:"
+              sort <<<"$threads" | uniq -c | awk '{print "- `" $2 "`: " $1}'
+            fi
+          } >board.md
+
+          comment="$(api "issues/$PR/comments" --paginate \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" | sed -n 1p)"
+          if [ -n "$comment" ]; then
+            api "issues/comments/$comment" -X PATCH -F body=@board.md --silent
+          else
+            api "issues/$PR/comments" -F body=@board.md --silent
+          fi
+          for other in review:blocked review:pending review:ready; do
+            if [ "$other" != "$label" ]; then api "issues/$PR/labels/$other" -X DELETE --silent 2>/dev/null || true; fi
+          done
+          api "issues/$PR/labels" -f "labels[]=$label" --silent

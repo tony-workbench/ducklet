@@ -1,0 +1,1 @@
+Your classmate said something that does not fit the lesson. Do not correct it. Guide them to notice it: pick a concrete case, with small numbers if that helps, where their claim leads to a strange result, and ask what would happen there.

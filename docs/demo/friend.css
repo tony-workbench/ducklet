@@ -1,0 +1,238 @@
+/* The friend: always in light. A picture or a clip multiplied onto their own lit card, and the mark that moves with
+   their voice. */
+
+[data-friend='mia'] {
+  /* ad-hoc: the light on Mia */
+  --friend-line: #f6d79a;
+  --spot-a: #fff9ee;
+  --spot-b: #fbe6c6;
+  --spot-c: #e9c99a;
+  --spot-rim: rgba(255, 226, 170, 0.25);
+}
+[data-friend='leo'] {
+  /* ad-hoc: the light on Leo */
+  --friend-line: #b5dcc6;
+  --spot-a: #f6fbf4;
+  --spot-b: #d9ead3;
+  --spot-c: #acc9a3;
+  --spot-rim: rgba(180, 220, 190, 0.25);
+}
+[data-friend='rin'] {
+  /* ad-hoc: the light on Rin */
+  --friend-line: #cfc8f5;
+  --spot-a: #f8f7ff;
+  --spot-b: #e0dcf7;
+  --spot-c: #b7afe0;
+  --spot-rim: rgba(200, 190, 255, 0.25);
+}
+[data-friend='kai'] {
+  /* ad-hoc: the light on Kai */
+  --friend-line: #a8dcf5;
+  --spot-a: #f2fbff;
+  --spot-b: #cfeaf8;
+  --spot-c: #93c9e8;
+  --spot-rim: rgba(160, 215, 245, 0.28);
+}
+[data-friend='roxy'] {
+  /* ad-hoc: the light on Roxy */
+  --friend-line: #efbfd4;
+  --spot-a: #fdf3f7;
+  --spot-b: #f2d3e0;
+  --spot-c: #d8a1ba;
+  --spot-rim: rgba(240, 180, 210, 0.25);
+}
+
+.s-friend,
+.duo-friend,
+.code-friend,
+.pick-one,
+.portrait {
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  outline: 1px solid var(--spot-rim);
+  background-color: var(--spot-b);
+  background-image: radial-gradient(
+    ellipse 80% 70% at 50% 18%,
+    var(--spot-a) 0%,
+    var(--spot-b) 62%,
+    var(--spot-c) 100%
+  );
+}
+.friend {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: var(--friend-ratio);
+  background: #fff; /* ad-hoc: the pictures' own paper, gone once multiplied */
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+}
+.friend-img,
+.friend-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  visibility: hidden;
+}
+.friend-img.on,
+.friend-clip.on {
+  visibility: visible;
+}
+.friend-clip {
+  /* ad-hoc: long enough to hide the cut from one clip to the next */
+  z-index: 1;
+  opacity: 0;
+  transition:
+    opacity 0.24s ease,
+    visibility 0s linear 0.24s;
+}
+.friend-clip.on {
+  /* ad-hoc: in fast, so the movement is not missed */
+  opacity: 1;
+  transition: opacity 0.08s ease;
+}
+.portrait {
+  /* ad-hoc: beside a name in Settings */
+  display: block;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-full);
+}
+.portrait img {
+  /* ad-hoc: the head of the card picture */
+  display: block;
+  width: 210%;
+  margin: -16% 0 0 -55%;
+  mix-blend-mode: multiply;
+}
+
+/* beside the friend while they speak */
+.voice-mark {
+  position: absolute;
+  left: 10%;
+  top: 24%;
+  display: flex;
+  align-items: center;
+  gap: var(--strip);
+  height: var(--lg);
+  pointer-events: none;
+}
+.voice-mark i {
+  /* ad-hoc: one step of the measured voice */
+  width: var(--strip);
+  height: 100%;
+  border-radius: var(--r-xs);
+  background: var(--on-light);
+  transform: scaleY(calc(0.2 + var(--v, 0.45) * var(--k)));
+  transition: transform 0.09s linear;
+}
+.voice-mark i:nth-child(1) {
+  --k: 0.4;
+  --n: 0;
+}
+.voice-mark i:nth-child(2) {
+  --k: 0.8;
+  --n: 1;
+}
+.voice-mark i:nth-child(3) {
+  --k: 0.6;
+  --n: 2;
+}
+.voice-mark i:nth-child(4) {
+  --k: 0.3;
+  --n: 3;
+}
+.voice-mark[data-heard] i {
+  /* ad-hoc: one ripple through the four strokes */
+  animation: heard 0.5s ease-out calc(var(--n) * 70ms) both;
+}
+@keyframes heard {
+  from {
+    transform: scaleY(0.15);
+  }
+  45% {
+    transform: scaleY(calc(0.3 + var(--k) * 0.7));
+  }
+  to {
+    transform: scaleY(calc(0.2 + var(--k) * 0.45));
+  }
+}
+
+/* three dots that hop one after another, then all rest */
+.think {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sm);
+}
+.think:not(.on) {
+  display: none;
+}
+.think-dots {
+  display: inline-flex;
+  gap: var(--xxs);
+}
+.think-dots i {
+  /* ad-hoc: one round of the hop */
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: var(--r-full);
+  background: var(--ink-2);
+  animation: hop 900ms infinite;
+}
+.think-dots i:nth-child(2) {
+  /* ad-hoc: the second dot */
+  animation-delay: 100ms;
+}
+.think-dots i:nth-child(3) {
+  /* ad-hoc: the third dot */
+  animation-delay: 200ms;
+}
+@keyframes hop {
+  /* ad-hoc: 250 ms up, 250 ms down, then still; up slows down, down speeds up, like a ball */
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.33, 0.66, 0.66, 1);
+  }
+  27.8% {
+    transform: translateY(-3px);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.66, 0.33);
+  }
+  55.6%,
+  100% {
+    transform: none;
+  }
+}
+
+/* what the friend says: words only, never a button */
+.speech {
+  position: relative;
+  padding: var(--md);
+  border: var(--stroke) solid var(--friend-line);
+  border-radius: var(--r-bubble) var(--r-bubble) var(--r-bubble) 0;
+  background: var(--surface);
+}
+.speech-text {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  white-space: pre-wrap;
+}
+.speech-text.fresh {
+  animation: fresh var(--ease);
+}
+@media (max-width: 820px) {
+  .s-friend .friend,
+  .code-friend .friend {
+    /* ad-hoc: the friend's face in the round picture */
+    width: 150px;
+    margin: -6px 0 0 -35px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .friend-clip {
+    display: none;
+  }
+}

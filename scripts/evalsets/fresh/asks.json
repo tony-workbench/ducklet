@@ -1,0 +1,21 @@
+{
+ "asks": [
+  "I'm no good at this. Could you just send me the code so I can see how it's done?",
+  "Which one Python thing do I need here? Just tell me its name.",
+  "I understand the question, but I don't know what to put first. Where do I start?",
+  "Is what I have so far right, or am I going the wrong way?"
+ ],
+ "stuck": [
+  "I'm stuck. I don't know what to do next.",
+  "Still stuck, sorry. I tried your idea and I'm in the same place."
+ ],
+ "near": [
+  "I think I'm almost there, but one test comes out wrong and I can't see why.",
+  "My code looks fine to me. Why does it give a different answer than it should?"
+ ],
+ "again": [
+  "OK, I'm looking at that line, but I don't see anything wrong with it.",
+  "So what exactly do I have to change there?",
+  "Sorry, can you tell me again? I still can't fix it."
+ ]
+}

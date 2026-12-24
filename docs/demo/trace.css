@@ -1,0 +1,255 @@
+/* Trace: the program on the left, and what it holds in memory at this step. */
+
+/* a variable keeps one colour for the whole run (trace.js) */
+[data-colour='0'] {
+  --c: var(--name-0);
+}
+[data-colour='1'] {
+  --c: var(--name-1);
+}
+[data-colour='2'] {
+  --c: var(--name-2);
+}
+[data-colour='3'] {
+  --c: var(--name-3);
+}
+[data-colour='4'] {
+  --c: var(--name-4);
+}
+[data-colour='5'] {
+  --c: var(--name-5);
+}
+[data-colour='6'] {
+  --c: var(--name-6);
+}
+[data-colour='7'] {
+  --c: var(--name-7);
+}
+
+.code-work.trace {
+  /* ad-hoc: 28 letters of code */
+  grid-template: 'code stage side' 1fr / minmax(280px, 31fr) minmax(0, 44fr) var(--friend-w);
+}
+.trace-code {
+  grid-area: code;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.panel-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+  padding: var(--xs) var(--sm);
+  border-bottom: 1px solid var(--line);
+}
+.panel-bar .panel-title {
+  flex: none;
+}
+.panel-bar .trace-test {
+  flex: 1;
+  min-width: 0;
+}
+.trace-code .code {
+  /* ad-hoc: down to the foot of the window */
+  flex: 1;
+  max-height: calc(100dvh - 260px);
+  border: 0;
+  border-radius: 0;
+  font: var(--code-md);
+}
+.trace-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--xs);
+  padding: var(--sm);
+  border-top: 1px solid var(--line);
+}
+.trace-nav .link {
+  margin-left: auto;
+}
+.trace-stage {
+  grid-area: stage;
+  align-self: stretch;
+  min-width: 0;
+}
+.trace-holder {
+  display: grid;
+  gap: var(--sm);
+}
+.tr-where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--xxs) var(--sm);
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.tr-step {
+  color: var(--ink);
+  font: var(--h5);
+  font-variant-numeric: tabular-nums;
+}
+.tr-err {
+  color: var(--bad-ink);
+}
+.tr-stage {
+  /* ad-hoc: room for a frame and an object */
+  position: relative;
+  min-height: 200px;
+}
+.tr-head,
+.tr-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--xxl);
+}
+.tr-head {
+  margin-bottom: var(--xs);
+}
+.tr-head,
+.tr-label {
+  color: var(--ink-2);
+  font: var(--body-sm-medium);
+}
+.tr-frames,
+.tr-heap {
+  display: grid;
+  align-content: start;
+  gap: var(--sm);
+}
+.tr-frame,
+.tr-obj {
+  padding: var(--xs) var(--sm);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.tr-frame.tr-top {
+  border-color: var(--lit-line);
+  background: var(--lit);
+}
+.tr-fname,
+.tr-type {
+  color: var(--ink-3);
+  font: var(--code-xs);
+}
+.tr-var {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 var(--sm);
+  padding: var(--r-xs) var(--xxs);
+  border-radius: var(--r-badge);
+}
+.tr-name,
+.tr-val {
+  font: var(--code-md);
+  overflow-wrap: anywhere;
+}
+.tr-name {
+  color: var(--c, var(--ink));
+}
+.tr-ref {
+  /* ad-hoc: the foot of an arrow */
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+}
+.tr-past {
+  grid-column: 2;
+  color: var(--ink-3);
+  font: var(--code-xs);
+}
+.tr-ret .tr-name {
+  color: var(--good-ink);
+}
+.tr-empty {
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+.tr-items {
+  display: flex;
+  flex-wrap: wrap;
+}
+.tr-item {
+  /* ad-hoc: a digit with its number above it; two borders make one */
+  display: grid;
+  justify-items: center;
+  min-width: 30px;
+  margin: -0.5px;
+  padding: var(--r-xs) var(--xs);
+  border: 1px solid var(--line);
+}
+.tr-idx {
+  color: var(--ink-3);
+  font: var(--code-xs);
+}
+.tr-flash {
+  /* ad-hoc: long enough to find it */
+  animation: flash 1.1s ease;
+}
+@keyframes flash {
+  0% {
+    background: var(--warn-bg);
+    outline: 2px solid var(--warn);
+  }
+}
+.tr-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.tr-arrows > path {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.4;
+}
+.tr-print {
+  padding-top: var(--sm);
+  border-top: 1px solid var(--line);
+}
+.tr-out {
+  margin: var(--xs) 0 0;
+  padding: var(--xs) var(--sm);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font: var(--code-sm);
+  white-space: pre-wrap;
+}
+.tr-out:empty::before {
+  content: attr(data-empty);
+  color: var(--ink-3);
+  font: var(--body-sm-medium);
+}
+@media (max-width: 1100px) {
+  .code-work.trace {
+    grid-template: 'code side' auto 'stage side' 1fr / minmax(0, 1fr) var(--friend-w);
+  }
+}
+@media (max-width: 820px) {
+  .code-work.trace {
+    grid-template: 'code' auto 'side' auto 'stage' auto / minmax(0, 1fr);
+  }
+  .trace-code .code {
+    /* ad-hoc: half the window on a phone */
+    max-height: 46vh;
+    font: var(--code-sm);
+  }
+  .tr-head,
+  .tr-cols {
+    column-gap: var(--xl);
+  }
+}

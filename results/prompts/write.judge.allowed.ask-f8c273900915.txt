@@ -1,0 +1,1 @@
+At this level the tutor may only point and ask. So also true when the line names which operation, loop, condition, formula, built-in or data structure to use. A question that only asks the student to work something out by hand, to look at what their own code does, or to say what a test needs is false.

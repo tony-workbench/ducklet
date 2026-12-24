@@ -1,0 +1,162 @@
+{
+ "lesson": "02-market-bill",
+ "title": "Market bill",
+ "points": [
+  {
+   "id": "p1",
+   "name": "Walk both lists together",
+   "statement": "zip hands out the price and the amount that stand at the same place in the two lists.",
+   "why": "A price only makes sense together with the amount for the same item.",
+   "section": "s2",
+   "lines": [
+    3,
+    3
+   ],
+   "terms": [
+    "same place"
+   ],
+   "keywords": [
+    [
+     "zip",
+     "together",
+     "pair"
+    ],
+    [
+     "same place",
+     "same position",
+     "same item"
+    ]
+   ],
+   "misconceptions": [
+    "Every price has to be combined with every amount."
+   ],
+   "cloze": "zip hands out the price and the amount that stand at the ____ in the two lists.",
+   "links": []
+  },
+  {
+   "id": "p2",
+   "name": "Price times amount",
+   "statement": "Each item adds its price multiplied by its amount to the total.",
+   "why": "Three pieces at 2 each cost 6, not 5, so the two numbers are multiplied and not added.",
+   "section": "s2",
+   "lines": [
+    4,
+    4
+   ],
+   "terms": [
+    "multiplied"
+   ],
+   "keywords": [
+    [
+     "multiply",
+     "multiplied",
+     "times",
+     "*"
+    ],
+    [
+     "total",
+     "sum"
+    ]
+   ],
+   "misconceptions": [
+    "The price and the amount are added together."
+   ],
+   "cloze": "Each item adds its price ____ by its amount to the total.",
+   "links": [
+    "p1"
+   ],
+   "case": {
+    "ask": "What does your function return for prices [4] and amounts [0]?",
+    "call": "print(bill([4], [0]))",
+    "stdin": ""
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Start from zero",
+   "statement": "The total starts at 0 before the loop, and that is also the answer for two empty lists.",
+   "why": "Setting it to 0 inside the loop would forget the items before.",
+   "section": "s2",
+   "lines": [
+    2,
+    2
+   ],
+   "terms": [
+    "before the loop"
+   ],
+   "keywords": [
+    [
+     "0",
+     "zero"
+    ],
+    [
+     "before",
+     "start",
+     "starts"
+    ]
+   ],
+   "misconceptions": [
+    "The total can be set to 0 inside the loop."
+   ],
+   "cloze": "The total starts at 0 ____, and that is also the answer for two empty lists.",
+   "links": []
+  }
+ ],
+ "starter": "def bill(prices, amounts):",
+ "tests": [
+  {
+   "name": "two items",
+   "call": "print(bill([2, 5], [3, 1]))",
+   "stdin": "",
+   "expect": "11"
+  },
+  {
+   "name": "empty lists",
+   "call": "print(bill([], []))",
+   "stdin": "",
+   "expect": "0"
+  },
+  {
+   "name": "one not bought",
+   "call": "print(bill([4, 10, 1], [2, 0, 7]))",
+   "stdin": "",
+   "expect": "15"
+  }
+ ],
+ "example": {
+  "problem": "Write labels(names, ages), which returns a list with each name and the age at the same place. labels([\"Al\", \"Bo\"], [7, 9]) is ['Al 7', 'Bo 9'].",
+  "code": "def labels(names, ages):\n    result = []\n    for name, age in zip(names, ages):\n        result.append(f\"{name} {age}\")\n    return result",
+  "steps": [
+   {
+    "label": "Start an empty list",
+    "lines": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "Take one from each list",
+    "lines": [
+     3,
+     3
+    ]
+   },
+   {
+    "label": "Put the two together",
+    "lines": [
+     4,
+     4
+    ]
+   },
+   {
+    "label": "Hand back the result",
+    "lines": [
+     5,
+     5
+    ]
+   }
+  ],
+  "call": "print(labels([\"Al\", \"Bo\"], [7, 9]))",
+  "output": "['Al 7', 'Bo 9']"
+ }
+}

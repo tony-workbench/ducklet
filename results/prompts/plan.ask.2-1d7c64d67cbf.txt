@@ -1,0 +1,1 @@
+They are stuck. Work the failing input by hand together: do the very first step yourself, out loud, with the real values, then ask them to do the next step by hand and say it as a sentence of their plan.

@@ -1,0 +1,119 @@
+/* Boxes to type in, choices and ticks. One line: a pill. Several lines: the lg corner. Focus is a white border. */
+
+input:not([type='checkbox']),
+select,
+.say-box,
+.hand-input,
+.plan-box,
+textarea.editor,
+.add-code textarea {
+  width: 100%;
+  min-height: var(--input-h);
+  padding: 0 var(--input-pad);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--body-md);
+  transition: border-color var(--quick);
+}
+textarea.say-box,
+textarea.hand-input,
+textarea.plan-box,
+textarea.editor,
+.add-code textarea {
+  display: block;
+  padding-block: var(--xs);
+  border-radius: var(--r-lg);
+  resize: vertical;
+}
+::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+input:not([type='checkbox']):hover:not(:disabled, :focus),
+select:hover:not(:disabled, :focus),
+textarea:hover:not(:disabled, :focus) {
+  border-color: var(--ink-2);
+}
+input:not([type='checkbox']):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--focus);
+}
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.5; /* ad-hoc: the whole box fades, its fill stays */
+  cursor: not-allowed;
+}
+select {
+  appearance: none;
+  padding-right: var(--xl);
+  /* ad-hoc: the arrow of a list, drawn from two triangles */
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+    linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 55%,
+    calc(100% - 15px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.field {
+  display: grid;
+  gap: var(--xs);
+}
+.field label,
+.field-label {
+  color: var(--ink-2);
+  font: var(--body-sm-medium);
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+  min-height: var(--mouse);
+  cursor: pointer;
+}
+.check input {
+  width: var(--tick);
+  height: var(--tick);
+  margin: 0;
+  accent-color: var(--accent);
+}
+.check input:disabled + span {
+  color: var(--ink-3);
+}
+.seg {
+  display: inline-flex;
+  max-width: 100%;
+  padding: var(--xxs);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+}
+.seg button {
+  min-height: var(--mouse);
+  padding: 0 var(--md);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--ink-2);
+  font: var(--body-sm-medium);
+  white-space: nowrap;
+}
+.seg button:hover {
+  color: var(--ink);
+}
+.seg button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-light);
+}
+@media (pointer: coarse) {
+  .check,
+  .seg button {
+    min-height: var(--touch);
+  }
+}
